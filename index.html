@@ -89,7 +89,7 @@ ol li b{width:1em;color:#e0a92e}ol li i{width:.5em;height:1em;border-radius:2px}
 :is(#palco,#sala-palco) .linha.meia{justify-content:center;gap:8px;padding:0}:is(#palco,#sala-palco) .meia b{font-size:14px}
 :is(#palco,#sala-palco) #trocar{gap:10px;padding:0 12px}:is(#palco,#sala-palco) #trocar b{font-size:13px}:is(#palco,#sala-palco) .mini{width:36px;height:36px;border-radius:18px}
 :is(#palco,#sala-palco) .fim-linha{margin-left:auto;font-size:12px}
-:is(#palco,#sala-palco) .marca{left:18px;top:8px;font-size:44px;line-height:1;letter-spacing:1px;color:#ffd45a;text-shadow:0 3px 0 #7c0f16,0 6px 14px #000;white-space:nowrap;margin:0}
+:is(#palco,#sala-palco) .marca{left:4px;top:-2px;width:353px;line-height:0;margin:0;pointer-events:none}:is(#palco,#sala-palco) .marca svg{position:static;display:block;width:100%;height:auto}
 :is(#palco,#sala-palco) .historia img{left:-2px;top:-18px;width:272px;height:126px;object-fit:cover}
 :is(#palco,#sala-palco) .historia>span{left:0;right:0;bottom:0;padding:18px 14px 9px;text-align:left;background:linear-gradient(rgba(18,12,14,0),rgba(18,12,14,.96) 45%)}
 :is(#palco,#sala-palco) .historia>span *{position:static;display:block}
@@ -173,8 +173,8 @@ ol li b{width:1em;color:#e0a92e}ol li i{width:.5em;height:1em;border-radius:2px}
 #lista li{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 4px;border-radius:11px;border:2px solid #e0a92e;background:#201316}
 #lista li.eu{background:linear-gradient(180deg,#a3171f,#6c0d13)}
 #lista .rosto-sala{width:32px;height:32px;border-radius:16px}
-#lista li span{flex:1;min-width:0;line-height:1.15}#lista b,#lista small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#sala-palco #lista b{font:700 13px system-ui}#lista small{font-size:10px;color:#e8d8b8}
+#lista li span{flex:1;min-width:0;line-height:1.08}#lista b,#lista small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sala-palco #lista b{font:700 12px system-ui}#lista small{font-size:9.5px;color:#e8d8b8}#lista small.caminho{color:#ffd45a}
 #lista .kart-sala{width:52px;height:34px;object-fit:contain}
 #sala-palco #vaga-livre{height:40px;border-radius:12px;border:2px dashed #8a7478;display:flex;align-items:center;justify-content:center;color:#d8c8a8;font-size:11px}
 #sala-palco .solto{border-radius:9px;border:1px solid #f6ead0;background:#241619;font-family:Cinzel,serif;font-weight:900}
@@ -204,6 +204,14 @@ p{font-size:clamp(11px,3.2vh,15px);line-height:1.35;margin:3px 0}
 .escolha div{flex:1;min-width:0;line-height:1.15}
 .escolha b{font:900 clamp(14px,4.4vh,20px) Cinzel,serif;display:block}
 .escolha small{font-size:clamp(10px,2.7vh,13px);opacity:.85;display:block}
+.volumes label{display:grid;grid-template-columns:4.6em 1fr 3.4em;align-items:center;gap:8px;text-align:left;font:900 clamp(12px,3.4vh,15px) Cinzel,serif}
+.volumes input{width:100%;height:30px;margin:0;accent-color:var(--destaque);touch-action:none}
+.volumes output{text-align:right;font:700 13px system-ui}
+.som{display:flex;gap:8px;align-items:stretch}.som .volumes{flex:1}.som.calado .volumes{opacity:.45}
+.painel .som button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:70px;margin:0;padding:3px;font-size:10px;line-height:1.1}
+.som svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.som svg .cx{fill:currentColor}
+.som .xis,.som.calado .ondas{display:none}.som.calado .xis{display:inline}
+.painel .som.calado button{background:var(--acao);color:#fff}
 summary{font:700 clamp(11px,3.2vh,14px) system-ui;cursor:pointer;padding:4px}
 #placar{list-style:none;text-align:left;margin:6px 0;color:#f6ead0;text-shadow:0 1px 2px #000}
 #placar li{background:#2a1a1f;font-size:clamp(12px,3.6vh,16px);padding:3px 8px;border-radius:6px}#placar li.eu{background:#a3171f}
@@ -263,6 +271,7 @@ summary{font:700 clamp(11px,3.2vh,14px) system-ui;cursor:pointer;padding:4px}
 <div class="painel" id="ajustes" hidden><div>
   <h1>Ajustes</h1>
   <div><button data-opcao="canhoto"></button><button data-opcao="linha"></button></div>
+  <div class="som"><div class="volumes"><label>Música<input type="range" min="0" max="100" step="5" data-volume="musica" aria-label="Volume da música"><output></output></label><label>Efeitos<input type="range" min="0" max="100" step="5" data-volume="efeitos" aria-label="Volume dos efeitos"><output></output></label></div><button data-mudo><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="cx" d="M3 9h4l5-4v14l-5-4H3z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="xis" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span></span></button></div>
   <details open><summary>Como jogar</summary><p>Largada: na contagem, toque no ACELERA até as barrinhas chegarem no verde e mantenha ali até o JÁ. No verde você sai com turbo; antes dele ou no vermelho, queima a largada e sai mais devagar.</p><p>Arraste o polegar para dirigir. Na curva, deslize o outro polegar do ACELERA para o FREIO virando: o carro derrapa. Solte o FREIO para ganhar o turbo; frear de novo corta o turbo.</p><p>Linha verde: acelere. Amarela: alivie. Vermelha: entre no drift.</p></details>
   <button class="principal" id="ajustes-voltar">Voltar</button>
 </div></div>
@@ -295,8 +304,9 @@ summary{font:700 clamp(11px,3.2vh,14px) system-ui;cursor:pointer;padding:4px}
 <div class="painel" id="pausa" hidden><div>
   <h1>Pausa</h1>
   <button class="principal" id="continuar">Continuar</button><br>
-  <button id="recomecar">Recomeçar</button><button id="pausa-sair" hidden>Sair da sala</button><br>
+  <button id="recomecar">Recomeçar</button><button id="pausa-sair">Sair da corrida</button><br>
   <button data-opcao="canhoto"></button><button data-opcao="linha"></button>
+  <div class="som"><div class="volumes"><label>Música<input type="range" min="0" max="100" step="5" data-volume="musica" aria-label="Volume da música"><output></output></label><label>Efeitos<input type="range" min="0" max="100" step="5" data-volume="efeitos" aria-label="Volume dos efeitos"><output></output></label></div><button data-mudo><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="cx" d="M3 9h4l5-4v14l-5-4H3z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="xis" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span></span></button></div>
 </div></div>
 <div class="painel" id="fim" hidden><div>
   <h1><span id="titulo-fim">Chegada</span></h1>
@@ -33982,6 +33992,216 @@ var WebGLRenderer = class {
   }
 };
 
+// src/musicas.json
+var musicas_default = { sobra: 0.25, duracao: { menu: 43.63637, ponte: 56.47059 } };
+
+// src/som.js
+function criarSom(opcoes2) {
+  let ctx = null, ruido2 = null, ronco = null, tocando = null;
+  let pedido = { nome: "menu", nivel: 1 };
+  const saida = {}, medidor = {}, guardadas = /* @__PURE__ */ new Map(), tocados = {};
+  function montar() {
+    const Contexto = window.AudioContext || window.webkitAudioContext;
+    if (!Contexto) return;
+    ctx = new Contexto();
+    for (const k of ["musica", "efeitos"]) {
+      saida[k] = ctx.createGain();
+      medidor[k] = ctx.createAnalyser();
+      medidor[k].fftSize = 2048;
+      saida[k].connect(medidor[k]);
+      medidor[k].connect(ctx.destination);
+      saida[k].gain.value = ganho(k);
+    }
+    ruido2 = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = ruido2.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const ganho = (k) => opcoes2.mudo ? 0 : (opcoes2[k] / 100) ** 2 * (k === "musica" ? 0.75 : 1);
+  function volume() {
+    if (ctx) for (const k in saida) saida[k].gain.setTargetAtTime(ganho(k), ctx.currentTime, 0.02);
+  }
+  function carregar(nome) {
+    for (const k of guardadas.keys()) if (k !== nome && k !== "menu") guardadas.delete(k);
+    if (!guardadas.has(nome)) guardadas.set(nome, fetch(`ativos/som/${nome}.mp3`).then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then((b) => new Promise((ok, erro) => ctx.decodeAudioData(b, ok, erro))).catch(() => {
+      guardadas.delete(nome);
+      return null;
+    }));
+    return guardadas.get(nome);
+  }
+  function aplicar() {
+    if (!ctx) return;
+    const { nome, nivel: nivel2 } = pedido;
+    if (tocando?.nome === nome) {
+      if (tocando.fonte) tocando.ganho.gain.setTargetAtTime(nivel2, ctx.currentTime, 0.15);
+      return;
+    }
+    if (tocando?.fonte) {
+      tocando.ganho.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
+      tocando.fonte.stop(ctx.currentTime + 0.6);
+    }
+    const nova2 = tocando = { nome, ganho: ctx.createGain(), fonte: null };
+    nova2.ganho.gain.value = 0;
+    nova2.ganho.connect(saida.musica);
+    carregar(nome).then((buf) => {
+      if (tocando !== nova2 || !buf) return;
+      const f = ctx.createBufferSource();
+      f.buffer = buf;
+      f.loop = true;
+      f.loopStart = musicas_default.sobra;
+      f.loopEnd = musicas_default.sobra + musicas_default.duracao[nome];
+      f.connect(nova2.ganho);
+      f.start(0, musicas_default.sobra);
+      nova2.fonte = f;
+      nova2.ganho.gain.setTargetAtTime(pedido.nivel, ctx.currentTime, 0.15);
+    });
+  }
+  function musica(nome, nivel2 = 1) {
+    if (pedido.nome === nome && pedido.nivel === nivel2) return;
+    pedido = { nome, nivel: nivel2 };
+    aplicar();
+  }
+  function envelope(forca2, t2, dur) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t2);
+    g.gain.linearRampToValueAtTime(forca2, t2 + 8e-3);
+    g.gain.exponentialRampToValueAtTime(1e-3, t2 + dur);
+    g.connect(saida.efeitos);
+    return g;
+  }
+  function tom(de, ate, dur, forca2 = 0.2, tipo = "square", atraso = 0) {
+    const t2 = ctx.currentTime + atraso, o = ctx.createOscillator();
+    o.type = tipo;
+    o.frequency.setValueAtTime(de, t2);
+    o.frequency.exponentialRampToValueAtTime(ate, t2 + dur);
+    o.connect(envelope(forca2, t2, dur));
+    o.start(t2);
+    o.stop(t2 + dur + 0.02);
+  }
+  function chiado(de, ate, dur, forca2 = 0.3, q = 1, atraso = 0) {
+    const t2 = ctx.currentTime + atraso, f = ctx.createBufferSource(), passa = ctx.createBiquadFilter();
+    f.buffer = ruido2;
+    f.loop = true;
+    passa.type = "bandpass";
+    passa.Q.value = q;
+    passa.frequency.setValueAtTime(de, t2);
+    passa.frequency.exponentialRampToValueAtTime(ate, t2 + dur);
+    f.connect(passa);
+    passa.connect(envelope(forca2, t2, dur));
+    f.start(t2);
+    f.stop(t2 + dur + 0.02);
+  }
+  const turbo = () => {
+    chiado(400, 3200, 0.7, 0.55);
+    tom(110, 440, 0.5, 0.16, "sawtooth");
+  };
+  const batida = () => {
+    chiado(900, 120, 0.28, 0.9, 0.7);
+    tom(150, 45, 0.25, 0.45, "sine");
+  };
+  const EFEITOS = {
+    clique: () => tom(900, 600, 0.06, 0.12, "triangle"),
+    conta: () => tom(440, 440, 0.18, 0.25),
+    ja: () => tom(880, 880, 0.45, 0.3),
+    perfeita: () => {
+      turbo();
+      tom(660, 1320, 0.25, 0.15, "square", 0.05);
+    },
+    queimou: () => {
+      tom(140, 90, 0.45, 0.3, "sawtooth");
+      tom(147, 95, 0.45, 0.3, "sawtooth");
+    },
+    turbo,
+    especial: () => {
+      turbo();
+      tom(220, 880, 0.6, 0.2, "square", 0.08);
+    },
+    placa: () => {
+      chiado(1200, 4e3, 0.35, 0.4, 2);
+      tom(330, 990, 0.3, 0.14, "sawtooth");
+    },
+    muro: batida,
+    bate: batida,
+    oleo: () => {
+      chiado(1800, 300, 0.7, 0.45, 4);
+      tom(600, 150, 0.7, 0.14, "triangle");
+    },
+    volta: () => {
+      tom(660, 660, 0.14, 0.2);
+      tom(990, 990, 0.3, 0.2, "square", 0.14);
+    },
+    vitoria: () => [523, 659, 784, 1047].forEach((f, i) => tom(f, f, i < 3 ? 0.18 : 0.7, 0.22, "square", i * 0.15)),
+    derrota: () => [392, 330, 262].forEach((f, i) => tom(f, f * 0.97, i < 2 ? 0.22 : 0.7, 0.22, "sawtooth", i * 0.2)),
+    saiu: () => tom(500, 200, 0.3, 0.15, "triangle"),
+    eliminado: () => {
+      batida();
+      tom(300, 60, 0.9, 0.3, "sawtooth", 0.1);
+    }
+  };
+  function efeito(nome) {
+    if (!ctx || ctx.state !== "running" || !EFEITOS[nome]) return;
+    tocados[nome] = (tocados[nome] || 0) + 1;
+    EFEITOS[nome]();
+  }
+  function ligarMotor() {
+    const filtro = ctx.createBiquadFilter(), volumeMotor = ctx.createGain(), grave = ctx.createOscillator(), agudo = ctx.createOscillator();
+    filtro.type = "lowpass";
+    volumeMotor.gain.value = 0;
+    grave.type = "square";
+    agudo.type = "sawtooth";
+    grave.connect(filtro);
+    agudo.connect(filtro);
+    filtro.connect(volumeMotor);
+    volumeMotor.connect(saida.efeitos);
+    const pneu = ctx.createBufferSource(), agudoPneu = ctx.createBiquadFilter(), volumePneu = ctx.createGain();
+    pneu.buffer = ruido2;
+    pneu.loop = true;
+    agudoPneu.type = "bandpass";
+    agudoPneu.frequency.value = 1700;
+    agudoPneu.Q.value = 7;
+    volumePneu.gain.value = 0;
+    pneu.connect(agudoPneu);
+    agudoPneu.connect(volumePneu);
+    volumePneu.connect(saida.efeitos);
+    grave.start();
+    agudo.start();
+    pneu.start();
+    return { filtro, grave, agudo, volumeMotor, volumePneu };
+  }
+  function motor(ligado, { giro = null, vel = 0, drift = false, turbo: noTurbo = false } = {}) {
+    if (!ctx || ctx.state !== "running" || !ronco && !ligado) return;
+    ronco ||= ligarMotor();
+    const m = Math.min(1, vel) * 3.999, marcha = Math.floor(m);
+    const f = giro !== null ? 50 + giro * 150 : 46 + marcha * 14 + (m - marcha) * 62 + (noTurbo ? 30 : 0);
+    const t2 = ctx.currentTime;
+    ronco.agudo.frequency.setTargetAtTime(f, t2, 0.04);
+    ronco.grave.frequency.setTargetAtTime(f / 2, t2, 0.04);
+    ronco.filtro.frequency.setTargetAtTime(350 + f * 5, t2, 0.06);
+    ronco.volumeMotor.gain.setTargetAtTime(ligado ? 0.1 : 0, t2, 0.06);
+    ronco.volumePneu.gain.setTargetAtTime(ligado && drift ? 0.22 : 0, t2, 0.05);
+  }
+  function destravar() {
+    if (!ctx) {
+      montar();
+      aplicar();
+    }
+    if (ctx && ctx.state !== "running" && !document.hidden) ctx.resume().catch(() => {
+    });
+  }
+  for (const tipo of ["pointerup", "touchend", "click", "keydown"]) window.addEventListener(tipo, destravar, true);
+  document.addEventListener("visibilitychange", () => {
+    if (ctx) (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {
+    });
+  });
+  function forca(k) {
+    if (!ctx) return 0;
+    const d = new Float32Array(medidor[k].fftSize);
+    medidor[k].getFloatTimeDomainData(d);
+    return Math.sqrt(d.reduce((s, v) => s + v * v, 0) / d.length);
+  }
+  const estado2 = () => ({ contexto: ctx?.state ?? null, musica: tocando?.fonte ? tocando.nome : null, nivel: pedido.nivel, forcaMusica: forca("musica"), forcaEfeitos: forca("efeitos"), tocados: { ...tocados } });
+  return { musica, efeito, motor, volume, estado: estado2 };
+}
+
 // src/balanceamento.js
 var NIVEIS_DE_JOGO = {
   facil: {
@@ -34746,12 +34966,12 @@ var LADO_CABECA = 25;
 function criarPonte(cena2, renderer2, tex, cabeca) {
   const M = criarMateriais(tex), estatico = new Group();
   for (const n of ["tabua", "limo", "viga", "ouro", "longe", "fundo", "corda", "papel"]) M[n].userData.semSombra = true;
-  const caminho = (s) => {
+  const caminho2 = (s) => {
     const f = s / DS, i = Math.floor(f), k = f - i, a = pontos2[mod(i)], b = pontos2[mod(i + 1)];
     return { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k, ang: a.ang + Math.atan2(Math.sin(b.ang - a.ang), Math.cos(b.ang - a.ang)) * k };
   };
   const em = (s, lado = 0, y = 0) => {
-    const p = caminho(s);
+    const p = caminho2(s);
     return new Vector3(p.x - Math.cos(p.ang) * lado, y, p.z + Math.sin(p.ang) * lado);
   };
   const add = (geo, mat, pos2, ry2 = 0) => {
@@ -34839,18 +35059,18 @@ function criarPonte(cena2, renderer2, tex, cabeca) {
   for (let s = 8; s < COMPRIMENTO; s += passoLanterna) for (const l of [-1, 1]) {
     if (perto(s, PORTAL, 9)) continue;
     add(new CylinderGeometry(0.16, 0.2, 5.4, 6), M.laca, em(s, l * (BEIRA + 0.35), 2.7));
-    add(caixaUV(1.3, 0.18, 0.18), M.ferro, em(s, l * (BEIRA - 0.2), 5.3), caminho(s).ang);
+    add(caixaUV(1.3, 0.18, 0.18), M.ferro, em(s, l * (BEIRA - 0.2), 5.3), caminho2(s).ang);
     const c = em(s, l * (BEIRA - 0.75), 4.45);
     add(new SphereGeometry(0.55, 10, 8), M.papel, c).scale.set(1, 1.3, 1);
     for (const y of [0.74, -0.74]) add(new CylinderGeometry(0.26, 0.26, 0.14, 8), M.ferro, c.clone().setY(c.y + y));
   }
   const passoCavalete = COMPRIMENTO / Math.round(COMPRIMENTO / 15);
   for (let s = 0; s < COMPRIMENTO - 1; s += passoCavalete) {
-    add(caixaUV(25, 0.8, 0.8), M.tronco, em(s, 0, -1.6), caminho(s).ang);
+    add(caixaUV(25, 0.8, 0.8), M.tronco, em(s, 0, -1.6), caminho2(s).ang);
     for (const l of [-1, 1]) {
       add(new CylinderGeometry(0.7, 0.95, 32, 8), M.tronco, em(s, l * 9.5, -17.6));
       const d = add(new CylinderGeometry(0.34, 0.34, 21, 6), M.tronco, em(s, 0, -11));
-      d.rotation.set(0, caminho(s).ang, l * 1, "YXZ");
+      d.rotation.set(0, caminho2(s).ang, l * 1, "YXZ");
     }
   }
   const CEL = 20, grade2 = /* @__PURE__ */ new Map();
@@ -34908,7 +35128,7 @@ function criarPonte(cena2, renderer2, tex, cabeca) {
   add(new PlaneGeometry(1600, 1600).rotateX(-Math.PI / 2), M.fundo, new Vector3(90, -31, 20));
   const gp = portal(M, 25);
   gp.position.copy(em(PORTAL));
-  gp.rotation.y = caminho(PORTAL).ang;
+  gp.rotation.y = caminho2(PORTAL).ang;
   estatico.add(gp);
   const chamas = [];
   for (const l of [-1, 1]) {
@@ -34976,7 +35196,7 @@ function criarPonte(cena2, renderer2, tex, cabeca) {
   return {
     lugarCabeca,
     em,
-    caminho,
+    caminho: caminho2,
     animar(t2, foco) {
       for (const s of linguas) {
         const { p, k } = s.userData, v = Math.sin(t2 * (9 + k) + k * 2);
@@ -52756,11 +52976,31 @@ safe-buffer/index.js:
   (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
 */
 
-// src/rede/ligacao.js
-var PREFIXO = "drivecombat-";
-var pontes = () => window.PONTE_URLS ?? ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
-var novoPeer = (id) => id ? new $416260bce337df90$export$ecd1fc136c422448(id, window.OPCOES_PEER ?? {}) : new $416260bce337df90$export$ecd1fc136c422448(window.OPCOES_PEER ?? {});
-var topico = (codigo, resto) => `drivecombat/v1/${codigo}/${resto}`;
+// src/rede/retransmissao.js
+var ENDERECO = location.origin === "https://treinadorlala.github.io" ? "https://arkraft-turn.arkraft-jogos.workers.dev" : "";
+var endereco = () => window.TURN_URL ?? ENDERECO;
+var temRetransmissao = () => !!endereco();
+async function buscarServidores() {
+  const desistir = new AbortController();
+  const prazo = setTimeout(() => desistir.abort(), 3500);
+  try {
+    const r = await fetch(endereco(), { signal: desistir.signal, cache: "no-store" });
+    const { iceServers } = await r.json();
+    const lista2 = [iceServers].flat().map((s) => ({ ...s, urls: [s.urls].flat().filter((u) => !/:53(\?|$)/.test(u)) })).filter((s) => s.urls.length);
+    return lista2.length ? lista2 : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(prazo);
+  }
+}
+
+// src/rede/canal.js
+var JOGO_ID = "drivecombat";
+var PONTES = () => window.PONTE_URLS ?? ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
+var idDaSala = (codigo) => `${JOGO_ID}-${codigo}`;
+var topico = (codigo, resto) => `${JOGO_ID}/v1/${codigo}/${resto}`;
+var qos = (m) => ({ qos: ["q", "e", "oi", "eco"].includes(m.t) ? 0 : 1 });
 var sorteio = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join("");
 var lerJSON = (m) => {
   try {
@@ -52769,176 +53009,296 @@ var lerJSON = (m) => {
     return null;
   }
 };
-var objeto = (d) => d !== null && typeof d === "object";
-var conexao = (via, enviar2, fechar) => ({ via, enviar: enviar2, fechar, cheio: () => false, aoReceber() {
-}, aoFechar() {
-} });
-function direta(dc2) {
-  const texto = dc2.serialization === "raw";
-  const c = conexao("direta", (x2) => {
-    if (dc2.open) dc2.send(texto ? JSON.stringify(x2) : x2);
-  }, () => dc2.close());
-  c.cheio = () => (dc2.dataChannel?.bufferedAmount ?? 0) > 24e3;
-  dc2.on("data", (d) => {
-    const x2 = typeof d === "string" ? lerJSON(d) : d;
-    if (objeto(x2)) c.aoReceber(x2);
+var servidores = null;
+function comServidores(comecar) {
+  if (!temRetransmissao()) return comecar();
+  buscarServidores().then((lista2) => {
+    servidores = lista2 ?? servidores;
+    comecar();
   });
-  dc2.on("close", () => c.aoFechar());
-  return c;
+}
+function novoPeer(id) {
+  const opcoes2 = { ...window.OPCOES_PEER };
+  if (servidores) opcoes2.config = { iceServers: servidores, iceTransportPolicy: window.SO_RETRANSMISSAO ? "relay" : "all" };
+  return id ? new $416260bce337df90$export$ecd1fc136c422448(id, opcoes2) : new $416260bce337df90$export$ecd1fc136c422448(opcoes2);
+}
+async function passaPeloServidor(pc2) {
+  const dados = await pc2.getStats();
+  let par;
+  dados.forEach((d) => d.type === "transport" && d.selectedCandidatePairId && (par = dados.get(d.selectedCandidatePairId)));
+  if (!par) dados.forEach((d) => d.type === "candidate-pair" && d.nominated && d.state === "succeeded" && (par = d));
+  return par ? [par.localCandidateId, par.remoteCandidateId].some((id) => dados.get(id)?.candidateType === "relay") : null;
+}
+function criarCanal(direto, mandar, desligar) {
+  let ouvidoEm = Date.now(), vivo = true;
+  const canal = {
+    direto,
+    atraso: 0,
+    cheio: () => false,
+    enviar: (m) => {
+      if (vivo) mandar(m);
+    },
+    ouvir: () => {
+    },
+    caiu: () => {
+    },
+    fechar() {
+      if (!vivo) return;
+      vivo = false;
+      clearInterval(pulso);
+      desligar();
+    }
+  };
+  const morrer = () => {
+    if (!vivo) return;
+    canal.fechar();
+    canal.caiu();
+  };
+  const pulso = setInterval(() => {
+    if (Date.now() - ouvidoEm > 12e3) return morrer();
+    canal.enviar({ t: "oi", em: Math.round(performance.now()) });
+  }, 2e3);
+  const chegou = (m) => {
+    if (!vivo || typeof m !== "object" || !m || typeof m.t !== "string") return;
+    ouvidoEm = Date.now();
+    if (m.t === "oi") {
+      if (typeof m.em === "number") canal.enviar({ t: "eco", em: m.em });
+    } else if (m.t === "eco") canal.atraso = Math.max(1, Math.round(performance.now() - Number(m.em)));
+    else canal.ouvir(m);
+  };
+  return { canal, chegou, morrer };
+}
+function pelaLigacaoDireta(c) {
+  const texto = c.serialization === "raw";
+  const k = criarCanal(true, (m) => {
+    if (c.open) c.send(texto ? JSON.stringify(m) : m);
+  }, () => {
+    clearInterval(olheiro);
+    setTimeout(() => c.close(), 300);
+  });
+  const olhar = () => c.peerConnection && passaPeloServidor(c.peerConnection).then((sim) => {
+    if (sim !== null) k.canal.retransmitido = sim;
+  }, () => {
+  });
+  const olheiro = setInterval(olhar, 1e3);
+  olhar();
+  k.canal.cheio = () => (c.dataChannel?.bufferedAmount ?? 0) > 24e3;
+  c.on("data", (d) => k.chegou(typeof d === "string" ? lerJSON(d) : d));
+  c.on("close", k.morrer);
+  return k.canal;
+}
+function ligarPontes() {
+  return PONTES().map((url) => {
+    const x2 = F$.connect(url, { reconnectPeriod: 4e3, connectTimeout: 8e3 });
+    x2.on("error", () => {
+    });
+    return x2;
+  });
 }
 function hospedar(codigo, chegou) {
   if (window.REDE_LOCAL) return Promise.resolve(hospedarLocal(codigo, chegou));
   return new Promise((ok, falha) => {
-    let pronto = false, fechado = false;
-    const peer = novoPeer(PREFIXO + codigo), clientes = [], vivos = /* @__PURE__ */ new Map();
+    let fechada = false, pronta = false, peer = null, clientes = [];
+    const pelaPonte = /* @__PURE__ */ new Map();
+    const escutarDireto = () => {
+      if (fechada || window.SEM_DIRETO) return;
+      peer = novoPeer(idDaSala(codigo));
+      peer.on("open", abriu);
+      peer.on("connection", (c) => c.on("open", () => chegou(pelaLigacaoDireta(c))));
+      peer.on("disconnected", () => setTimeout(() => !fechada && peer && !peer.destroyed && peer.reconnect(), 3e3));
+      peer.on("error", (e) => {
+        if (e.type === "unavailable-id" && !pronta) {
+          fechar();
+          return falha(new Error("ocupado"));
+        }
+        if (e.type !== "peer-unavailable" && peer && !peer.open) {
+          peer.destroy();
+          setTimeout(escutarDireto, 4e3);
+        }
+      });
+    };
+    const voltou = () => {
+      if (!document.hidden && peer?.disconnected && !peer.destroyed) peer.reconnect();
+    };
     const fechar = () => {
-      fechado = true;
+      fechada = true;
       clearTimeout(prazo);
-      peer.destroy();
-      clientes.forEach((x2) => x2.end(true));
+      document.removeEventListener("visibilitychange", voltou);
+      for (const k of pelaPonte.values()) k.canal.fechar();
+      setTimeout(() => {
+        peer?.destroy();
+        clientes.forEach((x2) => x2.end());
+      }, 500);
     };
     const abriu = () => {
-      if (pronto || fechado) return;
-      pronto = true;
+      if (pronta || fechada) return;
+      pronta = true;
       clearTimeout(prazo);
       ok({ fechar });
     };
     const prazo = setTimeout(() => {
       fechar();
       falha(new Error("sem rede"));
-    }, 12e3);
-    peer.on("open", abriu);
-    peer.on("connection", (dc2) => dc2.on("open", () => chegou(direta(dc2))));
-    peer.on("disconnected", () => setTimeout(() => {
-      if (!fechado && !peer.destroyed) peer.reconnect();
-    }, 3e3));
-    peer.on("error", (e) => {
-      if (e.type === "unavailable-id" && !pronto) {
-        fechar();
-        falha(new Error("ocupado"));
-      }
-    });
-    for (const url of pontes()) {
-      const cliente = F$.connect(url, { reconnectPeriod: 5e3, connectTimeout: 8e3 });
-      clientes.push(cliente);
-      cliente.on("error", () => {
-      });
-      cliente.on("connect", () => cliente.subscribe(topico(codigo, "dono"), abriu));
-      cliente.on("message", (_, m) => {
-        const d = lerJSON(m);
-        if (!objeto(d) || !/^[a-z0-9]{8,20}$/.test(d.de) || !objeto(d.m)) return;
-        let c = vivos.get(d.de);
-        if (!c) {
-          c = conexao("ponte", (x2) => c.servidor.publish(topico(codigo, "j/" + d.de), JSON.stringify(x2)), () => vivos.delete(d.de));
-          c.servidor = cliente;
-          vivos.set(d.de, c);
-          chegou(c);
+    }, 15e3);
+    document.addEventListener("visibilitychange", voltou);
+    comServidores(escutarDireto);
+    clientes = ligarPontes();
+    for (const cliente of clientes) {
+      cliente.on("connect", () => cliente.subscribe(topico(codigo, "org"), { qos: 1 }, (erro) => {
+        if (!erro) abriu();
+      }));
+      cliente.on("message", (_, bruto) => {
+        const d = lerJSON(bruto);
+        if (!d || !/^[a-z0-9]{8,20}$/.test(d.de)) return;
+        let k = pelaPonte.get(d.de);
+        if (!k) {
+          if (d.m?.t !== "ola") return;
+          k = criarCanal(false, (m) => cliente.publish(topico(codigo, `j/${d.de}`), JSON.stringify(m), qos(m)), () => pelaPonte.delete(d.de));
+          pelaPonte.set(d.de, k);
+          chegou(k.canal);
         }
-        c.servidor = cliente;
-        c.aoReceber(d.m);
+        k.chegou(d.m);
       });
     }
   });
 }
-async function entrar(codigo) {
-  if (window.REDE_LOCAL) return entrarLocal(codigo);
-  return new Promise((ok, falha) => {
-    let acabou = false, peer = null;
-    const clientes = [], id = sorteio();
-    const parar = () => {
-      acabou = true;
-      clearTimeout(reserva);
-      clearTimeout(prazo);
-    };
-    const largarPontes = (fica) => clientes.forEach((x2) => {
-      if (x2 !== fica) x2.end(true);
-    });
-    const prazo = setTimeout(() => {
-      parar();
+function entrar(codigo, ola, ligou, falhou) {
+  if (window.REDE_LOCAL) return entrarLocal(codigo, ola, ligou);
+  let acabou = false, cancelado = false, pelaPonte = null, ponteViva = false, peer = null, clientes = [];
+  let insistir, largar2, repetir, motivo = "o encontro n\xE3o respondeu";
+  const limpar = () => {
+    acabou = true;
+    clearTimeout(reserva);
+    clearTimeout(prazo);
+  };
+  const desistir = () => {
+    cancelado = true;
+    clearInterval(insistir);
+    clearInterval(repetir);
+    clearTimeout(largar2);
+    limpar();
+    peer?.destroy();
+    clientes.forEach((x2) => x2.end(true));
+  };
+  const prazo = setTimeout(() => {
+    desistir();
+    falhou();
+  }, 22e3);
+  const desistirDoDireto = () => {
+    largar2 = setTimeout(() => {
+      if (!pelaPonte || !ponteViva) return;
+      clearInterval(insistir);
       peer?.destroy();
-      largarPontes();
-      falha(new Error("sem rede"));
-    }, 2e4);
+    }, 45e3);
+  };
+  const tentarDireto = () => {
+    if (window.SEM_DIRETO || cancelado) return;
     peer = novoPeer();
-    peer.on("error", () => {
-    });
-    peer.on("open", () => {
-      const dc2 = peer.connect(PREFIXO + codigo, { reliable: true, serialization: "raw" });
-      dc2.on("open", () => {
-        if (acabou) return;
-        parar();
-        largarPontes();
-        const c = direta(dc2), fecharDc = c.fechar;
-        c.fechar = () => {
-          fecharDc();
-          setTimeout(() => peer.destroy(), 200);
-        };
-        ok(c);
+    let tentativa2 = null, ligado = false;
+    const chamar = () => {
+      if (ligado || cancelado || !peer?.open || peer.destroyed) return;
+      tentativa2?.close();
+      const c = tentativa2 = peer.connect(idDaSala(codigo), { reliable: true, serialization: "raw" });
+      c.on("iceStateChanged", (estado2) => {
+        if (estado2 === "checking" || estado2 === "failed") motivo = "a rede est\xE1 bloqueando";
       });
-    });
-    const pelaPonte = () => {
-      if (acabou) return;
-      let escolhido = null;
-      const publicar = (lista2, x2) => {
-        for (const cliente of lista2) if (cliente.connected) cliente.publish(topico(codigo, "dono"), JSON.stringify({ de: id, m: x2 }));
-      };
-      const c = conexao("ponte", (x2) => publicar(escolhido ? [escolhido] : clientes, x2), () => largarPontes());
-      for (const url of pontes()) {
-        const cliente = F$.connect(url, { reconnectPeriod: 5e3, connectTimeout: 8e3 });
-        clientes.push(cliente);
-        cliente.on("error", () => {
-        });
-        cliente.on("connect", () => cliente.subscribe(topico(codigo, "j/" + id), () => {
-          if (!escolhido) publicar([cliente], { t: "oi" });
-        }));
-        cliente.on("message", (_, m) => {
-          const d = lerJSON(m);
-          if (!objeto(d)) return;
-          if (!escolhido) {
-            if (acabou) return;
-            parar();
-            peer.destroy();
-            escolhido = cliente;
-            largarPontes(cliente);
-            ok(c);
-          }
-          if (cliente === escolhido) c.aoReceber(d);
-        });
-      }
+      c.on("open", () => {
+        if (ligado || cancelado || acabou && !ponteViva) return void c.close();
+        ligado = true;
+        clearInterval(insistir);
+        clearInterval(repetir);
+        if (pelaPonte) pelaPonte.fechar();
+        else clientes.forEach((x2) => x2.end(true));
+        limpar();
+        const canal = pelaLigacaoDireta(c);
+        ligou(canal);
+        canal.enviar(ola());
+      });
     };
-    const reserva = setTimeout(pelaPonte, 6e3);
+    peer.on("open", () => {
+      motivo = "a sala n\xE3o respondeu";
+      chamar();
+      clearInterval(insistir);
+      insistir = setInterval(chamar, 9e3);
+    });
+    peer.on("error", (e) => {
+      if (e.type === "peer-unavailable") motivo = "a sala n\xE3o estava no encontro";
+    });
+  };
+  const tentarPonte = () => {
+    if (acabou) return;
+    clientes = ligarPontes();
+    const id = sorteio();
+    let escolhido = null, k = null;
+    const publicar = (m) => {
+      for (const x2 of escolhido ? [escolhido] : clientes) if (x2.connected) x2.publish(topico(codigo, "org"), JSON.stringify({ de: id, m }), qos(m));
+    };
+    repetir = setInterval(() => {
+      if (!escolhido) publicar(ola());
+    }, 1500);
+    for (const cliente of clientes) {
+      cliente.on("connect", () => cliente.subscribe(topico(codigo, `j/${id}`), { qos: 1 }, () => !escolhido && publicar(ola())));
+      cliente.on("message", (_, bruto) => {
+        const d = lerJSON(bruto);
+        if (!d) return;
+        if (!escolhido) {
+          if (acabou) return;
+          limpar();
+          clearInterval(repetir);
+          desistirDoDireto();
+          escolhido = cliente;
+          clientes.filter((x2) => x2 !== cliente).forEach((x2) => x2.end(true));
+          k = criarCanal(false, publicar, () => {
+            ponteViva = false;
+            setTimeout(() => cliente.end(), 300);
+          });
+          k.canal.motivo = () => motivo;
+          pelaPonte = k.canal;
+          ponteViva = true;
+          ligou(k.canal);
+        }
+        if (cliente === escolhido) k.chegou(d);
+      });
+    }
+  };
+  comServidores(() => {
+    if (!cancelado && !acabou) setTimeout(tentarDireto, window.ATRASO_DIRETO ?? 0);
   });
+  const reserva = setTimeout(tentarPonte, window.SEM_DIRETO ? 0 : 6e3);
+  return desistir;
 }
 function hospedarLocal(codigo, chegou) {
-  const canal = new BroadcastChannel(PREFIXO + codigo), vivos = /* @__PURE__ */ new Map();
-  canal.onmessage = ({ data }) => {
+  const radio = new BroadcastChannel(idDaSala(codigo)), vivos = /* @__PURE__ */ new Map();
+  radio.onmessage = ({ data }) => {
     if (data.para !== "dono") return;
-    let c = vivos.get(data.de);
-    if (!c) {
-      c = conexao("local", (x2) => canal.postMessage({ para: data.de, m: x2 }), () => vivos.delete(data.de));
-      vivos.set(data.de, c);
-      chegou(c);
+    let k = vivos.get(data.de);
+    if (!k) {
+      if (data.m?.t !== "ola") return;
+      k = criarCanal(true, (m) => radio.postMessage({ para: data.de, m }), () => vivos.delete(data.de));
+      vivos.set(data.de, k);
+      chegou(k.canal);
     }
-    c.aoReceber(data.m);
+    k.chegou(data.m);
   };
-  return { fechar: () => canal.close() };
+  return { fechar: () => {
+    for (const k of vivos.values()) k.canal.fechar();
+    radio.close();
+  } };
 }
-function entrarLocal(codigo) {
-  const canal = new BroadcastChannel(PREFIXO + codigo), id = sorteio();
-  let fechado = false;
-  const c = conexao("local", (x2) => {
-    if (!fechado) canal.postMessage({ para: "dono", de: id, m: x2 });
-  }, () => {
-    fechado = true;
-    canal.close();
-  });
-  canal.onmessage = ({ data }) => {
-    if (data.para === id) c.aoReceber(data.m);
+function entrarLocal(codigo, ola, ligou) {
+  const radio = new BroadcastChannel(idDaSala(codigo)), id = sorteio();
+  const k = criarCanal(true, (m) => radio.postMessage({ para: "dono", de: id, m }), () => radio.close());
+  radio.onmessage = ({ data }) => {
+    if (data.para === id) k.chegou(data.m);
   };
-  return c;
+  ligou(k.canal);
+  k.canal.enviar(ola());
+  return () => k.canal.fechar();
 }
 
 // src/rede/sala.js
+var RESERVA = 18;
+var NAO_ACHOU = "Sala n\xE3o encontrada. Confira o c\xF3digo.";
 var LETRAS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 var novoCodigo = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => LETRAS[b % LETRAS.length]).join("");
 var limparCodigo = (t2) => String(t2 ?? "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
@@ -52947,6 +53307,20 @@ var indice = (n) => Number.isInteger(n) && n >= 0 && n < 4 ? n : 0;
 var perfil = (d) => ({ nome: limparNome(d.nome), carro: indice(d.carro), piloto: indice(d.piloto) });
 var valida = (e) => Array.isArray(e) && e.length === 9 && e.every(Number.isFinite);
 var agora = () => performance.now() / 1e3;
+var nada = () => {
+};
+var caminho = (c) => !c.direto ? "ponte" : c.retransmitido ? "servidor" : "direta";
+function meuAparelho() {
+  if (window.APARELHO) return window.APARELHO;
+  const novo = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => (b % 36).toString(36)).join("");
+  try {
+    let id = localStorage.getItem("drive-aparelho");
+    if (!id) localStorage.setItem("drive-aparelho", id = novo());
+    return id;
+  } catch {
+    return novo();
+  }
+}
 function montarGrade(jogadores) {
   const grade2 = jogadores.slice(0, 4).map((j, vaga) => ({ ...j, vaga, robo: false }));
   for (let vaga = grade2.length; vaga < 4; vaga++) {
@@ -52957,8 +53331,9 @@ function montarGrade(jogadores) {
   return grade2;
 }
 async function abrirSala(meu, ev) {
-  let eu2 = perfil(meu), codigo, servico, contador = 0, numero = 0, emCorrida2 = false, rodada = 0, fechada = false;
+  let eu2 = perfil(meu), codigo, servico, contador = 0, numero = 0, aviso2 = 0, emCorrida2 = false, fechada = false, naGrade = /* @__PURE__ */ new Set();
   const ligados = /* @__PURE__ */ new Map();
+  const lugares = /* @__PURE__ */ new Map();
   for (let tentativa2 = 0; !servico; tentativa2++) {
     codigo = novoCodigo();
     try {
@@ -52967,65 +53342,84 @@ async function abrirSala(meu, ev) {
       if (e.message !== "ocupado" || tentativa2 > 3) throw e;
     }
   }
-  const jogadores = () => [{ id: "dono", ...eu2 }, ...[...ligados].map(([id, l]) => ({ id, ...l.perfil }))];
+  const jogadores = () => [{ id: "dono", ...eu2 }, ...[...ligados].map(([id, l]) => ({ id, ...l.perfil, ...l.c ? {} : { fora: true } }))];
   function avisar() {
     const lista2 = jogadores();
-    for (const [id, l] of ligados) l.c.enviar({ t: "sala", voce: id, jogadores: lista2, emCorrida: emCorrida2 });
+    for (const [id, l] of ligados) l.c?.enviar({ t: "sala", voce: id, jogadores: lista2, emCorrida: emCorrida2, n: numero });
     ev.lista(lista2, "dono", emCorrida2);
+  }
+  function mandar(l, m) {
+    l.pendente = { m: { ...m, k: ++aviso2 }, em: agora() };
+    l.c.enviar(l.pendente.m);
   }
   function remover(id) {
     const l = ligados.get(id);
     if (!l) return;
     ligados.delete(id);
-    l.c.fechar();
+    l.c?.fechar();
     ev.saiu(id);
     if (!fechada) avisar();
   }
   function chegou(c) {
     let id = null;
-    c.aoReceber = (d) => {
+    c.ouvir = (d) => {
       if (fechada) return;
-      if (d.t === "ping") {
-        c.enviar({ t: "eco", em: d.em });
-      }
-      if (d.t === "oi" && !id) {
-        c.enviar({ t: "oi" });
-        return;
-      }
-      if (d.t === "entrar") {
-        if (!id || !ligados.has(id)) {
-          if (ligados.size >= 3) {
-            c.enviar({ t: "cheia" });
-            return;
-          }
-          id = "j" + ++contador;
+      if (d.t === "ola") {
+        const aparelho = String(d.id);
+        if (!/^[a-z0-9]{8,40}$/.test(aparelho)) return;
+        const quem = lugares.get(aparelho) ?? "j" + (contador + 1);
+        const antes = ligados.get(quem);
+        if (!antes && ligados.size >= 3) {
+          c.enviar({ t: "cheia" });
+          return;
         }
-        ligados.set(id, { c, visto: agora(), perfil: perfil(d) });
+        if (!lugares.has(aparelho)) {
+          lugares.set(aparelho, quem);
+          contador++;
+        }
+        id = quem;
+        if (antes?.c && antes.c !== c) {
+          antes.c.ouvir = antes.c.caiu = nada;
+          antes.c.fechar();
+        }
+        const l2 = { c, perfil: perfil(d), fora: 0, pendente: antes?.pendente ?? null, foto: 0 };
+        ligados.set(id, l2);
         avisar();
         return;
       }
       const l = ligados.get(id);
-      if (!l) return;
-      l.visto = agora();
-      if (d.t === "eco") l.atraso = Math.max(1, Math.round((agora() - d.em) * 1e3));
-      else if (d.t === "sair") remover(id);
-      else if (d.t === "estado" && d.n === numero && valida(d.e) && Number.isFinite(d.tm)) ev.estado(id, "j", d.tm, d.e);
+      if (!l || l.c !== c) return;
+      if (d.t === "sair") remover(id);
+      else if (d.t === "ok") {
+        if (l.pendente?.m.k === d.k) l.pendente = null;
+      } else if (d.t === "e" && emCorrida2 && d.n === numero && naGrade.has(id) && valida(d.e) && Number.isFinite(d.tm)) ev.estado(id, "j", d.tm, d.e);
     };
-    c.aoFechar = () => remover(id);
+    c.caiu = () => {
+      const l = ligados.get(id);
+      if (fechada || !l || l.c !== c) return;
+      l.c = null;
+      l.fora = agora();
+      ev.saiu(id);
+      avisar();
+    };
   }
   const relogio = setInterval(() => {
     for (const [id, l] of ligados) {
-      if (agora() - l.visto > 10) remover(id);
-      else l.c.enviar({ t: "ping", em: agora() });
+      if (!l.c) {
+        if (agora() - l.fora > RESERVA) remover(id);
+      } else if (l.pendente && agora() - l.pendente.em >= 1.5) {
+        l.pendente.em = agora();
+        l.c.enviar(l.pendente.m);
+      }
     }
-  }, 1e3);
+  }, 500);
   return {
     papel: "dono",
     codigo,
-    // como está a ligação de cada convidado: { via, atraso em ms }
+    // como está a ligação de cada convidado: { via: direta | servidor | ponte | fora, atraso em ms }
     ligacao(id) {
       const l = ligados.get(id);
-      return l ? { via: l.c.via, atraso: l.atraso || 0 } : null;
+      return !l ? null : l.c ? { via: caminho(l.c), atraso: l.c.atraso } : { via: "fora", atraso: 0 };
     },
     escolher(p) {
       eu2 = perfil(p);
@@ -53034,39 +53428,48 @@ async function abrirSala(meu, ev) {
     largar(nivel2 = "normal") {
       numero++;
       emCorrida2 = true;
-      const grade2 = montarGrade(jogadores());
-      for (const [, l] of ligados) l.c.enviar({ t: "largar", n: numero, grade: grade2, nivel: nivel2 });
+      const grade2 = montarGrade(jogadores().filter((j) => !j.fora));
+      naGrade = new Set(grade2.filter((g) => !g.robo).map((g) => g.id));
+      for (const [, l] of ligados) if (l.c) mandar(l, { t: "largar", n: numero, grade: grade2, nivel: nivel2 });
       ev.largar(numero, grade2, "dono", nivel2);
     },
-    // entradas: [id, origem, tm, estado]. Pela ponte vai uma a cada duas, para não lotar o servidor
+    // entradas: [id, origem, tm, estado]. Cada convidado no seu ritmo: um lento não atrasa os outros
     mundo(entradas) {
-      rodada++;
-      for (const [, l] of ligados) if ((l.c.via !== "ponte" || rodada % 2) && !l.c.cheio()) l.c.enviar({ t: "mundo", n: numero, c: entradas });
+      const t2 = performance.now();
+      for (const [, l] of ligados) {
+        if (!l.c) continue;
+        const cada = l.c.atraso > 800 ? 180 : l.c.direto ? 50 : 100;
+        if (t2 - l.foto < cada - 8 || l.c.cheio()) continue;
+        l.foto = t2;
+        l.c.enviar({ t: "q", n: numero, c: entradas });
+      }
     },
     voltar() {
       emCorrida2 = false;
-      for (const [, l] of ligados) l.c.enviar({ t: "voltar" });
+      for (const [, l] of ligados) if (l.c) mandar(l, { t: "voltar" });
       ev.voltar();
       avisar();
     },
     sair() {
       fechada = true;
       clearInterval(relogio);
-      for (const [, l] of ligados) l.c.enviar({ t: "fechou" });
+      for (const [, l] of ligados) l.c?.enviar({ t: "fechou" });
       setTimeout(() => servico.fechar(), 300);
     }
   };
 }
-async function entrarSala(codigo, meu, ev) {
-  const c = await entrar(codigo);
+function entrarSala(codigo, meu, ev) {
   return new Promise((ok, falha) => {
-    let eu2 = perfil(meu), meuId2 = null, numero = 0, ouvido = agora(), saiu = false, envios = 0, relogio = 0, atraso = 0;
+    let eu2 = perfil(meu), c = null, desistir = null, meuId2 = null, numero = 0, correndo = false;
+    let saiu = false, confirmado = false, voltando = false, feito = 0, envio = 0, prazo = 0, fotos = 0;
+    const aparelho = meuAparelho();
+    const ola = () => ({ t: "ola", id: aparelho, ...eu2 });
     const acabar = () => {
       saiu = true;
-      clearInterval(relogio);
       clearInterval(pedido);
       clearTimeout(prazo);
-      c.fechar();
+      c?.fechar();
+      desistir?.();
     };
     const cair = (motivo) => {
       if (saiu) return;
@@ -53079,59 +53482,118 @@ async function entrarSala(codigo, meu, ev) {
       papel: "convidado",
       codigo,
       ligacao() {
-        return { via: c.via, atraso };
+        return !c || voltando ? { via: "fora", atraso: 0 } : { via: caminho(c), atraso: c.atraso, motivo: c.motivo?.() };
       },
+      get fotos() {
+        return fotos;
+      },
+      // só os testes: quantas fotos da corrida chegaram
+      derrubar() {
+        const x2 = c;
+        x2.fechar();
+        x2.caiu();
+      },
+      // só os testes: a ligação cai sem aviso
       escolher(p) {
         eu2 = perfil(p);
-        c.enviar({ t: "entrar", ...eu2 });
+        c?.enviar(ola());
       },
       estado(tm, e) {
-        envios++;
-        if ((c.via !== "ponte" || envios % 2) && !c.cheio()) c.enviar({ t: "estado", n: numero, tm, e });
+        const t2 = performance.now();
+        if (!c || voltando || c.cheio() || t2 - envio < (c.direto ? 50 : 90) - 8) return;
+        envio = t2;
+        c.enviar({ t: "e", n: numero, tm, e });
       },
       sair() {
         if (saiu) return;
-        c.enviar({ t: "sair" });
+        c?.enviar({ t: "sair" });
         saiu = true;
-        clearInterval(relogio);
-        setTimeout(() => c.fechar(), 300);
+        clearInterval(pedido);
+        clearTimeout(prazo);
+        const canal = c, parar = desistir;
+        setTimeout(() => {
+          canal?.fechar();
+          parar?.();
+        }, 300);
       }
     };
-    const pedido = setInterval(() => {
-      if (!meuId2) c.enviar({ t: "entrar", ...eu2 });
-    }, 2e3);
-    const prazo = setTimeout(() => cair("Sala n\xE3o encontrada. Confira o c\xF3digo."), 9e3);
-    c.aoFechar = () => cair("A liga\xE7\xE3o com a sala caiu.");
-    c.aoReceber = (d) => {
+    function ouvir(d) {
       if (saiu) return;
-      ouvido = agora();
-      if (d.t === "ping") c.enviar({ t: "eco", em: d.em });
-      else if (d.t === "eco") atraso = Math.max(1, Math.round((agora() - d.em) * 1e3));
-      else if (d.t === "cheia") cair("A sala est\xE1 cheia.");
+      if (window.PERDER === d.t) {
+        window.PERDER = null;
+        return;
+      }
+      if (d.t === "cheia") cair("A sala est\xE1 cheia.");
+      else if (d.t === "fechou") cair("O dono fechou a sala.");
       else if (d.t === "sala" && Array.isArray(d.jogadores)) {
         const primeiro = !meuId2;
         meuId2 = String(d.voce);
-        ev.lista(d.jogadores.slice(0, 4).map((j) => ({ id: String(j.id), ...perfil(j) })), meuId2, !!d.emCorrida);
+        confirmado = true;
+        if (voltando) {
+          voltando = false;
+          ev.reconectando(false);
+        }
+        ev.lista(d.jogadores.slice(0, 4).map((j) => ({ id: String(j.id), ...perfil(j), fora: !!j.fora })), meuId2, !!d.emCorrida);
+        if (correndo && (!d.emCorrida || d.n !== numero)) {
+          correndo = false;
+          ev.voltar();
+        }
         if (primeiro) {
           clearTimeout(prazo);
-          clearInterval(pedido);
-          relogio = setInterval(() => {
-            c.enviar({ t: "ping", em: agora() });
-            if (agora() - ouvido > 10) cair("Sem sinal do dono da sala.");
-          }, 1e3);
           ok(api);
         }
       } else if (!meuId2) return;
       else if (d.t === "largar" && Array.isArray(d.grade) && d.grade.length === 4) {
+        c.enviar({ t: "ok", k: d.k });
+        if (!(d.k > feito)) return;
+        feito = d.k;
         numero = d.n;
+        correndo = true;
         const nivel2 = ["facil", "normal", "dificil"].includes(d.nivel) ? d.nivel : "normal";
         ev.largar(numero, d.grade.map((g, vaga) => ({ id: String(g.id), ...perfil(g), vaga, robo: !!g.robo })), meuId2, nivel2);
-      } else if (d.t === "mundo" && d.n === numero && Array.isArray(d.c)) {
+      } else if (d.t === "voltar") {
+        c.enviar({ t: "ok", k: d.k });
+        if (!(d.k > feito)) return;
+        feito = d.k;
+        correndo = false;
+        ev.voltar();
+      } else if (d.t === "q" && correndo && d.n === numero && Array.isArray(d.c)) {
+        fotos++;
         for (const [id, origem, tm, e] of d.c.slice(0, 4)) if (id !== meuId2 && valida(e) && Number.isFinite(tm)) ev.estado(String(id), String(origem), tm, e);
-      } else if (d.t === "voltar") ev.voltar();
-      else if (d.t === "fechou") cair("O dono fechou a sala.");
-    };
-    c.enviar({ t: "entrar", ...eu2 });
+      }
+    }
+    function ligar2() {
+      desistir?.();
+      desistir = null;
+      desistir = entrar(codigo, ola, (canal) => {
+        if (saiu) return canal.fechar();
+        if (c && c !== canal) {
+          c.ouvir = c.caiu = nada;
+          c.fechar();
+        }
+        c = canal;
+        confirmado = false;
+        c.ouvir = ouvir;
+        c.caiu = () => {
+          if (saiu || c !== canal) return;
+          if (!meuId2) return cair(NAO_ACHOU);
+          c = null;
+          if (!voltando) {
+            voltando = true;
+            ev.reconectando(true);
+          }
+          ligar2();
+        };
+        if (!meuId2) {
+          clearTimeout(prazo);
+          prazo = setTimeout(() => cair(NAO_ACHOU), 9e3);
+        }
+      }, () => cair(meuId2 ? "A liga\xE7\xE3o com a sala caiu." : NAO_ACHOU));
+    }
+    const pedido = setInterval(() => {
+      if (c && !confirmado) c.enviar(ola());
+    }, 2e3);
+    ligar2();
   });
 }
 
@@ -53175,6 +53637,9 @@ function trilha() {
     }
   };
 }
+
+// src/logo.js
+var logo_default = `<svg aria-hidden="true" viewBox="0 0 380 182"><defs> <radialGradient id="logo-brilho"><stop offset="0" stop-color="#ff6a14" stop-opacity=".9"/><stop offset=".55" stop-color="#ff6a14" stop-opacity=".35"/><stop offset="1" stop-color="#ff6a14" stop-opacity="0"/></radialGradient> <linearGradient id="logo-aro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c0"/><stop offset=".45" stop-color="#f2b52c"/><stop offset="1" stop-color="#8a5410"/></linearGradient> <linearGradient id="logo-pano" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5262e"/><stop offset="1" stop-color="#4e060c"/></linearGradient> <linearGradient id="logo-fogo" x1="0" y1="0" x2="0" y2="1"><stop offset=".12" stop-color="#ffffff"/><stop offset=".36" stop-color="#ffe14a"/><stop offset=".56" stop-color="#ff9a12"/><stop offset=".82" stop-color="#f0340e"/><stop offset="1" stop-color="#a80c10"/></linearGradient> <linearGradient id="logo-vento" x1="0" x2="1"><stop offset="0" stop-color="#ff5a14" stop-opacity="0"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs> <ellipse cx="190" cy="92" rx="190" ry="92" fill="url(#logo-brilho)"/><path d="M190 86L0 56L0 80Z" fill="#ff6a14" opacity=".28"/><path d="M190 86L20 14L40 -4Z" fill="#ff6a14" opacity=".28"/><path d="M190 86L0 116L0 138Z" fill="#ff6a14" opacity=".28"/><path d="M190 86L380 56L380 80Z" fill="#ff6a14" opacity=".28"/><path d="M190 86L360 14L340 -4Z" fill="#ff6a14" opacity=".28"/><path d="M190 86L380 116L380 138Z" fill="#ff6a14" opacity=".28"/> <g transform="translate(290 26) scale(1 1) rotate(-22)"><rect x="-5" y="-6" width="5" height="100" rx="2.5" fill="url(#logo-aro)"/><circle cx="-2.5" cy="-9" r="6" fill="#f2b52c"/><g stroke="#f2b52c" stroke-width="1"><rect x="0" y="0" width="13" height="12" fill="#120608"/><rect x="0" y="12" width="13" height="12" fill="#fff6e0"/><rect x="0" y="24" width="13" height="12" fill="#120608"/><rect x="0" y="36" width="13" height="12" fill="#fff6e0"/><rect x="13" y="0" width="13" height="12" fill="#fff6e0"/><rect x="13" y="12" width="13" height="12" fill="#120608"/><rect x="13" y="24" width="13" height="12" fill="#fff6e0"/><rect x="13" y="36" width="13" height="12" fill="#120608"/><rect x="26" y="0" width="13" height="12" fill="#120608"/><rect x="26" y="12" width="13" height="12" fill="#fff6e0"/><rect x="26" y="24" width="13" height="12" fill="#120608"/><rect x="26" y="36" width="13" height="12" fill="#fff6e0"/><rect x="39" y="0" width="13" height="12" fill="#fff6e0"/><rect x="39" y="12" width="13" height="12" fill="#120608"/><rect x="39" y="24" width="13" height="12" fill="#fff6e0"/><rect x="39" y="36" width="13" height="12" fill="#120608"/><rect x="52" y="0" width="13" height="12" fill="#120608"/><rect x="52" y="12" width="13" height="12" fill="#fff6e0"/><rect x="52" y="24" width="13" height="12" fill="#120608"/><rect x="52" y="36" width="13" height="12" fill="#fff6e0"/></g></g><g transform="translate(90 26) scale(-1 1) rotate(-22)"><rect x="-5" y="-6" width="5" height="100" rx="2.5" fill="url(#logo-aro)"/><circle cx="-2.5" cy="-9" r="6" fill="#f2b52c"/><g stroke="#f2b52c" stroke-width="1"><rect x="0" y="0" width="13" height="12" fill="#120608"/><rect x="0" y="12" width="13" height="12" fill="#fff6e0"/><rect x="0" y="24" width="13" height="12" fill="#120608"/><rect x="0" y="36" width="13" height="12" fill="#fff6e0"/><rect x="13" y="0" width="13" height="12" fill="#fff6e0"/><rect x="13" y="12" width="13" height="12" fill="#120608"/><rect x="13" y="24" width="13" height="12" fill="#fff6e0"/><rect x="13" y="36" width="13" height="12" fill="#120608"/><rect x="26" y="0" width="13" height="12" fill="#120608"/><rect x="26" y="12" width="13" height="12" fill="#fff6e0"/><rect x="26" y="24" width="13" height="12" fill="#120608"/><rect x="26" y="36" width="13" height="12" fill="#fff6e0"/><rect x="39" y="0" width="13" height="12" fill="#fff6e0"/><rect x="39" y="12" width="13" height="12" fill="#120608"/><rect x="39" y="24" width="13" height="12" fill="#fff6e0"/><rect x="39" y="36" width="13" height="12" fill="#120608"/><rect x="52" y="0" width="13" height="12" fill="#120608"/><rect x="52" y="12" width="13" height="12" fill="#fff6e0"/><rect x="52" y="24" width="13" height="12" fill="#120608"/><rect x="52" y="36" width="13" height="12" fill="#fff6e0"/></g></g> <path d="M190 4 L292 28 Q288 128 190 176 Q92 128 88 28 Z" fill="#120608" transform="translate(0 4)" opacity=".7"/> <path d="M190 4 L292 28 Q288 128 190 176 Q92 128 88 28 Z" fill="url(#logo-pano)" stroke="url(#logo-aro)" stroke-width="6"/> <path d="M190 15 L281 36 Q276 120 190 163 Q104 120 99 36 Z" fill="none" stroke="url(#logo-aro)" stroke-width="1.6"/> <path d="M10 76 L46 66 L334 66 L370 76 L352 106 L370 136 L332 130 L48 130 L10 136 L28 106 Z" fill="#1b080b" stroke="url(#logo-aro)" stroke-width="3.5"/> <g transform="skewX(-11) translate(17 0)"> <text x="193" y="62" font-family="Cinzel" font-weight="900" text-anchor="middle" font-size="47" fill="#120608" stroke="#120608" stroke-width="14" stroke-linejoin="round" >DRIVE</text><text x="190" y="58" font-family="Cinzel" font-weight="900" text-anchor="middle" font-size="47" fill="#120608" stroke="#120608" stroke-width="10" stroke-linejoin="round" >DRIVE</text><text x="190" y="58" font-family="Cinzel" font-weight="900" text-anchor="middle" font-size="47" fill="#fff6e0" stroke="#fff6e0" stroke-width="4.5" stroke-linejoin="round" >DRIVE</text><text x="190" y="58" font-family="Cinzel" font-weight="900" text-anchor="middle" font-size="47" fill="#120608" stroke="#120608" stroke-width="2" stroke-linejoin="round" >DRIVE</text><text x="190" y="58" font-family="Cinzel" font-weight="900" text-anchor="middle" font-size="47" fill="url(#logo-fogo)" >DRIVE</text> <text x="200" y="129" font-family="Cinzel" font-weight="900" text-anchor="middle" font-size="67" fill="#120608" stroke="#120608" stroke-width="17" stroke-linejoin="round" >COMBAT</text><text x="196" y="123" font-family="Cinzel" font-weight="900" text-anchor="middle" font-size="67" fill="#120608" stroke="#120608" stroke-width="12" stroke-linejoin="round" >COMBAT</text><text x="196" y="123" font-family="Cinzel" font-weight="900" text-anchor="middle" font-size="67" fill="#fff6e0" stroke="#fff6e0" stroke-width="5.5" stroke-linejoin="round" >COMBAT</text><text x="196" y="123" font-family="Cinzel" font-weight="900" text-anchor="middle" font-size="67" fill="#120608" stroke="#120608" stroke-width="2.5" stroke-linejoin="round" >COMBAT</text><text x="196" y="123" font-family="Cinzel" font-weight="900" text-anchor="middle" font-size="67" fill="url(#logo-fogo)" >COMBAT</text> </g><path d="M0 84L66 80L59 88Z" fill="url(#logo-vento)"/><path d="M10 100L54 96L47 104Z" fill="url(#logo-vento)"/><path d="M3 116L59 112L52 120Z" fill="url(#logo-vento)"/><circle cx="34" cy="44" r="2.2" fill="#ffc23a"/><circle cx="52" cy="30" r="1.4" fill="#ffc23a"/><circle cx="342" cy="40" r="2" fill="#ffc23a"/><circle cx="322" cy="152" r="1.6" fill="#ffc23a"/><circle cx="60" cy="156" r="2" fill="#ffc23a"/><circle cx="358" cy="130" r="1.3" fill="#ffc23a"/><circle cx="24" cy="142" r="1.4" fill="#ffc23a"/><circle cx="300" cy="20" r="1.5" fill="#ffc23a"/></svg>`;
 
 // src/historia.js
 var FASES = [
@@ -53253,14 +53718,14 @@ var retrato = (fase2) => fase2.quem >= 0 ? `<img src="${A2}rosto${fase2.quem}.jp
 function principal({ vencidas: vencidas2 }) {
   const vez = proxima(vencidas2), placa2 = (id, ir2, x2, y, w, h, dentro, classe = "") => `<button id="${id}"${ir2 ? ` data-ir="${ir2}"` : ""} class="placa ${classe}" style="${pos(x2, y, w, h)}">${dentro}</button>`;
   const item = (id, ir2, y, ic2, rotulo, sub) => placa2(id, ir2, 560, y, 272, 60, `${icone(ic2, 28)}<span><b>${rotulo}</b><small>${sub}</small></span>`, "linha");
-  return { fundo: "menu-vazio.jpg", escuro: "linear-gradient(90deg,rgba(10,6,8,0) 52%,rgba(10,6,8,.88) 70%)", html: `<img class="cenario" src="${A2}menu-vazio.jpg" alt="" style="${pos(0, 0, 844, 390)}"><span id="vitrine"></span><span class="veu"></span><h1 class="marca">Drive Combat</h1>` + placa2("ir-historia", "historia", 560, 22, 272, 132, `<img src="${A2}ilha.jpg" alt=""><span><b>Hist\xF3ria</b><small>Cap\xEDtulo 1 \xB7 ${vez ? `fase ${vez.n} de 8` : "completo"}</small></span>`, "historia") + item("ir-drive", "drive", 164, "carro", "Modo Drive", "Os circuitos, do seu jeito") + item("amigos", "", 232, "amigos", "Com amigos", "Sala com tudo liberado") + placa2("ir-garagem", "garagem", 560, 302, 132, 52, `${icone("chave", 20)}<b>Garagem</b>`, "linha meia") + placa2("ir-ajustes", "ajustes", 700, 302, 132, 52, `${icone("ajustes", 20)}<b>Ajustes</b>`, "linha meia") };
+  return { fundo: "menu-vazio.jpg", escuro: "linear-gradient(90deg,rgba(10,6,8,0) 52%,rgba(10,6,8,.88) 70%)", html: `<img class="cenario" src="${A2}menu-vazio.jpg" alt="" style="${pos(0, 0, 844, 390)}"><span id="vitrine"></span><span class="veu"></span><h1 class="marca" aria-label="Drive Combat">${logo_default}</h1>` + placa2("ir-historia", "historia", 560, 22, 272, 132, `<img src="${A2}ilha.jpg" alt=""><span><b>Hist\xF3ria</b><small>Cap\xEDtulo 1 \xB7 ${vez ? `fase ${vez.n} de 8` : "completo"}</small></span>`, "historia") + item("ir-drive", "drive", 164, "carro", "Modo Drive", "Os circuitos, do seu jeito") + item("amigos", "", 232, "amigos", "Com amigos", "Sala com tudo liberado") + placa2("ir-garagem", "garagem", 560, 302, 132, 52, `${icone("chave", 20)}<b>Garagem</b>`, "linha meia") + placa2("ir-ajustes", "ajustes", 700, 302, 132, 52, `${icone("ajustes", 20)}<b>Ajustes</b>`, "linha meia") };
 }
 function historia({ vencidas: vencidas2, faseSel: faseSel2 }) {
   const feitas = Object.keys(vencidas2).length, vez = proxima(vencidas2);
   const sel = FASES.find((f) => f.n === faseSel2) ?? vez ?? FASES[0];
-  const caminho = feitas ? "M" + ilha_default.estrada.slice(0, ilha_default.marcos[Math.min(7, feitas)] + 1).map((p) => p.join(" ")).join(" L") : "";
+  const caminho2 = feitas ? "M" + ilha_default.estrada.slice(0, ilha_default.marcos[Math.min(7, feitas)] + 1).map((p) => p.join(" ")).join(" L") : "";
   let h = `<img src="${A2}ilha.jpg" alt="Mapa da ilha: oito \xE1reas ligadas por uma estrada de corrida" style="${pos(0, 0, 844, 390)}">`;
-  if (caminho) h += `<svg style="position:absolute;left:0;top:0;pointer-events:none" width="844" height="390" viewBox="0 0 844 390" aria-hidden="true"><path class="vencido brilho" d="${caminho}"/><path class="vencido" d="${caminho}"/></svg>`;
+  if (caminho2) h += `<svg style="position:absolute;left:0;top:0;pointer-events:none" width="844" height="390" viewBox="0 0 844 390" aria-hidden="true"><path class="vencido brilho" d="${caminho2}"/><path class="vencido" d="${caminho2}"/></svg>`;
   h += cabecalho("Cap\xEDtulo 1", "A ilha do torneio", "principal");
   h += `<div class="contagem-fases"><b>${feitas} / 8</b>${FASES.map((f) => `<i class="${f.n in vencidas2 ? "feita" : ""}"></i>`).join("")}</div>`;
   h += `<svg style="position:absolute;left:16px;top:112px;opacity:.9" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="14" fill="none" stroke="#F6EAD0"/><path d="M22 2l4 20-4-4-4 4z" fill="#E0A92E"/><path d="M22 42l-4-20 4 4 4-4z" fill="#F6EAD0"/><path d="M2 22l20-4-4 4 4 4zM42 22l-20 4 4-4-4-4z" fill="#8fa4b8"/></svg>`;
@@ -53354,7 +53819,8 @@ var guardar = (k, v) => {
   } catch {
   }
 };
-var opcoes = { canhoto: false, linha: true, ...guardado("proto-opcoes", {}) };
+var opcoes = { canhoto: false, linha: true, musica: 70, efeitos: 80, mudo: false, ...guardado("proto-opcoes", {}) };
+var som = criarSom(opcoes);
 var escolha = { carro: 0, piloto: 0, ...guardado("proto-escolha", {}) };
 var nivel = guardado("proto-nivel", "normal");
 if (!NIVEIS_DE_JOGO[nivel]) nivel = "normal";
@@ -53576,6 +54042,7 @@ function comecarContagem() {
   if (estado !== "abertura") return;
   estado = "contando";
   contagem = 3;
+  som.efeito("conta");
   entrada.toques = 0;
   camera.fov = nivelDe(corrida.nivel).campo;
   angCam = corrida.j.h;
@@ -53810,8 +54277,35 @@ function aplicarOpcoes() {
     b.textContent = (k === "canhoto" ? "Canhoto: " : "Linha de curva: ") + (opcoes[k] ? "sim" : "n\xE3o");
     b.setAttribute("aria-pressed", opcoes[k]);
   }
+  for (const r of document.querySelectorAll("[data-volume]")) {
+    const v = opcoes[r.dataset.volume];
+    r.value = v;
+    r.nextElementSibling.textContent = v ? v + "%" : "mudo";
+  }
+  for (const b of document.querySelectorAll("[data-mudo]")) {
+    b.setAttribute("aria-pressed", opcoes.mudo);
+    b.lastElementChild.textContent = opcoes.mudo ? "Som mudo" : "Som ligado";
+    b.parentElement.classList.toggle("calado", opcoes.mudo);
+  }
   guardar("proto-opcoes", opcoes);
 }
+for (const b of document.querySelectorAll("[data-mudo]")) b.onclick = () => {
+  opcoes.mudo = !opcoes.mudo;
+  aplicarOpcoes();
+  som.volume();
+};
+for (const r of document.querySelectorAll("[data-volume]")) {
+  r.oninput = () => {
+    opcoes[r.dataset.volume] = +r.value;
+    opcoes.mudo = false;
+    aplicarOpcoes();
+    som.volume();
+  };
+  if (r.dataset.volume === "efeitos") r.onchange = () => som.efeito("placa");
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("button")) som.efeito("clique");
+});
 for (const b of document.querySelectorAll("[data-opcao]")) b.onclick = () => {
   opcoes[b.dataset.opcao] = !opcoes[b.dataset.opcao];
   aplicarOpcoes();
@@ -53844,6 +54338,7 @@ function largar() {
   entrada.especial = false;
   entrada.toques = 0;
   contagem = 3;
+  som.efeito("conta");
   estado = "contando";
   camera.fov = nivelDe(corrida.nivel).campo;
   angCam = ultimoH = corrida.j.h;
@@ -53862,7 +54357,7 @@ function pausar() {
   dedos.clear();
   mostrar("pausa");
   $2("recomecar").hidden = !!sala;
-  $2("pausa-sair").hidden = !sala;
+  $2("pausa-sair").textContent = sala ? "Sair da sala" : "Sair da corrida";
 }
 function correr(fase2) {
   faseCorrendo = fase2;
@@ -53893,6 +54388,7 @@ var telaCheia = () => {
 var avisarSala = (texto) => {
   $2("sala-aviso").textContent = texto;
 };
+var CAMINHOS = { direta: "liga\xE7\xE3o direta", servidor: "pelo servidor", ponte: "pela ponte", fora: "reconectando\u2026" };
 var listaDesenhada = "";
 function mostrarSala() {
   const dentro = !!sala;
@@ -53904,9 +54400,13 @@ function mostrarSala() {
   $2("sala-codigo").textContent = sala.codigo;
   const como = (x2) => {
     const l = sala.papel === "dono" ? sala.ligacao(x2.id) : x2.id === meuId ? sala.ligacao() : null;
-    return l ? `${l.via === "ponte" ? " \xB7 ponte" : ""}${l.atraso ? " \xB7 " + l.atraso + " ms" : ""}` : "";
+    if (x2.fora) return "reconectando\u2026";
+    return l ? `${CAMINHOS[l.via]}${l.atraso ? " \xB7 " + l.atraso + " ms" : ""}` : "";
   };
-  const linhas2 = lista.map((x2) => `<li class="${x2.id === meuId ? "eu" : ""}"><img class="rosto-sala" src="${PASTA}rosto${x2.piloto}.jpg" alt=""><span><b>${x2.nome || PILOTOS[x2.piloto].nome}${x2.id === "dono" ? " \xB7 dono" : ""}</b><small>${PILOTOS[x2.piloto].nome} no ${CARROS[x2.carro].nome}${x2.id === "dono" ? "" : como(x2)}</small></span><img class="kart-sala" src="${PASTA}carrinho${x2.carro}.webp" alt=""></li>`).join("");
+  const meu = sala.papel === "convidado" ? sala.ligacao() : null;
+  if (meu?.via === "ponte" && meu.motivo) avisarSala(`Liga\xE7\xE3o lenta, pela ponte: ${meu.motivo}.`);
+  else if ($2("sala-aviso").textContent.startsWith("Liga\xE7\xE3o lenta")) avisarSala("");
+  const linhas2 = lista.map((x2) => `<li class="${x2.id === meuId ? "eu" : ""}"><img class="rosto-sala" src="${PASTA}rosto${x2.piloto}.jpg" alt=""><span><b>${x2.nome || PILOTOS[x2.piloto].nome}${x2.id === "dono" ? " \xB7 dono" : ""}</b><small>${PILOTOS[x2.piloto].nome} no ${CARROS[x2.carro].nome}</small>${x2.id !== "dono" && como(x2) ? `<small class="caminho">${como(x2)}</small>` : ""}</span><img class="kart-sala" src="${PASTA}carrinho${x2.carro}.webp" alt=""></li>`).join("");
   if (linhas2 !== listaDesenhada) $2("lista").innerHTML = listaDesenhada = linhas2;
   $2("vaga-livre").hidden = lista.length > 3;
   $2("largar").hidden = sala.papel !== "dono";
@@ -53940,6 +54440,14 @@ var eventos = {
     if (!trilhas.has(id)) trilhas.set(id, trilha());
     trilhas.get(id).por(origem, tm, e, performance.now() / 1e3);
     ultimos.set(id, [tm, e]);
+    const r = corrida.rivais.find((x2) => x2.id === id);
+    if (origem === "j" && r && !r.remoto && !r.fim && !r.fora) r.remoto = true;
+  },
+  reconectando(sim) {
+    if (emCorrida) {
+      faixa(sim ? "RECONECTANDO\u2026" : "DE VOLTA");
+      if (sim) tempoFaixa = 30;
+    } else avisarSala(sim ? "Reconectando\u2026" : "");
   },
   saiu(id) {
     const r = corrida.rivais.find((x2) => x2.id === id);
@@ -54046,7 +54554,7 @@ setInterval(() => {
   if (sala && !$2("sala").hidden) mostrarSala();
 }, 1e3);
 window.addEventListener("pagehide", () => sala?.sair());
-$2("pausa-sair").onclick = sairDaSala;
+$2("pausa-sair").onclick = $2("garagem").onclick;
 function aplicarRemotos(agora2) {
   for (const r of corrida.rivais) {
     if (!r.remoto) continue;
@@ -54145,18 +54653,22 @@ function terminar() {
       requestAnimationFrame(contar);
     }
   };
+  som.efeito((faseCorrendo ? venceu(faseCorrendo, corrida, lugarFinal) : lugarFinal === 1) ? "vitoria" : "derrota");
   contar();
   mostrar("fim");
 }
 function avancar(dt2, e) {
   if (estado === "abertura") passarAbertura(dt2);
   else if (estado === "contando") {
+    const antes = Math.ceil(contagem);
     contagem -= dt2;
+    if (contagem > 0 && Math.ceil(contagem) < antes) som.efeito("conta");
     escreverAviso(contagem > 0 ? String(Math.ceil(contagem)) : "J\xC1!");
     tempoAviso = 0.7;
     aquecer(corrida, e, dt2);
     if (contagem <= 0) {
       estado = "correndo";
+      som.efeito("ja");
       largada(corrida);
     }
   } else if (estado === "correndo") {
@@ -54164,6 +54676,7 @@ function avancar(dt2, e) {
     e.especial = false;
     for (const ev of corrida.eventos.splice(0)) {
       if (AVISOS[ev]) aviso(AVISOS[ev]);
+      som.efeito(ev.replace(/\d+$/, ""));
       if (ev.startsWith("turbo") || ev === "especial" || ev === "muro" || ev === "perfeita") tremor = 1;
       if (ev.startsWith("bate")) faixa(`${rivais[+ev.slice(4)].nome.toUpperCase()} TE ENCOSTOU`);
     }
@@ -54211,6 +54724,8 @@ function quadro(agora2) {
         if (tempoFaixa <= 0) $2("faixa").hidden = true;
       }
     }
+    som.musica(estado === "menu" ? "menu" : "ponte", estado === "pausa" ? 0.35 : estado === "fim" ? 0.5 : 1);
+    som.motor(estado === "correndo" || estado === "contando", estado === "contando" ? { giro: corrida.giro } : { vel: Math.abs(corrida.j.v) / VMAX, drift: !!corrida.j.drift, turbo: corrida.j.turbo > 0 });
     if (estado !== "menu" && estado !== "abertura") hud();
     if (estado !== "pausa") desenhar(dt2);
     if ((tela === "garagem" || tela === "principal") && !$2("telas").hidden) vitrine?.quadro(dt2, ampliacao(), !window.__jogo?.semDesenho);
@@ -54283,6 +54798,7 @@ window.__jogo = {
   get vitrine() {
     return vitrine;
   },
+  som,
   numeros: [NUM_CARROS, NUM_CORREDORES]
 };
 aplicarOpcoes();
