@@ -45,6 +45,10 @@ ol li b{width:1em;color:#e0a92e}ol li i{width:.5em;height:1em;border-radius:2px}
 #velocimetro path{fill:none;stroke-width:8;stroke-linecap:round}
 #velocimetro div{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:calc(5.6*var(--u));line-height:1}
 #velocimetro small{display:block;font:600 calc(2.6*var(--u)) system-ui}
+/* linhas de velocidade: riscos claros só nas bordas, tremendo */
+#riscos{position:absolute;inset:-4%;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,255,255,0) 0 3.2deg,rgba(255,244,220,.55) 3.5deg,rgba(255,255,255,0) 3.9deg 9.7deg,rgba(255,244,220,.35) 10deg,rgba(255,255,255,0) 10.4deg 17deg);-webkit-mask-image:radial-gradient(ellipse at 50% 46%,transparent 38%,#000 76%);mask-image:radial-gradient(ellipse at 50% 46%,transparent 38%,#000 76%);animation:risca .18s steps(2) infinite}
+@keyframes risca{to{transform:scale(1.06) rotate(1.2deg)}}
+@media (prefers-reduced-motion:reduce){#riscos{display:none}}
 #brilho{position:absolute;inset:0;opacity:0;box-shadow:inset 0 0 calc(18*var(--u)) rgba(255,140,30,.75);transition:opacity .2s}
 #faixa{position:absolute;left:50%;top:21%;transform:translateX(-50%);white-space:nowrap;font-size:calc(4*var(--u));color:#ffd45a;padding:3px 22px;border-top:2px solid #f6ead0;border-bottom:2px solid #f6ead0;background:rgba(10,5,8,.65)}
 #aviso.pula{animation:pula .35s cubic-bezier(.2,1.8,.4,1)}
@@ -65,22 +69,125 @@ ol li b{width:1em;color:#e0a92e}ol li i{width:.5em;height:1em;border-radius:2px}
 #largada path.verde{stroke:#3ddc73;opacity:.4}
 #largada path.vermelho{stroke:#ff4a4a;opacity:.4}
 #largada path.acesa{opacity:.85}
+/* telas do menu: quadro de 844 x 390 ajustado ao aparelho */
+#telas{position:fixed;inset:0;z-index:4;background:#120c0e center/cover;color:#f6ead0;overflow:hidden}
+:is(#palco,#sala-palco){position:absolute;left:50%;top:50%;width:844px;height:390px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;font:13px system-ui,sans-serif}
+:is(#palco,#sala-palco) *{position:absolute}
+:is(#palco,#sala-palco) button{font-family:inherit;color:#f6ead0;padding:0;margin:0;cursor:pointer;font-size:13px}
+:is(#palco,#sala-palco) button:active{filter:brightness(1.25)}
+:is(#palco,#sala-palco) b,:is(#palco,#sala-palco) h1,:is(#palco,#sala-palco) h2,:is(#palco,#sala-palco) .chip,:is(#palco,#sala-palco) .vermelho{font-family:Cinzel,serif;font-weight:900}
+:is(#palco,#sala-palco) .ic{position:static;flex:none;fill:none;stroke:#e0a92e;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+:is(#palco,#sala-palco) .ic.claro{stroke:#f6ead0}:is(#palco,#sala-palco) .ic.escuro{stroke:#120c0e;stroke-width:4}
+:is(#palco,#sala-palco) .ic *,:is(#palco,#sala-palco) svg *{position:static}
+:is(#palco,#sala-palco) .ouro{color:#e0a92e}
+:is(#palco,#sala-palco) .placa{border-radius:12px;border:2px solid #e0a92e;background:rgba(32,19,22,.94);box-shadow:inset 0 0 0 3px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.55);overflow:hidden}
+:is(#palco,#sala-palco) .placa.linha{display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left}
+:is(#palco,#sala-palco) .linha span,:is(#palco,#sala-palco) .linha b,:is(#palco,#sala-palco) .linha small,:is(#palco,#sala-palco) .linha img{position:static}
+:is(#palco,#sala-palco) .linha b{display:block;font-size:18px;line-height:1.15}
+:is(#palco,#sala-palco) .linha small{display:block;font-size:11px;color:#d8c8a8}
+:is(#palco,#sala-palco) .linha small.ouro{color:#e0a92e;font-size:10px}
+:is(#palco,#sala-palco) .linha.meia{justify-content:center;gap:8px;padding:0}:is(#palco,#sala-palco) .meia b{font-size:14px}
+:is(#palco,#sala-palco) #trocar{gap:10px;padding:0 12px}:is(#palco,#sala-palco) #trocar b{font-size:13px}:is(#palco,#sala-palco) .mini{width:36px;height:36px;border-radius:18px}
+:is(#palco,#sala-palco) .fim-linha{margin-left:auto;font-size:12px}
+:is(#palco,#sala-palco) .marca{left:18px;top:8px;font-size:44px;line-height:1;letter-spacing:1px;color:#ffd45a;text-shadow:0 3px 0 #7c0f16,0 6px 14px #000;white-space:nowrap;margin:0}
+:is(#palco,#sala-palco) .historia img{left:-2px;top:-18px;width:272px;height:126px;object-fit:cover}
+:is(#palco,#sala-palco) .historia>span{left:0;right:0;bottom:0;padding:18px 14px 9px;text-align:left;background:linear-gradient(rgba(18,12,14,0),rgba(18,12,14,.96) 45%)}
+:is(#palco,#sala-palco) .historia>span *{position:static;display:block}
+:is(#palco,#sala-palco) .historia b{font-size:25px;color:#e0a92e;line-height:1.1}:is(#palco,#sala-palco) .historia small{font-size:12px}
+:is(#palco,#sala-palco) .cab{left:10px;top:7px;display:flex;align-items:center;gap:8px}
+:is(#palco,#sala-palco) .cab>*{position:static}
+:is(#palco,#sala-palco) .cab>div{padding:4px 14px 5px;border-radius:10px;background:rgba(18,12,14,.9);border:1px solid #e0a92e}
+:is(#palco,#sala-palco) .cab h1{position:static;margin:0;font-size:17px;line-height:1.15;color:#e0a92e}
+:is(#palco,#sala-palco) .cab span{position:static;font-size:11px;display:block}
+:is(#palco,#sala-palco) .redondo{width:44px;height:44px;border-radius:22px;border:2px solid #e0a92e;background:#241619;display:flex;align-items:center;justify-content:center}
+:is(#palco,#sala-palco) .redondo svg{position:static}
+:is(#palco,#sala-palco) .vermelho{border-radius:10px;border:2px solid #e0a92e;background:linear-gradient(180deg,#c4232c,#7c0f16);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+:is(#palco,#sala-palco) .fila{display:flex;gap:6px}
+:is(#palco,#sala-palco) .fila .chip{position:static;flex:1;border-radius:9px;background:rgba(36,22,25,.95);border:1px solid #8a7478;color:#fff;font-size:inherit}
+:is(#palco,#sala-palco) .chip[aria-pressed="true"]{background:linear-gradient(180deg,#c4232c,#7c0f16);border:2px solid #e0a92e}
+:is(#palco,#sala-palco) button:disabled{opacity:.45;cursor:default}
+:is(#palco,#sala-palco) .legenda{font-size:10px;color:#e0a92e;text-shadow:0 1px 3px #000}
+:is(#palco,#sala-palco) path.vencido{fill:none;stroke:#ffd94a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+:is(#palco,#sala-palco) path.vencido.brilho{stroke:#fc3;stroke-width:9;stroke-opacity:.35}
+:is(#palco,#sala-palco) .contagem-fases{right:10px;top:10px;padding:6px 12px;border-radius:10px;background:#120c0e;border:1px solid #e0a92e;display:flex;align-items:center;gap:3px}
+:is(#palco,#sala-palco) .contagem-fases *{position:static}:is(#palco,#sala-palco) .contagem-fases b{margin-right:5px}
+:is(#palco,#sala-palco) .contagem-fases i{width:8px;height:12px;border-radius:2px;background:#5a4448}:is(#palco,#sala-palco) .contagem-fases i.feita{background:#e0a92e}
+:is(#palco,#sala-palco) button.alfinete,:is(#palco,#sala-palco) .rosto-fase{border-radius:50%;overflow:hidden;border:3px solid #e9dcc0;background:#241619;box-shadow:0 4px 8px rgba(0,0,0,.6)}
+:is(#palco,#sala-palco) button.alfinete.feita{border-color:#e0a92e}:is(#palco,#sala-palco) button.alfinete.chefe{border-color:#c23b30}
+:is(#palco,#sala-palco) button.alfinete.vez{border-color:#ff4636;box-shadow:0 0 0 5px rgba(255,70,54,.55),0 0 22px 8px rgba(255,120,60,.65)}
+:is(#palco,#sala-palco) button.alfinete.sel{outline:3px solid #fff;outline-offset:1px}
+:is(#palco,#sala-palco) .alfinete img,:is(#palco,#sala-palco) .rosto-fase img,:is(#palco,#sala-palco) .alfinete>svg,:is(#palco,#sala-palco) .rosto-fase>svg{left:0;top:0;width:100%;height:100%;object-fit:cover}
+:is(#palco,#sala-palco) .rosto-fase{border-color:#ff4636}
+:is(#palco,#sala-palco) .ponta{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:13px solid #e9dcc0}
+:is(#palco,#sala-palco) .ponta.feita{border-top-color:#e0a92e}:is(#palco,#sala-palco) .ponta.vez{border-top-color:#ff4636}:is(#palco,#sala-palco) .ponta.chefe{border-top-color:#c23b30}
+:is(#palco,#sala-palco) .selo{width:20px;height:20px;border-radius:10px;background:#120c0e;border:1px solid #e9dcc0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+:is(#palco,#sala-palco) .selo.feita{background:#e0a92e}:is(#palco,#sala-palco) .selo:empty{display:none}:is(#palco,#sala-palco) .selo svg{position:static}
+:is(#palco,#sala-palco) .rotulo{transform:translateX(-50%);white-space:nowrap;padding:2px 7px;border-radius:6px;background:rgba(18,12,14,.86);font:900 10px Cinzel,serif;pointer-events:none}
+:is(#palco,#sala-palco) .rotulo.ouro{color:#e0a92e}
+:is(#palco,#sala-palco) .cartao-fase{left:12px;right:12px;bottom:8px;height:60px;border-radius:12px;border:2px solid #e0a92e;background:rgba(36,22,25,.95);display:flex;align-items:center;gap:14px;padding:0 6px 0 16px}
+:is(#palco,#sala-palco) .cartao-fase *{position:static}:is(#palco,#sala-palco) .cartao-fase>div{flex:1;min-width:0}:is(#palco,#sala-palco) .cartao-fase b{font-size:15px;color:#e0a92e}:is(#palco,#sala-palco) .cartao-fase span{font-size:12px}
+:is(#palco,#sala-palco) .cartao-fase .fechada{width:190px;height:46px;border-radius:10px;border:1px solid #6a5458;display:flex;align-items:center;justify-content:center;gap:8px}
+:is(#palco,#sala-palco) .quadro img{left:0;top:0;width:100%;height:233px;object-fit:cover}
+:is(#palco,#sala-palco) .quadro div{left:0;right:0;bottom:0;height:88px;padding:9px 14px;background:#241619;border-top:2px solid #e0a92e;line-height:1.5}
+:is(#palco,#sala-palco) .quadro div *{position:static}:is(#palco,#sala-palco) .quadro b{font-size:17px;color:#e0a92e}:is(#palco,#sala-palco) .quadro span{font-size:12px}:is(#palco,#sala-palco) .quadro small{font-size:11px;color:#d8c8a8}
+:is(#palco,#sala-palco) .texto{padding:12px 16px}:is(#palco,#sala-palco) .texto *{position:static}:is(#palco,#sala-palco) .texto h2{font-size:18px;color:#e0a92e;margin:0}:is(#palco,#sala-palco) .texto p{font-size:13px;margin:6px 0 0}
+:is(#palco,#sala-palco) .rosto{border-radius:50%;overflow:hidden;background:#241619;border:2px solid #8a7478}
+:is(#palco,#sala-palco) .rosto[aria-pressed="true"]{border:4px solid #e0a92e;box-shadow:0 0 12px #e0a92e}
+:is(#palco,#sala-palco) .rosto img{left:0;top:0;width:100%;height:100%;object-fit:cover}
+:is(#palco,#sala-palco) .carrinho{border-radius:10px;background:rgba(32,19,22,.94);border:2px solid #6a5458}
+:is(#palco,#sala-palco) .carrinho[aria-pressed="true"]{border:3px solid #e0a92e;box-shadow:0 0 12px #e0a92e}
+:is(#palco,#sala-palco) .carrinho img{left:3px;top:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain}
+:is(#palco,#sala-palco) .cartao{border-radius:11px;overflow:hidden;background:#241619;border:2px solid #6a5458}
+:is(#palco,#sala-palco) .cartao[aria-pressed="true"]{border:4px solid #e0a92e;box-shadow:0 0 14px #e0a92e}
+:is(#palco,#sala-palco) button.cartao:disabled{opacity:.6}
+:is(#palco,#sala-palco) .cartao img{left:0;top:0;width:100%;height:100%;object-fit:cover}
+:is(#palco,#sala-palco) .cartao>span{left:0;right:0;bottom:0;padding:14px 8px 4px;text-align:left;background:linear-gradient(rgba(18,12,14,0),rgba(18,12,14,.95) 55%)}
+:is(#palco,#sala-palco) .cartao>span *{position:static;display:block}:is(#palco,#sala-palco) .cartao b{font-size:12px;line-height:1.2}:is(#palco,#sala-palco) .cartao small{font-size:10px;color:#e0a92e}
+:is(#palco,#sala-palco) .trancado{border:1px dashed #8a7478;background:rgba(18,12,14,.85);display:flex;align-items:center;justify-content:center}
+:is(#palco,#sala-palco) .trancado svg,:is(#palco,#sala-palco) .vaga svg{position:static}
+:is(#palco,#sala-palco) .vaga{width:64px;height:58px;border-radius:9px;border:1px dashed #8a7478;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px}
+:is(#palco,#sala-palco) .ficha{font-size:11px;white-space:nowrap}:is(#palco,#sala-palco) .ficha *{position:static}:is(#palco,#sala-palco) .ficha .titulo{font-size:19px;color:#e0a92e}
+:is(#palco,#sala-palco) .ficha.caixa{border-radius:9px;border:1px solid #6a5458;padding:3px 8px;line-height:1.25;white-space:normal;overflow:hidden}:is(#palco,#sala-palco) .ficha.ativa{border:2px solid #e0a92e;background:rgba(224,169,46,.16)}
+:is(#palco,#sala-palco) .ficha small{font-size:10px}
+:is(#palco,#sala-palco) .barra{width:84px;height:8px;border-radius:4px;background:#4a363a;overflow:hidden}:is(#palco,#sala-palco) .barra i{left:0;top:0;height:8px;background:#e0a92e}
+:is(#palco,#sala-palco) .cenario{-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+#vitrine{left:0;top:0;width:844px;height:390px}:is(#palco,#sala-palco) img.sem3d{left:250px;top:110px;width:260px;height:170px;object-fit:contain}
+:is(#palco,#sala-palco) .dica{transform:translateX(-50%);white-space:nowrap;font-size:11px;color:#e8d8b8;text-shadow:0 1px 3px #000,0 0 4px #000;pointer-events:none}
+:is(#palco,#sala-palco) .ficha.menos{color:#c7a9a9}
+#palco .veu{left:0;top:0;width:844px;height:390px;background:linear-gradient(90deg,rgba(10,6,8,0) 52%,rgba(10,6,8,.88) 70%);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);pointer-events:none}
+#sala{position:fixed;inset:0;z-index:4;overflow:hidden;color:#f6ead0;background:linear-gradient(90deg,rgba(10,6,8,.1) 40%,rgba(10,6,8,.8)),url(ativos/telas/menu.jpg) center/cover,#120c0e;animation:aparece .3s ease-out}
+#sala.dentro{background:linear-gradient(rgba(12,8,10,.82),rgba(12,8,10,.82)),url(ativos/telas/ilha.jpg) center/cover,#120c0e}
+@keyframes aparece{from{opacity:0}}
+#sala-palco{position:absolute;left:50%;top:50%;width:844px;height:390px;transform:translate(-50%,-50%) scale(var(--k,1));font:13px system-ui,sans-serif}
+#sala-palco p{font-size:13px;margin:0;line-height:1.3}
+#sala-palco #sala-porta,#sala-palco #sala-dentro{position:static}
+#sala-palco .meio{text-align:center;color:#d8c8a8}
+#sala-palco input{-webkit-user-select:text;user-select:text;text-align:center;border-radius:9px;border:2px solid #e0a92e;background:#241619;color:#f6ead0;font:700 18px system-ui}
+#sala-palco #codigo{font:900 26px Cinzel,serif;letter-spacing:.35em;text-transform:uppercase}
+#sala-palco .codigo-sala{left:666px;top:7px;width:166px;height:42px;border-radius:10px;border:2px dashed #e0a92e;background:#241619;display:flex;align-items:center;justify-content:center;gap:10px}
+#sala-palco .codigo-sala *{position:static}#sala-palco .codigo-sala small{font-size:10px}
+#sala-palco #sala-codigo{font:900 20px Cinzel,serif;letter-spacing:.18em;color:#e0a92e;-webkit-user-select:text;user-select:text}
+#sala-palco #jogadores{left:12px;top:58px;width:242px;height:172px;display:flex;flex-direction:column;gap:4px}
+#sala-palco #jogadores *{position:static}
+#lista{list-style:none;display:flex;flex-direction:column;gap:4px}
+#lista li{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 4px;border-radius:11px;border:2px solid #e0a92e;background:#201316}
+#lista li.eu{background:linear-gradient(180deg,#a3171f,#6c0d13)}
+#lista .rosto-sala{width:32px;height:32px;border-radius:16px}
+#lista li span{flex:1;min-width:0;line-height:1.15}#lista b,#lista small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sala-palco #lista b{font:700 13px system-ui}#lista small{font-size:10px;color:#e8d8b8}
+#lista .kart-sala{width:52px;height:34px;object-fit:contain}
+#sala-palco #vaga-livre{height:40px;border-radius:12px;border:2px dashed #8a7478;display:flex;align-items:center;justify-content:center;color:#d8c8a8;font-size:11px}
+#sala-palco .solto{border-radius:9px;border:1px solid #f6ead0;background:#241619;font-family:Cinzel,serif;font-weight:900}
+#sala-palco .aleatorio{background:rgba(124,15,22,.85)}#sala-palco .aleatorio>span{top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;padding:0 8px}#sala-palco .aleatorio b{font-size:16px}
+#sala-palco #sala-aviso{left:236px;top:12px;width:406px;text-align:center;color:#ffd45a;font-weight:700;background:rgba(18,12,14,.94);border:1px solid #e0a92e;border-radius:10px;padding:7px 10px}#sala-palco #sala-aviso:empty{display:none}
+#ajustes{z-index:6}#ajustes p{text-align:left}
 #engrenagem{position:absolute;right:calc(var(--d) + 36*var(--u));top:calc(var(--t) + 2*var(--u));width:calc(12*var(--u));height:calc(12*var(--u));min-width:40px;min-height:40px;border-radius:50%;border:2px solid #e0a92e;background:rgba(36,22,25,.7);color:#f6ead0;font-size:calc(5*var(--u));pointer-events:auto}
 #fps{position:absolute;left:45%;bottom:2px;font:600 12px system-ui}
 .painel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,6,8,.55);z-index:5;padding:2vh 2vw}
 .painel>div{background:var(--fundo);color:var(--texto);border:2px solid var(--destaque);border-radius:14px;padding:clamp(10px,2.6vh,24px);width:min(400px,94vw);max-height:96vh;overflow:auto;text-align:center;touch-action:pan-y;box-shadow:0 10px 40px rgba(0,0,0,.6),inset 0 0 0 4px rgba(0,0,0,.12)}
-#menu,#fim,#sala{justify-content:flex-end;background:linear-gradient(90deg,rgba(10,6,8,0) 40%,rgba(10,6,8,.6));padding-right:calc(var(--d) + 2vw)}
-#menu>div,#fim>div,#sala>div{width:min(380px,47vw)}
-@media (orientation:portrait){#menu,#fim,#sala{justify-content:center;align-items:flex-end;background:none}#menu>div,#fim>div,#sala>div{width:min(420px,96vw);max-height:54vh}}
-.largadas{display:flex;gap:6px}.largadas .principal{margin:4px 0}.largadas #amigos{flex:0 0 44%;background:var(--sup);color:var(--texto);font-size:clamp(13px,4vh,18px)}
-#sala input{-webkit-user-select:text;user-select:text;font:700 clamp(14px,4vh,18px) system-ui;min-height:40px;width:100%;text-align:center;border-radius:9px;border:2px solid var(--destaque);background:var(--sup);color:var(--texto);margin:3px 0;padding:4px}
-#sala{align-items:flex-start}   /* fixo no alto, por causa do teclado: se a tela se mexer no toque, o botão não responde */
-.entrada{display:flex;gap:6px;align-items:center}#sala .entrada input{flex:1;min-width:0;letter-spacing:.3em;text-transform:uppercase}
-#sala-codigo{font:900 clamp(20px,6vh,30px) Cinzel,serif;letter-spacing:.18em;color:var(--destaque);margin-left:8px;vertical-align:middle;-webkit-user-select:text;user-select:text}
-#lista{list-style:none;font:600 clamp(11px,3.1vh,14px) system-ui;margin:2px 0}
-#lista li{background:var(--sup);border-radius:6px;padding:1px 8px;margin:2px 0}#lista li.eu{background:var(--acao);color:#fff}
-#sala .escolha{margin:2px 0}#sala .escolha button{min-height:36px}
-#sala-aviso:empty{display:none}#sala-aviso{color:var(--destaque);font-weight:700}
+#fim{justify-content:flex-end;background:linear-gradient(90deg,rgba(10,6,8,0) 40%,rgba(10,6,8,.6));padding-right:calc(var(--d) + 2vw)}
+#fim>div{width:min(380px,47vw)}
+@media (orientation:portrait){#fim{justify-content:center;align-items:flex-end;background:none}#fim>div{width:min(420px,96vw);max-height:54vh}}
 h1{font:900 clamp(20px,7vh,34px) Cinzel,serif;margin-bottom:4px;line-height:1.05}
 h1 span{display:block;background:linear-gradient(90deg,var(--acao),var(--destaque),var(--acao));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:corre 3s linear infinite,sobe .6s ease-out}
 @keyframes corre{to{background-position:-200% 0}}
@@ -97,7 +204,6 @@ p{font-size:clamp(11px,3.2vh,15px);line-height:1.35;margin:3px 0}
 .escolha div{flex:1;min-width:0;line-height:1.15}
 .escolha b{font:900 clamp(14px,4.4vh,20px) Cinzel,serif;display:block}
 .escolha small{font-size:clamp(10px,2.7vh,13px);opacity:.85;display:block}
-#vantagem{font-weight:700;opacity:.75;margin:0}#vantagem.ativa{opacity:1;color:var(--destaque)}
 summary{font:700 clamp(11px,3.2vh,14px) system-ui;cursor:pointer;padding:4px}
 #placar{list-style:none;text-align:left;margin:6px 0;color:#f6ead0;text-shadow:0 1px 2px #000}
 #placar li{background:#2a1a1f;font-size:clamp(12px,3.6vh,16px);padding:3px 8px;border-radius:6px}#placar li.eu{background:#a3171f}
@@ -129,6 +235,7 @@ summary{font:700 clamp(11px,3.2vh,14px) system-ui;cursor:pointer;padding:4px}
   <div class="b" id="b-especial">ESPECIAL</div>
 </div>
 <div id="hud" hidden>
+  <div id="riscos"></div>
   <div id="brilho"></div>
   <div id="pos"></div>
   <ol id="ranking"></ol>
@@ -152,33 +259,38 @@ summary{font:700 clamp(11px,3.2vh,14px) system-ui;cursor:pointer;padding:4px}
   <div id="legenda"><b id="legenda-titulo"></b><span id="legenda-sub"></span></div>
   <button id="pular">Pular ▶▶</button>
 </div>
-<div class="painel" id="menu" hidden><div>
-  <h1><span>Drive Combat</span></h1>
-  <div class="escolha"><button data-troca="carro:-1" aria-label="Carro anterior">◀</button><div><b id="nome-carro"></b><small id="frase-carro"></small></div><button data-troca="carro:1" aria-label="Próximo carro">▶</button></div>
-  <div class="escolha"><button data-troca="piloto:-1" aria-label="Corredor anterior">◀</button><div><b id="nome-piloto"></b><small id="frase-piloto"></small></div><button data-troca="piloto:1" aria-label="Próximo corredor">▶</button></div>
-  <p id="vantagem"></p>
-  <div class="largadas"><button class="principal" id="correr">Correr</button><button class="principal" id="amigos">Com amigos</button></div>
+<div id="telas" hidden><div id="palco"></div></div>
+<div class="painel" id="ajustes" hidden><div>
+  <h1>Ajustes</h1>
   <div><button data-opcao="canhoto"></button><button data-opcao="linha"></button></div>
-  <details><summary>Como jogar</summary><p>Largada: na contagem, toque no ACELERA até as barrinhas chegarem no verde e mantenha ali até o JÁ. No verde você sai com turbo; antes dele ou no vermelho, queima a largada e sai mais devagar.</p><p>Arraste o polegar para dirigir. Na curva, deslize o outro polegar do ACELERA para o FREIO virando: o carro derrapa. Solte o FREIO para ganhar o turbo; frear de novo corta o turbo.</p><p>Linha verde: acelere. Amarela: alivie. Vermelha: entre no drift.</p></details>
+  <details open><summary>Como jogar</summary><p>Largada: na contagem, toque no ACELERA até as barrinhas chegarem no verde e mantenha ali até o JÁ. No verde você sai com turbo; antes dele ou no vermelho, queima a largada e sai mais devagar.</p><p>Arraste o polegar para dirigir. Na curva, deslize o outro polegar do ACELERA para o FREIO virando: o carro derrapa. Solte o FREIO para ganhar o turbo; frear de novo corta o turbo.</p><p>Linha verde: acelere. Amarela: alivie. Vermelha: entre no drift.</p></details>
+  <button class="principal" id="ajustes-voltar">Voltar</button>
 </div></div>
-<div class="painel" id="sala" hidden><div>
-  <h1><span>Com amigos</span></h1>
+<div id="sala" hidden><div id="sala-palco">
+  <div class="cab"><button class="redondo" id="sala-sair" aria-label="Voltar"><svg class="ic claro" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div><h1>Com amigos</h1><span>Aqui tudo fica liberado</span></div></div>
   <div id="sala-porta">
-    <input id="apelido" maxlength="12" placeholder="Seu apelido" autocomplete="off">
-    <button class="principal" id="criar">Criar sala</button>
-    <div class="entrada"><input id="codigo" maxlength="4" placeholder="CÓDIGO" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="entrar">Entrar</button></div>
+    <div class="placa porta" style="left:514px;top:22px;width:318px;height:346px"></div>
+    <span class="legenda" style="left:532px;top:36px">SEU APELIDO</span>
+    <input id="apelido" maxlength="12" placeholder="Como te chamam" autocomplete="off" style="left:532px;top:52px;width:282px;height:46px">
+    <button class="vermelho" id="criar" style="left:532px;top:110px;width:282px;height:52px;font-size:21px">Criar sala</button>
+    <p class="meio" style="left:532px;top:186px;width:282px">ou entre na sala de um amigo</p>
+    <span class="legenda" style="left:532px;top:214px">CÓDIGO DA SALA</span>
+    <input id="codigo" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off" spellcheck="false" style="left:532px;top:230px;width:282px;height:52px">
+    <button class="vermelho" id="entrar" style="left:532px;top:298px;width:282px;height:52px;font-size:21px">Entrar</button>
   </div>
   <div id="sala-dentro" hidden>
-    <p>Código da sala <b id="sala-codigo"></b></p>
-    <ul id="lista"></ul>
-    <div class="escolha"><button data-troca="carro:-1" aria-label="Carro anterior">◀</button><div><b class="nome-carro"></b></div><button data-troca="carro:1" aria-label="Próximo carro">▶</button></div>
-    <div class="escolha"><button data-troca="piloto:-1" aria-label="Corredor anterior">◀</button><div><b class="nome-piloto"></b></div><button data-troca="piloto:1" aria-label="Próximo corredor">▶</button></div>
-    <button class="principal" id="largar">Largar</button>
-    <p id="espera" hidden></p>
-    <button id="convidar">Mandar convite</button>
+    <div class="codigo-sala"><small>SALA</small><b id="sala-codigo"></b></div>
+    <div id="jogadores"><ul id="lista"></ul><p id="vaga-livre">Vaga livre: entra um robô</p></div>
+    <button class="placa linha meia" id="meu-carro" style="left:12px;top:236px;width:242px;height:46px"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a5 5 0 1 0 4 8l4 4-2 2-4-4a5 5 0 0 1-8-4l3 3 3-1 1-3z"/></svg><b>Meu corredor e carro</b></button>
+    <div class="fila" id="sala-niveis" role="group" aria-label="Dificuldade" style="left:12px;top:290px;width:242px;height:42px;font-size:12px"><button class="chip" data-nivel="facil">Fácil</button><button class="chip" data-nivel="normal">Normal</button><button class="chip" data-nivel="dificil">Difícil</button></div>
+    <p class="meio" id="nivel-do-dono" style="left:12px;top:302px;width:242px">O dono escolhe a dificuldade</p>
+    <button class="chip solto" id="convidar" style="left:12px;top:340px;width:242px;height:42px">Mandar convite</button>
+    <div id="sala-mapas"></div>
+    <div class="fila" role="group" aria-label="Modo" style="left:266px;top:324px;width:340px;height:50px;font-size:12px"><button class="chip" aria-pressed="true">Corrida</button><button class="chip" disabled title="em breve">Último sai</button><button class="chip" disabled title="em breve">Drift</button></div>
+    <button class="vermelho" id="largar" style="left:618px;top:320px;width:214px;height:56px;font-size:24px">Largar</button>
+    <p class="meio" id="espera" style="left:618px;top:326px;width:214px" hidden></p>
   </div>
   <p id="sala-aviso" role="status"></p>
-  <button id="sala-sair">Voltar</button>
 </div></div>
 <div class="painel" id="pausa" hidden><div>
   <h1>Pausa</h1>
@@ -17740,6 +17852,32 @@ var TubeGeometry = class _TubeGeometry extends BufferGeometry {
     );
   }
 };
+var ShadowMaterial = class extends Material {
+  /**
+   * Constructs a new shadow material.
+   *
+   * @param {Object} [parameters] - An object with one or more properties
+   * defining the material's appearance. Any property of the material
+   * (including any property from inherited materials) can be passed
+   * in here. Color values can be passed any type of value accepted
+   * by {@link Color#set}.
+   */
+  constructor(parameters) {
+    super();
+    this.isShadowMaterial = true;
+    this.type = "ShadowMaterial";
+    this.color = new Color(0);
+    this.transparent = true;
+    this.fog = true;
+    this.setValues(parameters);
+  }
+  copy(source) {
+    super.copy(source);
+    this.color.copy(source.color);
+    this.fog = source.fog;
+    return this;
+  }
+};
 function cloneUniforms(src) {
   const dst = {};
   for (const u in src) {
@@ -18417,6 +18555,89 @@ var MeshToonMaterial = class extends Material {
     this.wireframeLinewidth = source.wireframeLinewidth;
     this.wireframeLinecap = source.wireframeLinecap;
     this.wireframeLinejoin = source.wireframeLinejoin;
+    this.fog = source.fog;
+    return this;
+  }
+};
+var MeshLambertMaterial = class extends Material {
+  /**
+   * Constructs a new mesh lambert material.
+   *
+   * @param {Object} [parameters] - An object with one or more properties
+   * defining the material's appearance. Any property of the material
+   * (including any property from inherited materials) can be passed
+   * in here. Color values can be passed any type of value accepted
+   * by {@link Color#set}.
+   */
+  constructor(parameters) {
+    super();
+    this.isMeshLambertMaterial = true;
+    this.type = "MeshLambertMaterial";
+    this.color = new Color(16777215);
+    this.map = null;
+    this.lightMap = null;
+    this.lightMapIntensity = 1;
+    this.aoMap = null;
+    this.aoMapIntensity = 1;
+    this.emissive = new Color(0);
+    this.emissiveIntensity = 1;
+    this.emissiveMap = null;
+    this.bumpMap = null;
+    this.bumpScale = 1;
+    this.normalMap = null;
+    this.normalMapType = TangentSpaceNormalMap;
+    this.normalScale = new Vector2(1, 1);
+    this.displacementMap = null;
+    this.displacementScale = 1;
+    this.displacementBias = 0;
+    this.specularMap = null;
+    this.alphaMap = null;
+    this.envMap = null;
+    this.envMapRotation = new Euler();
+    this.combine = MultiplyOperation;
+    this.reflectivity = 1;
+    this.envMapIntensity = 1;
+    this.refractionRatio = 0.98;
+    this.wireframe = false;
+    this.wireframeLinewidth = 1;
+    this.wireframeLinecap = "round";
+    this.wireframeLinejoin = "round";
+    this.flatShading = false;
+    this.fog = true;
+    this.setValues(parameters);
+  }
+  copy(source) {
+    super.copy(source);
+    this.color.copy(source.color);
+    this.map = source.map;
+    this.lightMap = source.lightMap;
+    this.lightMapIntensity = source.lightMapIntensity;
+    this.aoMap = source.aoMap;
+    this.aoMapIntensity = source.aoMapIntensity;
+    this.emissive.copy(source.emissive);
+    this.emissiveMap = source.emissiveMap;
+    this.emissiveIntensity = source.emissiveIntensity;
+    this.bumpMap = source.bumpMap;
+    this.bumpScale = source.bumpScale;
+    this.normalMap = source.normalMap;
+    this.normalMapType = source.normalMapType;
+    this.normalScale.copy(source.normalScale);
+    this.displacementMap = source.displacementMap;
+    this.displacementScale = source.displacementScale;
+    this.displacementBias = source.displacementBias;
+    this.specularMap = source.specularMap;
+    this.alphaMap = source.alphaMap;
+    this.envMap = source.envMap;
+    this.envMapRotation.copy(source.envMapRotation);
+    this.combine = source.combine;
+    this.reflectivity = source.reflectivity;
+    this.envMapIntensity = source.envMapIntensity;
+    this.refractionRatio = source.refractionRatio;
+    this.wireframe = source.wireframe;
+    this.wireframeLinewidth = source.wireframeLinewidth;
+    this.wireframeLinecap = source.wireframeLinecap;
+    this.wireframeLinejoin = source.wireframeLinejoin;
+    this.flatShading = source.flatShading;
     this.fog = source.fog;
     return this;
   }
@@ -33761,10 +33982,194 @@ var WebGLRenderer = class {
   }
 };
 
+// src/balanceamento.js
+var NIVEIS_DE_JOGO = {
+  facil: {
+    nome: "F\xE1cil",
+    ritmo: 85,
+    // velocidade de tudo na tela
+    campo: 54,
+    abertura: 14,
+    // ângulo da câmera parada e quanto abre com a velocidade, em graus
+    distancia: 6.6,
+    altura: 3.1,
+    // câmera atrás do carro
+    riscos: 0,
+    // linhas de velocidade nas bordas
+    ponta: 97,
+    curva: 97,
+    linha: 70,
+    arranque: 90,
+    // robôs
+    turboRobo: 0,
+    esperaTurbo: 0,
+    // segundos de turbo e intervalo
+    espera: 10,
+    busca: 0,
+    // robô alivia quando está longe na frente / aperta quando ficou para trás
+    relogio: 108,
+    drift: 80
+    // marcas das provas sozinho
+  },
+  normal: {
+    nome: "Normal",
+    ritmo: 100,
+    campo: 56,
+    abertura: 18,
+    distancia: 6.2,
+    altura: 2.9,
+    riscos: 0,
+    ponta: 100,
+    curva: 100,
+    linha: 100,
+    arranque: 100,
+    turboRobo: 0,
+    esperaTurbo: 0,
+    espera: 0,
+    busca: 0,
+    relogio: 100,
+    drift: 100
+  },
+  dificil: {
+    nome: "Dif\xEDcil",
+    ritmo: 118,
+    campo: 62,
+    abertura: 22,
+    distancia: 5.7,
+    altura: 2.55,
+    riscos: 100,
+    ponta: 103,
+    curva: 105,
+    linha: 120,
+    arranque: 115,
+    turboRobo: 1.2,
+    esperaTurbo: 7,
+    espera: 0,
+    busca: 6,
+    relogio: 96,
+    drift: 125
+  }
+};
+var ORDEM_DOS_NIVEIS = ["facil", "normal", "dificil"];
+var nivelDe = (id) => NIVEIS_DE_JOGO[id] ?? NIVEIS_DE_JOGO.normal;
+var ATRIBUTOS = ["velocidade", "arrancada", "curva", "aderencia", "atrito", "drift", "resistencia"];
+var BARRAS_DE_PONTOS = ["velocidade", "arrancada", "curva", "drift", "resistencia"];
+var pontos = (velocidade, arrancada, curva2, drift, resistencia) => ({ velocidade, arrancada, curva: curva2, aderencia: 100, atrito: 100, drift, resistencia });
+var NUM_CARROS = [
+  pontos(100, 100, 100, 100, 100),
+  // Brasa
+  pontos(97, 112, 108, 98, 85),
+  // Onça
+  pontos(100, 94, 100, 116, 90),
+  // Corvo
+  pontos(103, 88, 94, 90, 125)
+  // Casco
+];
+var ESTILOS = ["equilibrado", "arranca e faz curva", "bom de drift", "aguenta pancada"];
+var NUM_CORREDORES = [
+  pontos(100, 100, 100, 100, 100),
+  // Kael
+  pontos(98, 106, 105, 100, 91),
+  // Yara
+  pontos(99, 96, 102, 110, 93),
+  // Morvan
+  pontos(102, 94, 96, 93, 115)
+  // Bruto
+];
+var doPar = (carro2, piloto, a) => (NUM_CARROS[carro2]?.[a] ?? 100) + (NUM_CORREDORES[piloto]?.[a] ?? 100) - 100;
+var DUPLAS = [
+  { turbo: 1.15, texto: "turbo dura 15% mais" },
+  // Kael no Brasa
+  { drift: 1.12, texto: "drift carrega 12% mais r\xE1pido" },
+  // Yara na Onça
+  { acel: 1.08, texto: "arrancada 8% mais forte" },
+  // Morvan no Corvo
+  { dano: 0.7, texto: "\xF3leo e encost\xF5es pesam 30% menos" }
+  // Bruto no Casco
+];
+var HABILIDADES = [
+  { nome: "Forja", faz: "rastro de fogo que atrasa quem passa", duracao: 3, forca: 30, recarga: 12 },
+  { nome: "Bote", faz: "salto que passa por cima das armadilhas", duracao: 1, forca: 25, recarga: 10 },
+  { nome: "N\xE9voa", faz: "nuvem que atrapalha a vis\xE3o de quem vem atr\xE1s", duracao: 4, forca: 60, recarga: 14 },
+  { nome: "Carapa\xE7a", faz: "escudo que ignora \xF3leo e empurra quem encosta", duracao: 4, forca: 100, recarga: 14 }
+];
+var CARRO_BASE = {
+  velocidade: 35,
+  // máxima sem turbo
+  arrancada: 19,
+  // aceleração
+  perdaNaPonta: 0.45,
+  // quanto a aceleração enfraquece perto da máxima (0 a 1)
+  freada: 18,
+  freadaDoTurbo: 28,
+  // freada quando está acima da máxima
+  freadaDaRe: 8,
+  re: 7,
+  atrito: 5,
+  // perda de velocidade ao soltar o acelerador
+  grama: 15,
+  // máxima fora do asfalto
+  freioDaGrama: 30,
+  freioDoExcesso: 9,
+  empurraoDoTurbo: 40,
+  volante: 2.1,
+  // quanto vira por segundo
+  volantePesa: 0.5,
+  // quanto o volante endurece em alta velocidade (0 a 1)
+  volanteNoTurbo: 1.3,
+  aderencia: 10
+  // quão rápido o carro obedece o volante
+};
+var DRIFT = {
+  velocidadeParaComecar: 14,
+  velocidadeQueEncerra: 9,
+  niveis: [0.5, 1.2, 2.2],
+  // segundos de drift para cada turbo
+  turboDuracao: [0.7, 1.2, 1.8],
+  turboForca: [1.2, 1.26, 1.32],
+  naLinha: 1.6,
+  // carrega mais perto da linha ideal
+  especialNaLinha: 0.22,
+  especialFora: 0.11,
+  // quanto enche o especial por segundo
+  giro: 1.05,
+  comando: 0.8,
+  entrada: 0.3,
+  aderencia: 3.4,
+  mantem: 0.93
+  // fração da máxima que o drift segura
+};
+var ESPECIAL = { duracao: 2.5, forca: 1.4, imunidade: 2.5 };
+var PISTA = {
+  voltas: 3,
+  placaDuracao: 0.9,
+  placaForca: 1.28,
+  oleoRodando: 0.8,
+  oleoPerda: 0.5,
+  oleoImune: 2,
+  muroVelocidade: 14,
+  encostao: 0.6,
+  curvaSegura: 20,
+  curvaMaxima: 48
+  // velocidade recomendada em cada curva (linha colorida e robôs)
+};
+var LARGADA = { toque: 0.13, segura: 0.5, cai: 0.45, de: 0.6, ate: 0.84, turbo: 0.7, mult: 1.2, lento: 1.5, forca: 0.7 };
+var ROBOS = {
+  maximas: [31, 32.5, 34],
+  aceleracao: 12,
+  curva: 1.5,
+  curvaPorRobo: 0.06,
+  linha: 0.8,
+  espalha: 0.6,
+  turboForca: 1.12,
+  turboQuando: 3,
+  longe: 25
+  // metros de distância para aliviar ou apertar
+};
+
 // src/pista.js
 var MEIA = 8;
 var MURO = MEIA + 4;
-var FREADA = 18;
 var P = [[0, 0], [0, 80], [12, 132], [55, 158], [102, 140], [112, 98], [84, 68], [96, 34], [150, 16], [178, -40], [146, -92], [86, -82], [46, -114], [4, -82]];
 var curva = new CatmullRomCurve3(P.map(([x2, z]) => new Vector3(x2, 0, z)), true, "centripetal");
 curva.arcLengthDivisions = 4e3;
@@ -33774,23 +34179,23 @@ var DS = COMPRIMENTO / N;
 var volta = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 var mod = (i) => (i % N + N) % N;
 var pts = curva.getSpacedPoints(N).slice(0, N);
-var pontos = pts.map((p, i) => {
+var pontos2 = pts.map((p, i) => {
   const a = pts[mod(i - 1)], b = pts[mod(i + 1)];
   const d = Math.hypot(b.x - a.x, b.z - a.z);
   const tx = (b.x - a.x) / d, tz = (b.z - a.z) / d;
   return { x: p.x, z: p.z, tx, tz, nx: -tz, nz: tx, ang: Math.atan2(tx, tz) };
 });
-pontos.forEach((p, i) => p.k = volta(pontos[mod(i + 3)].ang - pontos[mod(i - 3)].ang) / (6 * DS));
-pontos.forEach((p, i) => {
+pontos2.forEach((p, i) => p.k = volta(pontos2[mod(i + 3)].ang - pontos2[mod(i - 3)].ang) / (6 * DS));
+pontos2.forEach((p, i) => {
   let s = 0;
-  for (let j = -16; j <= 16; j++) s += pontos[mod(i + j)].k;
+  for (let j = -16; j <= 16; j++) s += pontos2[mod(i + j)].k;
   p.linha = Math.max(-MEIA * 0.55, Math.min(MEIA * 0.55, -s / 33 * 150));
-  p.v = Math.min(48, Math.sqrt(20 / Math.max(1e-4, Math.abs(p.k))));
+  p.v = Math.min(PISTA.curvaMaxima, Math.sqrt(PISTA.curvaSegura / Math.max(1e-4, Math.abs(p.k))));
 });
 for (let volta2 = 0; volta2 < 2; volta2++)
-  for (let i = N - 1; i >= 0; i--) pontos[i].v = Math.min(pontos[i].v, Math.sqrt(pontos[mod(i + 1)].v ** 2 + 2 * FREADA * DS));
+  for (let i = N - 1; i >= 0; i--) pontos2[i].v = Math.min(pontos2[i].v, Math.sqrt(pontos2[mod(i + 1)].v ** 2 + 2 * CARRO_BASE.freada * DS));
 function lugar(i, lado) {
-  const p = pontos[mod(i)];
+  const p = pontos2[mod(i)];
   return { x: p.x + p.nx * lado, z: p.z + p.nz * lado, ang: p.ang };
 }
 
@@ -34023,10 +34428,10 @@ function hash(x2, y, z) {
 }
 function ruido(x2, y, z) {
   const i = Math.floor(x2), j = Math.floor(y), k = Math.floor(z), f = x2 - i, g = y - j, h = z - k;
-  const s = (t2) => t2 * t2 * (3 - 2 * t2), u = s(f), v = s(g), w = s(h), L2 = MathUtils.lerp;
-  return L2(
-    L2(L2(hash(i, j, k), hash(i + 1, j, k), u), L2(hash(i, j + 1, k), hash(i + 1, j + 1, k), u), v),
-    L2(L2(hash(i, j, k + 1), hash(i + 1, j, k + 1), u), L2(hash(i, j + 1, k + 1), hash(i + 1, j + 1, k + 1), u), v),
+  const s = (t2) => t2 * t2 * (3 - 2 * t2), u = s(f), v = s(g), w = s(h), L3 = MathUtils.lerp;
+  return L3(
+    L3(L3(hash(i, j, k), hash(i + 1, j, k), u), L3(hash(i, j + 1, k), hash(i + 1, j + 1, k), u), v),
+    L3(L3(hash(i, j, k + 1), hash(i + 1, j, k + 1), u), L3(hash(i, j + 1, k + 1), hash(i + 1, j + 1, k + 1), u), v),
     w
   ) * 2 - 1;
 }
@@ -34130,14 +34535,14 @@ function caixaUV(x2, y, z, esc = 0.25) {
 function telhado(M, larg, fundo, alt, det = 1) {
   const grupo = new Group(), NU = Math.round(30 * det) + 4, NV = Math.round(7 * det) + 3;
   for (const lado of [-1, 1]) {
-    const pos = [], uv = [], ind = [];
+    const pos2 = [], uv = [], ind = [];
     for (let i = 0; i <= NU; i++) for (let j = 0; j <= NV; j++) {
       const u = i / NU * 2 - 1, v = j / NV;
       const canto = Math.pow(Math.abs(u), 3);
       const x2 = u * larg / 2 * (0.78 + 0.22 * v);
       const y = alt * Math.pow(1 - v, 1.7) + canto * v * v * alt * 0.75 + Math.pow(Math.abs(u), 6) * alt * 0.12;
       const z = lado * v * fundo / 2 * (1 + canto * 0.12);
-      pos.push(x2, y, z);
+      pos2.push(x2, y, z);
       uv.push(u * larg * 0.11, v * fundo * 0.14);
     }
     for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
@@ -34145,7 +34550,7 @@ function telhado(M, larg, fundo, alt, det = 1) {
       lado > 0 ? ind.push(a, a + 1, b, b, a + 1, b + 1) : ind.push(a, b, a + 1, b, b + 1, a + 1);
     }
     const g = new BufferGeometry();
-    g.setAttribute("position", new Float32BufferAttribute(pos, 3));
+    g.setAttribute("position", new Float32BufferAttribute(pos2, 3));
     g.setAttribute("uv", new Float32BufferAttribute(uv, 2));
     g.setIndex(ind);
     g.computeVertexNormals();
@@ -34342,16 +34747,16 @@ function criarPonte(cena2, renderer2, tex, cabeca) {
   const M = criarMateriais(tex), estatico = new Group();
   for (const n of ["tabua", "limo", "viga", "ouro", "longe", "fundo", "corda", "papel"]) M[n].userData.semSombra = true;
   const caminho = (s) => {
-    const f = s / DS, i = Math.floor(f), k = f - i, a = pontos[mod(i)], b = pontos[mod(i + 1)];
+    const f = s / DS, i = Math.floor(f), k = f - i, a = pontos2[mod(i)], b = pontos2[mod(i + 1)];
     return { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k, ang: a.ang + Math.atan2(Math.sin(b.ang - a.ang), Math.cos(b.ang - a.ang)) * k };
   };
   const em = (s, lado = 0, y = 0) => {
     const p = caminho(s);
     return new Vector3(p.x - Math.cos(p.ang) * lado, y, p.z + Math.sin(p.ang) * lado);
   };
-  const add = (geo, mat, pos, ry2 = 0) => {
+  const add = (geo, mat, pos2, ry2 = 0) => {
     const m = new Mesh(geo, mat);
-    m.position.copy(pos);
+    m.position.copy(pos2);
     m.rotation.y = ry2;
     estatico.add(m);
     return m;
@@ -34372,23 +34777,23 @@ function criarPonte(cena2, renderer2, tex, cabeca) {
   sol.shadow.normalBias = 0.08;
   cena2.add(sol, sol.target, new HemisphereLight("#d3e2ff", "#80614c", 1.05));
   function fita(mat, perfil2, passo2 = 2, escV = 1 / 7) {
-    const trechos = 8, comp = COMPRIMENTO / trechos, L2 = perfil2.length;
+    const trechos = 8, comp = COMPRIMENTO / trechos, L3 = perfil2.length;
     for (let t2 = 0; t2 < trechos; t2++) {
-      const n = Math.ceil(comp / passo2), pos = [], uv = [], ind = [];
+      const n = Math.ceil(comp / passo2), pos2 = [], uv = [], ind = [];
       for (let i = 0; i <= n; i++) {
         const s = comp * (t2 + i / n);
         for (const [l, y, u] of perfil2) {
           const p = em(s, l, y);
-          pos.push(p.x, p.y, p.z);
+          pos2.push(p.x, p.y, p.z);
           uv.push(u, s * escV);
         }
       }
-      for (let i = 0; i < n; i++) for (let j = 0; j < L2 - 1; j++) {
-        const a = i * L2 + j;
-        ind.push(a, a + 1, a + L2, a + 1, a + L2 + 1, a + L2);
+      for (let i = 0; i < n; i++) for (let j = 0; j < L3 - 1; j++) {
+        const a = i * L3 + j;
+        ind.push(a, a + 1, a + L3, a + 1, a + L3 + 1, a + L3);
       }
       const g = new BufferGeometry();
-      g.setAttribute("position", new Float32BufferAttribute(pos, 3));
+      g.setAttribute("position", new Float32BufferAttribute(pos2, 3));
       g.setAttribute("uv", new Float32BufferAttribute(uv, 2));
       g.setIndex(ind);
       g.computeVertexNormals();
@@ -34416,7 +34821,7 @@ function criarPonte(cena2, renderer2, tex, cabeca) {
     t2.anisotropy = 4;
     return t2;
   })();
-  const linha = add(new PlaneGeometry(16, 2).rotateX(-Math.PI / 2), new MeshStandardMaterial({ map: quad, roughness: 0.8 }), em(0, 0, 0.02), pontos[0].ang);
+  const linha = add(new PlaneGeometry(16, 2).rotateX(-Math.PI / 2), new MeshStandardMaterial({ map: quad, roughness: 0.8 }), em(0, 0, 0.02), pontos2[0].ang);
   const perto = (s, centro, d) => Math.abs(((s - centro) % COMPRIMENTO + COMPRIMENTO * 1.5) % COMPRIMENTO - COMPRIMENTO / 2) < d;
   const passoPoste = COMPRIMENTO / Math.round(COMPRIMENTO / 4.4);
   for (let s = 0; s < COMPRIMENTO - 1; s += passoPoste) {
@@ -34449,7 +34854,7 @@ function criarPonte(cena2, renderer2, tex, cabeca) {
     }
   }
   const CEL = 20, grade2 = /* @__PURE__ */ new Map();
-  for (const p of pontos) {
+  for (const p of pontos2) {
     const k = Math.floor(p.x / CEL) + "," + Math.floor(p.z / CEL);
     if (!grade2.has(k)) grade2.set(k, []);
     grade2.get(k).push(p);
@@ -34477,23 +34882,23 @@ function criarPonte(cena2, renderer2, tex, cabeca) {
     if (dc2 < 19) y = Math.min(y, MathUtils.lerp(-4, 30, MathUtils.smoothstep(dc2, 10, 19)));
     return y;
   };
-  const xs2 = pontos.map((p) => p.x), zs2 = pontos.map((p) => p.z), PASSO = 2.5, LADO = 44;
+  const xs2 = pontos2.map((p) => p.x), zs2 = pontos2.map((p) => p.z), PASSO = 2.5, LADO = 44;
   const x0 = Math.min(...xs2) - 120, z0 = Math.min(...zs2) - 120;
   const nx = Math.ceil((Math.max(...xs2) + 120 - x0) / PASSO / LADO), nz = Math.ceil((Math.max(...zs2) + 120 - z0) / PASSO / LADO);
   const relevo = new Group();
   for (let a = 0; a < nx; a++) for (let b = 0; b < nz; b++) {
-    const pos = [], ind = [];
+    const pos2 = [], ind = [];
     for (let i = 0; i <= LADO; i++) for (let j = 0; j <= LADO; j++) {
       const x2 = x0 + (a * LADO + i) * PASSO, z = z0 + (b * LADO + j) * PASSO;
-      pos.push(x2 + fractal(x2 * 0.16, 7, z * 0.16, 2) * 1, altura(x2, z), z + fractal(x2 * 0.16, 11, z * 0.16, 2) * 1);
+      pos2.push(x2 + fractal(x2 * 0.16, 7, z * 0.16, 2) * 1, altura(x2, z), z + fractal(x2 * 0.16, 11, z * 0.16, 2) * 1);
     }
     for (let i = 0; i < LADO; i++) for (let j = 0; j < LADO; j++) {
       const p = i * (LADO + 1) + j, q = p + LADO + 1;
-      if (Math.max(pos[p * 3 + 1], pos[q * 3 + 1], pos[p * 3 + 4], pos[q * 3 + 4]) > -32) ind.push(p, p + 1, q, p + 1, q + 1, q);
+      if (Math.max(pos2[p * 3 + 1], pos2[q * 3 + 1], pos2[p * 3 + 4], pos2[q * 3 + 4]) > -32) ind.push(p, p + 1, q, p + 1, q + 1, q);
     }
     if (!ind.length) continue;
     const g = new BufferGeometry();
-    g.setAttribute("position", new Float32BufferAttribute(pos, 3));
+    g.setAttribute("position", new Float32BufferAttribute(pos2, 3));
     g.setIndex(ind);
     g.computeVertexNormals();
     const m = new Mesh(g, M.penhasco);
@@ -37356,27 +37761,18 @@ function animarCarro(c, dt2, { v = 0, dir = 0, drift = 0, turbo = 0, rodando = 0
 }
 
 // src/corrida.js
-var VOLTAS = 3;
-var VMAX = 35;
-var NIVEIS = [0.5, 1.2, 2.2];
-var TURBOS = [[0, 1], [0.7, 1.2], [1.2, 1.26], [1.8, 1.32]];
+var VOLTAS = PISTA.voltas;
+var VMAX = CARRO_BASE.velocidade;
+var NIVEIS = DRIFT.niveis;
+var TURBOS = [[0, 1], ...DRIFT.turboDuracao.map((d, i) => [d, DRIFT.turboForca[i]])];
 var PLACAS = [0.09, 0.47, 0.79].map((f, j) => ({ i: Math.round(f * N), lado: [0, -3, 3][j] }));
 var OLEOS = [0.31, 0.66].map((f, j) => ({ i: Math.round(f * N), lado: [3.5, -3.5][j] }));
 var ENCOSTO = { lado: 2.6, frente: 4.1 };
-var LARGADA = { toque: 0.13, segura: 0.5, cai: 0.45, de: 0.6, ate: 0.84, turbo: 0.7, mult: 1.2, lento: 1.5, forca: 0.7 };
-var DUPLAS = [
-  { turbo: 1.15, texto: "turbo dura 15% mais" },
-  // Kael no Brasa
-  { drift: 1.12, texto: "drift carrega 12% mais r\xE1pido" },
-  // Yara na Onça
-  { acel: 1.08, texto: "arrancada 8% mais forte" },
-  // Morvan no Corvo
-  { dano: 0.7, texto: "\xF3leo e encost\xF5es pesam 30% menos" }
-  // Bruto no Casco
-];
 var SEM_VANTAGEM = { turbo: 1, drift: 1, acel: 1, dano: 1 };
+var atributos = (carro2 = 0, piloto = 0) => Object.fromEntries(ATRIBUTOS.map((a) => [a, doPar(carro2, piloto, a) / 100]));
 var VAGAS = [[-8, -3], [-8, 3], [-15, -3], [-15, 3]];
-function novaCorrida(dupla = -1, grade2 = null) {
+function novaCorrida(dupla = -1, grade2 = null, desafio = null, nivel2 = "normal", quem = { carro: 0, piloto: 0 }) {
+  const nv = nivelDe(nivel2), outros = (x2) => [0, 1, 2, 3].filter((i) => i !== x2);
   const [meuS, meuLado] = grade2 ? VAGAS[grade2.vaga] : [-10, 2.5];
   const i0 = mod(Math.round(meuS / DS)), ini = lugar(i0, meuLado);
   const j = {
@@ -37401,10 +37797,30 @@ function novaCorrida(dupla = -1, grade2 = null) {
     grama: false,
     queimou: 0
   };
-  const robo = (s, lado, vmax) => ({ s, vmax, base: lado, lado, v: 0, x: 0, z: 0, h: 0, fim: 0, remoto: false, drift: 0, turbo: 0, rodando: 0 });
-  const rivais2 = grade2 ? grade2.outros.map((o, k) => ({ ...robo(...VAGAS[o.vaga], [31, 32.5, 34][k]), id: o.id, remoto: !o.robo })) : [[31, -4, 4], [32.5, 4, 10], [34, -1, 16]].map(([vmax, lado, frente]) => robo(frente, lado, vmax));
+  const robo = (s, lado, vmax) => ({ s, vmax, base: lado, lado, v: 0, x: 0, z: 0, h: 0, fim: 0, remoto: false, drift: 0, turbo: 0, rodando: 0, folego: 3 });
+  const rivais2 = grade2 ? grade2.outros.map((o, k) => ({ ...robo(...VAGAS[o.vaga], ROBOS.maximas[k]), id: o.id, remoto: !o.robo, at: atributos(o.carro, o.piloto) })) : [[-4, 4], [4, 10], [-1, 16]].map(([lado, frente], k) => ({ ...robo(frente, lado, ROBOS.maximas[k]), at: atributos(outros(quem.carro)[k], outros(quem.piloto)[k]) }));
+  if (desafio?.tipo === "tempo" || desafio?.tipo === "drift") rivais2.length = 0;
   rivais2.forEach(posRival);
-  return { j, rivais: rivais2, t: 0, relogio: 0, fim: null, eventos: [], giro: 0, vant: { ...SEM_VANTAGEM, ...DUPLAS[dupla] } };
+  return {
+    j,
+    rivais: rivais2,
+    t: 0,
+    relogio: 0,
+    fim: null,
+    eventos: [],
+    giro: 0,
+    vant: { ...SEM_VANTAGEM, ...DUPLAS[dupla] },
+    at: atributos(quem.carro, quem.piloto),
+    // nas provas sozinho a marca também muda com o nível
+    tipo: desafio?.tipo ?? "corrida",
+    meta: (desafio?.meta ?? 0) * (desafio?.tipo === "tempo" ? nv.relogio / 100 * 100 / nv.ritmo : desafio?.tipo === "drift" ? nv.drift / 100 : 1),
+    nivel: nivel2,
+    ritmo: nv.ritmo / 100,
+    pontos: 0,
+    eliminadas: 0,
+    eliminado: false,
+    estourou: false
+  };
 }
 var suave = (a, b, c, d, f) => b + 0.5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a)));
 function posRival(r) {
@@ -37414,18 +37830,19 @@ function posRival(r) {
   r.h = volta(b.ang + volta(c.ang - b.ang) * f);
   r.i = mod(k);
 }
-var estadoDe = (r) => [r.x, r.z, r.h, r.v, r.s, 0, 0, 0, r.fim];
-var meuEstado = (c) => [c.j.x, c.j.z, c.j.h, c.j.v, total(c.j), c.j.drift, c.j.turbo, c.j.rodando, c.fim || 0];
+var estadoDe = (r, ritmo = 1) => [r.x, r.z, r.h, r.v * ritmo, r.s, 0, 0, 0, r.fim];
+var meuEstado = (c) => [c.j.x, c.j.z, c.j.h, c.j.v * c.ritmo, total(c.j), c.j.drift, c.j.turbo, c.j.rodando, c.fim || 0];
 function receber(r, e) {
   [r.x, r.z, r.h, r.v, r.s, r.drift, r.turbo, r.rodando, r.fim] = e;
   r.i = mod(Math.floor(r.s / DS));
 }
 function virarRobo(r) {
-  const p = pontos[r.i ?? mod(Math.floor(r.s / DS))];
+  const p = pontos2[r.i ?? mod(Math.floor(r.s / DS))];
   r.lado = Math.max(-4, Math.min(4, (r.x - p.x) * p.nx + (r.z - p.z) * p.nz));
   r.base = r.lado;
   r.remoto = false;
   r.vmax = 32;
+  r.at ??= atributos();
   r.drift = r.turbo = r.rodando = 0;
 }
 function aquecer(c, e, dt2) {
@@ -37442,52 +37859,54 @@ function largada(c) {
   }
 }
 var total = (j) => {
-  const q = pontos[j.i];
+  const q = pontos2[j.i];
   return (j.voltaN - 1) * COMPRIMENTO + j.i * DS + (j.x - q.x) * q.tx + (j.z - q.z) * q.tz;
 };
-var posicao = (c) => 1 + c.rivais.filter((r) => r.fim ? !c.fim || r.fim < c.fim : !c.fim && r.s > total(c.j)).length;
-function soltarTurbo(c, nivel) {
-  const [dur, mult] = TURBOS[nivel];
+var posicao = (c) => c.eliminado ? 1 + c.rivais.filter((r) => !r.fora).length : 1 + c.rivais.filter((r) => r.fim ? !c.fim || r.fim < c.fim : !c.fim && r.s > total(c.j)).length;
+function soltarTurbo(c, nivel2) {
+  const [dur, mult] = TURBOS[nivel2];
   if (!dur) return;
   c.j.turbo = dur * c.vant.turbo;
   c.j.mult = mult;
-  c.eventos.push("turbo" + nivel);
+  c.eventos.push("turbo" + nivel2);
 }
-function passo(c, e, dt2) {
-  const j = c.j;
-  c.relogio += dt2;
-  if (!c.fim) c.t += dt2;
+function passo(c, e, real) {
+  const j = c.j, nv = nivelDe(c.nivel);
+  c.relogio += real;
+  if (!c.fim) c.t += real;
+  const dt2 = real * c.ritmo;
   j.queimou = Math.max(0, j.queimou - dt2);
   const dir = c.fim ? 0 : e.dir || 0, acel = !c.fim && e.acel, freio = !c.fim && e.freio;
   if (e.especial && j.especial >= 1 && !c.fim) {
     j.especial = 0;
-    j.turbo = 2.5 * c.vant.turbo;
-    j.mult = 1.4;
-    j.imune = 2.5;
+    j.turbo = ESPECIAL.duracao * c.vant.turbo;
+    j.mult = ESPECIAL.forca;
+    j.imune = ESPECIAL.imunidade;
     c.eventos.push("especial");
   }
   if (freio && j.turbo) {
     j.turbo = 0;
     j.mult = 1;
   }
-  if (!j.drift && freio && j.v > 14 && Math.abs(dir) > 0.25 && !j.rodando) {
+  if (!j.drift && freio && j.v > DRIFT.velocidadeParaComecar && Math.abs(dir) > 0.25 && !j.rodando) {
     j.drift = Math.sign(dir);
     j.entrou = 0;
     j.carga = 0;
     j.nivel = 0;
   }
-  if (j.drift && (!freio || j.v < 9)) {
+  if (j.drift && (!freio || j.v < DRIFT.velocidadeQueEncerra)) {
     if (!freio) soltarTurbo(c, j.nivel);
     j.drift = 0;
     j.carga = 0;
     j.nivel = 0;
   }
-  const p = pontos[j.i];
+  const p = pontos2[j.i];
   j.perto = Math.abs(j.lado - p.linha) < 3;
   if (j.drift) {
-    j.carga += dt2 * (j.perto ? 1.6 : 1) * c.vant.drift;
+    j.carga += dt2 * (j.perto ? DRIFT.naLinha : 1) * c.vant.drift * c.at.drift;
     j.nivel = NIVEIS.filter((n) => j.carga >= n).length;
-    j.especial = Math.min(1, j.especial + dt2 * (j.perto ? 0.22 : 0.11));
+    if (!c.fim) c.pontos += dt2 * (j.perto ? DRIFT.naLinha : 1) * 100;
+    j.especial = Math.min(1, j.especial + dt2 * (j.perto ? DRIFT.especialNaLinha : DRIFT.especialFora));
   }
   j.turbo = Math.max(0, j.turbo - dt2);
   j.imune = Math.max(0, j.imune - dt2);
@@ -37495,35 +37914,36 @@ function passo(c, e, dt2) {
   if (!j.turbo) j.mult = 1;
   j.grama = Math.abs(j.lado) > MEIA + 0.5;
   const forca = j.turbo ? 1 + (j.mult - 1) * Math.min(1, j.turbo / 0.6) : 1;
-  const teto = j.grama && !j.turbo ? 15 : VMAX * forca;
-  if (j.turbo && j.v < teto) j.v = Math.min(teto, j.v + 40 * dt2);
+  const B = CARRO_BASE, maxima = VMAX * c.at.velocidade;
+  const teto = j.grama && !j.turbo ? B.grama : maxima * forca;
+  if (j.turbo && j.v < teto) j.v = Math.min(teto, j.v + B.empurraoDoTurbo * dt2);
   else if (j.drift) {
-    if (j.v > VMAX * 0.93) j.v -= (j.v > VMAX ? 28 : 3) * dt2;
-  } else if (freio) j.v = Math.max(-7, j.v - (j.v > VMAX ? 28 : j.v > 0 ? FREADA : 8) * dt2);
-  else if (acel) j.v += (j.v < teto ? 19 * c.vant.acel * (j.queimou ? LARGADA.forca : 1) * (1 - 0.45 * Math.max(0, j.v) / VMAX) : 0) * dt2;
-  else j.v -= Math.sign(j.v) * Math.min(Math.abs(j.v), 5 * dt2);
-  if (j.v > teto) j.v = Math.max(teto, j.v - (j.grama ? 30 : 9) * dt2);
+    if (j.v > maxima * DRIFT.mantem) j.v -= (j.v > maxima ? B.freadaDoTurbo : 3) * dt2;
+  } else if (freio) j.v = Math.max(-B.re, j.v - (j.v > maxima ? B.freadaDoTurbo : j.v > 0 ? B.freada : B.freadaDaRe) * dt2);
+  else if (acel) j.v += (j.v < teto ? B.arrancada * c.at.arrancada * c.vant.acel * (j.queimou ? LARGADA.forca : 1) * (1 - B.perdaNaPonta * Math.max(0, j.v) / maxima) : 0) * dt2;
+  else j.v -= Math.sign(j.v) * Math.min(Math.abs(j.v), B.atrito * c.at.atrito * dt2);
+  if (j.v > teto) j.v = Math.max(teto, j.v - (j.grama ? B.freioDaGrama : B.freioDoExcesso) * dt2);
   const pega = Math.min(1, Math.abs(j.v) / 8);
-  let taxa = dir * 2.1 * pega * (1 - 0.5 * Math.min(1, Math.max(0, (Math.abs(j.v) - 12) / 18))) * (j.v < 0 ? -1 : 1);
+  let taxa = dir * B.volante * c.at.curva * pega * (1 - B.volantePesa * Math.min(1, Math.max(0, (Math.abs(j.v) - 12) / 18))) * (j.v < 0 ? -1 : 1);
   if (j.drift) {
-    j.entrou = Math.min(1, j.entrou + dt2 / 0.3);
-    taxa += (j.drift * 1.05 + dir * 0.8 - taxa) * j.entrou;
+    j.entrou = Math.min(1, j.entrou + dt2 / DRIFT.entrada);
+    taxa += (j.drift * DRIFT.giro * c.at.curva + dir * DRIFT.comando - taxa) * j.entrou;
   }
-  if (j.turbo && !j.drift) taxa *= 1.3;
+  if (j.turbo && !j.drift) taxa *= B.volanteNoTurbo;
   if (!j.rodando) j.h = volta(j.h - taxa * dt2);
-  j.va = volta(j.va + volta(j.h - j.va) * Math.min(1, (j.drift ? 3.4 : 10) * dt2));
+  j.va = volta(j.va + volta(j.h - j.va) * Math.min(1, (j.drift ? DRIFT.aderencia : B.aderencia) * c.at.aderencia * dt2));
   j.x += Math.sin(j.va) * j.v * dt2;
   j.z += Math.cos(j.va) * j.v * dt2;
   const antes = j.i;
   let melhor = 1e9;
   for (let k = -12; k <= 24; k++) {
-    const q2 = pontos[mod(antes + k)], d = (q2.x - j.x) ** 2 + (q2.z - j.z) ** 2;
+    const q2 = pontos2[mod(antes + k)], d = (q2.x - j.x) ** 2 + (q2.z - j.z) ** 2;
     if (d < melhor) {
       melhor = d;
       j.i = mod(antes + k);
     }
   }
-  const q = pontos[j.i];
+  const q = pontos2[j.i];
   j.lado = (j.x - q.x) * q.nx + (j.z - q.z) * q.nz;
   const limite = MURO - 1;
   if (Math.abs(j.lado) > limite) {
@@ -37531,8 +37951,8 @@ function passo(c, e, dt2) {
     j.x -= q.nx * sobra;
     j.z -= q.nz * sobra;
     j.lado -= sobra;
-    if (j.v > 14) {
-      j.v = 14;
+    if (j.v > PISTA.muroVelocidade) {
+      j.v = PISTA.muroVelocidade;
       c.eventos.push("muro");
     }
     j.h = volta(j.h + volta(q.ang - j.h) * Math.min(1, 6 * dt2));
@@ -37550,15 +37970,16 @@ function passo(c, e, dt2) {
     } else if (j.voltaN > 1) c.eventos.push("volta");
   } else if (antes < N * 0.25 && j.i > N * 0.75) j.voltaN--;
   const toca = (o) => Math.abs(mod(j.i - o.i + N / 2) - N / 2) * DS < 2.5 && Math.abs(j.lado - o.lado) < 2.6;
-  if (PLACAS.some(toca) && j.turbo < 0.9 && !freio) {
-    j.turbo = 0.9 * c.vant.turbo;
-    j.mult = 1.28;
+  const dano = c.vant.dano / c.at.resistencia;
+  if (PLACAS.some(toca) && j.turbo < PISTA.placaDuracao && !freio) {
+    j.turbo = PISTA.placaDuracao * c.vant.turbo;
+    j.mult = PISTA.placaForca;
     c.eventos.push("placa");
   }
   if (OLEOS.some(toca) && !j.rodando && !j.imune) {
-    j.rodando = 0.8 * c.vant.dano;
-    j.imune = 2;
-    j.v *= 1 - 0.5 * c.vant.dano;
+    j.rodando = PISTA.oleoRodando * dano;
+    j.imune = PISTA.oleoImune;
+    j.v *= 1 - PISTA.oleoPerda * dano;
     j.drift = 0;
     j.carga = 0;
     j.nivel = 0;
@@ -37566,11 +37987,21 @@ function passo(c, e, dt2) {
     c.eventos.push("oleo");
   }
   for (const [k, r] of c.rivais.entries()) {
+    if (r.fora) continue;
     if (!r.remoto) {
-      const alvo2 = Math.min(pontos[r.i].v * (1.5 + (r.vmax - 31) * 0.06), r.vmax);
-      r.v += Math.max(-FREADA * dt2, Math.min(12 * dt2, alvo2 - r.v));
+      let alvo2 = Math.min(pontos2[r.i].v * (ROBOS.curva + (r.vmax - ROBOS.maximas[0]) * ROBOS.curvaPorRobo) * (nv.curva / 100) * r.at.curva, r.vmax * (nv.ponta / 100) * r.at.velocidade);
+      r.folego = Math.max(0, r.folego - dt2);
+      if (nv.turboRobo && !r.folego && !r.turbo && alvo2 - r.v > ROBOS.turboQuando) {
+        r.turbo = nv.turboRobo;
+        r.folego = nv.esperaTurbo;
+      } else r.turbo = Math.max(0, r.turbo - dt2);
+      if (r.turbo) alvo2 *= ROBOS.turboForca;
+      const sobra = r.s - total(j);
+      if (!r.fim && sobra > ROBOS.longe) alvo2 *= 1 - nv.espera / 100;
+      if (!r.fim && sobra < -ROBOS.longe) alvo2 *= 1 + nv.busca / 100;
+      r.v += Math.max(-CARRO_BASE.freada * dt2, Math.min(ROBOS.aceleracao * (nv.arranque / 100) * r.at.arrancada * (r.turbo ? 2 : 1) * dt2, alvo2 - r.v));
       r.s += r.v * dt2;
-      const ladoAlvo = pontos[r.i].linha * 0.8 + r.base * 0.6;
+      const ladoAlvo = pontos2[r.i].linha * ROBOS.linha * (nv.linha / 100) + r.base * ROBOS.espalha;
       r.lado += (ladoAlvo - r.lado) * Math.min(1, 1.5 * dt2);
       posRival(r);
       if (!r.fim && r.s >= VOLTAS * COMPRIMENTO) r.fim = c.relogio || 1e-3;
@@ -37581,13 +38012,36 @@ function passo(c, e, dt2) {
       const f = 1 / n - 1;
       j.x += dx * f * 0.7;
       j.z += dz * f * 0.7;
-      r.lado -= (dx * pontos[r.i].nx + dz * pontos[r.i].nz) * f * 0.3;
-      j.v *= 1 - 0.6 * dt2 * c.vant.dano;
+      r.lado -= (dx * pontos2[r.i].nx + dz * pontos2[r.i].nz) * f * 0.3;
+      j.v *= 1 - PISTA.encostao * dt2 * c.vant.dano / c.at.resistencia;
       if (c.t - (r.bateu ?? -9) > 3) {
         c.eventos.push("bate" + k);
         r.bateu = c.t;
       }
     }
+  }
+  if (c.tipo === "eliminacao") eliminar(c);
+  if (c.tipo === "tempo" && !c.fim && c.t > c.meta) {
+    c.estourou = true;
+    c.fim = c.t;
+    j.drift = 0;
+  }
+}
+function eliminar(c) {
+  if (c.eliminado) return;
+  const volta2 = c.eliminadas + 1;
+  const ativos = [{ eu: true, feito: c.j.voltaN > volta2, s: total(c.j) }, ...c.rivais.filter((r) => !r.fora).map((r) => ({ r, feito: r.s >= volta2 * COMPRIMENTO, s: r.s }))];
+  if (ativos.length < 2 || ativos.filter((a) => a.feito).length < ativos.length - 1) return;
+  const sai = ativos.sort((a, b) => a.feito - b.feito || a.s - b.s)[0];
+  c.eliminadas++;
+  if (sai.eu) {
+    c.eliminado = true;
+    c.fim = c.t;
+    c.j.drift = 0;
+    c.eventos.push("eliminado");
+  } else {
+    sai.r.fora = true;
+    c.eventos.push("saiu" + c.rivais.indexOf(sai.r));
   }
 }
 
@@ -37726,7 +38180,7 @@ function criarEfeitos(cena2, camera2) {
       chevron.offset.y = t2 * 1.6 % 1;
       const base = Math.ceil((j.i + 4) / PASSO) * PASSO;
       tracos.forEach((m, k) => {
-        const i = mod(base + k * PASSO), p = pontos[i], l = lugar(i, p.linha), sobra = j.v / p.v;
+        const i = mod(base + k * PASSO), p = pontos2[i], l = lugar(i, p.linha), sobra = j.v / p.v;
         m.visible = linha;
         m.position.set(l.x, 0.06, l.z);
         m.rotation.y = p.ang + Math.PI;
@@ -37757,6 +38211,291 @@ function criarEfeitos(cena2, camera2) {
         m.lookAt(m.position.x + m.vx, m.position.y + m.vy, m.position.z + m.vz);
         if (m.vida <= 0) m.visible = false;
       }
+    }
+  };
+}
+
+// node_modules/three/examples/jsm/environments/RoomEnvironment.js
+var RoomEnvironment = class extends Scene {
+  constructor() {
+    super();
+    this.name = "RoomEnvironment";
+    this.position.y = -3.5;
+    const geometry = new BoxGeometry();
+    geometry.deleteAttribute("uv");
+    const roomMaterial = new MeshStandardMaterial({ side: BackSide });
+    const boxMaterial = new MeshStandardMaterial();
+    const mainLight = new PointLight(16777215, 900, 28, 2);
+    mainLight.position.set(0.418, 16.199, 0.3);
+    this.add(mainLight);
+    const room = new Mesh(geometry, roomMaterial);
+    room.position.set(-0.757, 13.219, 0.717);
+    room.scale.set(31.713, 28.305, 28.591);
+    this.add(room);
+    const boxes = new InstancedMesh(geometry, boxMaterial, 6);
+    const transform = new Object3D();
+    transform.position.set(-10.906, 2.009, 1.846);
+    transform.rotation.set(0, -0.195, 0);
+    transform.scale.set(2.328, 7.905, 4.651);
+    transform.updateMatrix();
+    boxes.setMatrixAt(0, transform.matrix);
+    transform.position.set(-5.607, -0.754, -0.758);
+    transform.rotation.set(0, 0.994, 0);
+    transform.scale.set(1.97, 1.534, 3.955);
+    transform.updateMatrix();
+    boxes.setMatrixAt(1, transform.matrix);
+    transform.position.set(6.167, 0.857, 7.803);
+    transform.rotation.set(0, 0.561, 0);
+    transform.scale.set(3.927, 6.285, 3.687);
+    transform.updateMatrix();
+    boxes.setMatrixAt(2, transform.matrix);
+    transform.position.set(-2.017, 0.018, 6.124);
+    transform.rotation.set(0, 0.333, 0);
+    transform.scale.set(2.002, 4.566, 2.064);
+    transform.updateMatrix();
+    boxes.setMatrixAt(3, transform.matrix);
+    transform.position.set(2.291, -0.756, -2.621);
+    transform.rotation.set(0, -0.286, 0);
+    transform.scale.set(1.546, 1.552, 1.496);
+    transform.updateMatrix();
+    boxes.setMatrixAt(4, transform.matrix);
+    transform.position.set(-2.193, -0.369, -5.547);
+    transform.rotation.set(0, 0.516, 0);
+    transform.scale.set(3.875, 3.487, 2.986);
+    transform.updateMatrix();
+    boxes.setMatrixAt(5, transform.matrix);
+    this.add(boxes);
+    const light1 = new Mesh(geometry, createAreaLightMaterial(50));
+    light1.position.set(-16.116, 14.37, 8.208);
+    light1.scale.set(0.1, 2.428, 2.739);
+    this.add(light1);
+    const light2 = new Mesh(geometry, createAreaLightMaterial(50));
+    light2.position.set(-16.109, 18.021, -8.207);
+    light2.scale.set(0.1, 2.425, 2.751);
+    this.add(light2);
+    const light3 = new Mesh(geometry, createAreaLightMaterial(17));
+    light3.position.set(14.904, 12.198, -1.832);
+    light3.scale.set(0.15, 4.265, 6.331);
+    this.add(light3);
+    const light4 = new Mesh(geometry, createAreaLightMaterial(43));
+    light4.position.set(-0.462, 8.89, 14.52);
+    light4.scale.set(4.38, 5.441, 0.088);
+    this.add(light4);
+    const light5 = new Mesh(geometry, createAreaLightMaterial(20));
+    light5.position.set(3.235, 11.486, -12.541);
+    light5.scale.set(2.5, 2, 0.1);
+    this.add(light5);
+    const light6 = new Mesh(geometry, createAreaLightMaterial(100));
+    light6.position.set(0, 20, 0);
+    light6.scale.set(1, 0.1, 1);
+    this.add(light6);
+  }
+  /**
+   * Frees internal resources. This method should be called
+   * when the environment is no longer required.
+   */
+  dispose() {
+    super.dispose();
+    const resources = /* @__PURE__ */ new Set();
+    this.traverse((object) => {
+      if (object.isMesh) {
+        resources.add(object.geometry);
+        resources.add(object.material);
+      }
+    });
+    for (const resource of resources) {
+      resource.dispose();
+    }
+  }
+};
+function createAreaLightMaterial(intensity) {
+  const material = new MeshLambertMaterial({
+    color: 0,
+    emissive: 16777215,
+    emissiveIntensity: intensity
+  });
+  return material;
+}
+
+// src/arte/vitrine.js
+var L = 844;
+var A = 390;
+var LARGADA2 = [[0, 0, -0.2, 1.8, 8], [1, 1, -4.4, -1.4, 14], [2, 2, 3.9, -1.9, -6], [3, 3, 0.2, -6, 2]];
+var VEZ = 2.2;
+function criarVitrine(modelos2) {
+  const renderer2 = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer2.toneMapping = ACESFilmicToneMapping;
+  renderer2.toneMappingExposure = 1.15;
+  renderer2.shadowMap.enabled = true;
+  const canvas = renderer2.domElement;
+  canvas.id = "vitrine";
+  const semMovimento2 = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pm = new PMREMGenerator(renderer2), ambiente = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  pm.dispose();
+  function novaCena(forcaDoAmbiente) {
+    const cena2 = new Scene();
+    cena2.environment = ambiente;
+    cena2.environmentIntensity = forcaDoAmbiente;
+    return cena2;
+  }
+  const luz = (cena2, cor, forca, x2, y, z) => {
+    const l = new DirectionalLight(cor, forca);
+    l.position.set(x2, y, z);
+    cena2.add(l);
+    return l;
+  };
+  function sombrear(l, meio2) {
+    l.castShadow = true;
+    l.shadow.mapSize.set(1024, 1024);
+    Object.assign(l.shadow.camera, { left: -meio2, right: meio2, top: meio2, bottom: -meio2, far: 60 });
+    l.shadow.normalBias = 0.03;
+  }
+  function chao(cena2, geometria, y, opacidade) {
+    const s = new Mesh(geometria, new ShadowMaterial({ opacity: opacidade }));
+    s.rotation.x = -Math.PI / 2;
+    s.position.y = y;
+    s.receiveShadow = true;
+    cena2.add(s);
+  }
+  function kart(idCarro, idPiloto) {
+    const c = criarCorredor(modelos2, idCarro, idPiloto, CARROS[idCarro].saidas, chama);
+    c.grupo.scale.setScalar(1 / 0.86);
+    c.grupo.traverse((o) => {
+      if (o.isMesh && !o.material.transparent) o.castShadow = true;
+    });
+    return c;
+  }
+  let garagem2 = null, carro2 = null, qual = "", giro = 0, parado = 0;
+  function montarGaragem() {
+    const cena2 = novaCena(0.45), camera2 = new PerspectiveCamera(17.2, L / A, 0.5, 80);
+    camera2.position.set(-9.5, 5.54, 16.45);
+    camera2.lookAt(0, 1.15, 0);
+    camera2.setViewOffset(L, A, 0.047 * L, 0, L, A);
+    sombrear(luz(cena2, "#ffe6c4", 2.4, 4.5, 6.5, 6), 4);
+    luz(cena2, "#7398ff", 1.1, -7, 3.5, 3);
+    luz(cena2, "#ff7a28", 2.2, -3, 4.5, -4);
+    cena2.add(new HemisphereLight("#ffd8b0", "#201418", 0.5));
+    chao(cena2, new CircleGeometry(3.1, 48), 0.215, 0.45);
+    const prato = new Group();
+    prato.position.y = 0.21;
+    cena2.add(prato);
+    return { cena: cena2, camera: camera2, prato };
+  }
+  let abertura = null;
+  function montarAbertura() {
+    const cena2 = novaCena(0.35), camera2 = new PerspectiveCamera(18.18, L / A, 0.5, 120);
+    camera2.position.set(-5.5, 5.3, 20.44);
+    camera2.lookAt(0, 1.7, -1.6);
+    camera2.setViewOffset(L, A, 0.17 * L, -0.02 * L, L, A);
+    const sol = luz(cena2, "#ffa25c", 2.6, 6.6, 4.7, 5.9);
+    sombrear(sol, 9);
+    luz(cena2, "#ff6b33", 2.4, 4.8, 3.1, -8.2);
+    luz(cena2, "#8cadff", 1.3, -9, 4, 10);
+    luz(cena2, "#ffe6cc", 0.8, 3, 6, 12);
+    cena2.add(new HemisphereLight("#a0607a", "#2a1a14", 0.9));
+    chao(cena2, new PlaneGeometry(40, 40), 0, 0.42);
+    const fumaca = new SphereGeometry(0.22, 8, 6);
+    const karts = LARGADA2.map(([c, p, x2, z, graus]) => {
+      const k = kart(c, p);
+      k.grupo.position.set(x2, 0, z);
+      k.grupo.rotation.y = graus * Math.PI / 180;
+      cena2.add(k.grupo);
+      k.fumacas = Array.from({ length: 10 }, (_, i) => {
+        const m = new Mesh(fumaca, new MeshBasicMaterial({ color: "#cbb8c0", transparent: true, opacity: 0, depthWrite: false }));
+        m.visible = false;
+        m.vida = 0;
+        m.lado = i % 2 ? 1 : -1;
+        k.chassi.add(m);
+        return m;
+      });
+      k.saida = CARROS[c].saidas;
+      k.espera = 0;
+      k.proxima = 0;
+      return k;
+    });
+    return { cena: cena2, camera: camera2, karts };
+  }
+  function viver(t3, dt2) {
+    const vez = Math.floor(t3 / VEZ) % 4, dentro = t3 % VEZ / VEZ;
+    abertura.karts.forEach((k, i) => {
+      const acelera = !semMovimento2 && i === vez && dentro < 0.55;
+      animarCarro(k, dt2, { t: t3 + i * 1.7, turbo: acelera ? 0.5 : 0, festa: acelera });
+      if (semMovimento2) return;
+      if (!acelera) k.cabeca.rotation.y = Math.sin(t3 * 0.7 + i * 2.1) * 0.35;
+      if (acelera) {
+        for (const r of k.rodas) if (!r.frente) r.giro.rotation.x += dt2 * 22;
+      }
+      k.espera -= dt2;
+      if (acelera && k.espera <= 0) {
+        k.espera = 0.07;
+        const m = k.fumacas[k.proxima++ % k.fumacas.length];
+        m.position.set(...k.saida[m.lado > 0 ? 1 : 0]);
+        m.vida = 1;
+        m.visible = true;
+      }
+      for (const m of k.fumacas) {
+        if (!m.visible) continue;
+        m.vida -= dt2 * 1.2;
+        m.position.y += dt2 * 0.9;
+        m.position.z -= dt2 * 1.4;
+        m.position.x += m.lado * dt2 * 0.2;
+        m.scale.setScalar(0.6 + (1 - m.vida) * 2.2);
+        m.material.opacity = Math.max(0, m.vida) * 0.35;
+        m.visible = m.vida > 0;
+      }
+    });
+  }
+  let modo = "garagem", t2 = 0, escala = 0, sobra = 0;
+  return {
+    canvas,
+    get giro() {
+      return giro;
+    },
+    get relogio() {
+      return t2;
+    },
+    desfile() {
+      modo = "abertura";
+      abertura ??= montarAbertura();
+    },
+    escolher(idCarro, idPiloto) {
+      modo = "garagem";
+      garagem2 ??= montarGaragem();
+      if (qual === `${idCarro}${idPiloto}`) return;
+      qual = `${idCarro}${idPiloto}`;
+      if (carro2) garagem2.prato.remove(carro2.grupo);
+      carro2 = kart(idCarro, idPiloto);
+      garagem2.prato.add(carro2.grupo);
+    },
+    girar(angulo2) {
+      giro += angulo2;
+      parado = 2.5;
+    },
+    // depois de mexer com o dedo, espera um pouco para voltar a girar
+    // k: quanto o quadro está ampliado no aparelho; desenhar = false só anda o tempo
+    quadro(dt2, k, desenhar2 = true) {
+      t2 += dt2;
+      parado = Math.max(0, parado - dt2);
+      if (modo === "abertura") {
+        sobra += dt2;
+        if (dt2 && sobra < 1 / 31) return;
+        dt2 = sobra;
+        sobra = 0;
+      }
+      const nitidez = Math.min(2, (window.devicePixelRatio || 1) * k);
+      if (nitidez !== escala) {
+        escala = nitidez;
+        renderer2.setPixelRatio(nitidez);
+        renderer2.setSize(L, A, false);
+      }
+      const atual = modo === "abertura" ? abertura : garagem2;
+      if (modo === "abertura") viver(t2, dt2);
+      else {
+        if (!parado && !semMovimento2) giro += dt2 * 0.45;
+        garagem2.prato.rotation.y = giro;
+        if (carro2) animarCarro(carro2, dt2, { t: t2 });
+      }
+      if (desenhar2) renderer2.render(atual.cena, atual.camera);
     }
   };
 }
@@ -38204,9 +38943,9 @@ var $0cfd7828ad59115f$export$b9ec4b114aa40074 = class {
 // node_modules/webrtc-adapter/src/js/utils.js
 var logDisabled_ = true;
 var deprecationWarnings_ = true;
-function extractVersion(uastring, expr, pos) {
+function extractVersion(uastring, expr, pos2) {
   const match = uastring.match(expr);
-  return match && match.length >= pos && parseFloat(match[pos], 10);
+  return match && match.length >= pos2 && parseFloat(match[pos2], 10);
 }
 function wrapPeerConnectionEvent(window2, eventNameToWrap, wrapper) {
   if (!window2.RTCPeerConnection) {
@@ -42004,8 +42743,8 @@ var Bo = je(() => {
   hc = Et, pc = Et, gc = Et, yc = Et, bc = Et, mc = Le, _c = Et, wc = Et;
   Mo = { version: yl, versions: bl, arch: fl, platform: dl, browser: Al, release: El, _rawDebug: Il, moduleLoadList: xl, binding: _l, _linkedBinding: Pl, _events: fc, _eventsCount: dc, _maxListeners: cc, on: Et, addListener: hc, once: pc, off: gc, removeListener: yc, removeAllListeners: bc, emit: mc, prependListener: _c, prependOnceListener: wc, listeners: vc, domain: Tl, _exiting: Ol, config: Rl, dlopen: kl, uptime: lc, _getActiveRequests: Cl, _getActiveHandles: Ml, reallyExit: Bl, _kill: Nl, cpuUsage: ci, resourceUsage: Ll, memoryUsage: ql, kill: Dl, exit: Ul, openStdin: Fl, allowedNodeEnvironmentFlags: jl, assert: $l, features: Wl, _fatalExceptions: Vl, setUncaughtExceptionCaptureCallback: Hl, hasUncaughtExceptionCaptureCallback: zl, emitWarning: ml, nextTick: Cy, _tickCallback: Gl, _debugProcess: Ql, _debugEnd: Kl, _startProfilerIdleNotifier: Yl, _stopProfilerIdleNotifier: Jl, stdout: Xl, stdin: ec, stderr: Zl, abort: tc, umask: wl, chdir: Sl, cwd: vl, env: hl, title: cl, argv: pl, execArgv: gl, pid: rc, ppid: nc, execPath: ic, debugPort: oc, hrtime: li, argv0: sc, _preload_modules: ac, setSourceMapsEnabled: uc };
 });
-var L = {};
-Or(L, { _debugEnd: () => Kl, _debugProcess: () => Ql, _events: () => fc, _eventsCount: () => dc, _exiting: () => Ol, _fatalExceptions: () => Vl, _getActiveHandles: () => Ml, _getActiveRequests: () => Cl, _kill: () => Nl, _linkedBinding: () => Pl, _maxListeners: () => cc, _preload_modules: () => ac, _rawDebug: () => Il, _startProfilerIdleNotifier: () => Yl, _stopProfilerIdleNotifier: () => Jl, _tickCallback: () => Gl, abort: () => tc, addListener: () => hc, allowedNodeEnvironmentFlags: () => jl, arch: () => fl, argv: () => pl, argv0: () => sc, assert: () => $l, binding: () => _l, browser: () => Al, chdir: () => Sl, config: () => Rl, cpuUsage: () => ci, cwd: () => vl, debugPort: () => oc, default: () => By, dlopen: () => kl, domain: () => Tl, emit: () => mc, emitWarning: () => ml, env: () => hl, execArgv: () => gl, execPath: () => ic, exit: () => Ul, features: () => Wl, hasUncaughtExceptionCaptureCallback: () => zl, hrtime: () => li, kill: () => Dl, listeners: () => vc, memoryUsage: () => ql, moduleLoadList: () => xl, nextTick: () => Sc, off: () => gc, on: () => Et, once: () => pc, openStdin: () => Fl, pid: () => rc, platform: () => dl, ppid: () => nc, prependListener: () => _c, prependOnceListener: () => wc, reallyExit: () => Bl, release: () => El, removeAllListeners: () => bc, removeListener: () => yc, resourceUsage: () => Ll, setSourceMapsEnabled: () => uc, setUncaughtExceptionCaptureCallback: () => Hl, stderr: () => Zl, stdin: () => ec, stdout: () => Xl, title: () => cl, umask: () => wl, uptime: () => lc, version: () => yl, versions: () => bl });
+var L2 = {};
+Or(L2, { _debugEnd: () => Kl, _debugProcess: () => Ql, _events: () => fc, _eventsCount: () => dc, _exiting: () => Ol, _fatalExceptions: () => Vl, _getActiveHandles: () => Ml, _getActiveRequests: () => Cl, _kill: () => Nl, _linkedBinding: () => Pl, _maxListeners: () => cc, _preload_modules: () => ac, _rawDebug: () => Il, _startProfilerIdleNotifier: () => Yl, _stopProfilerIdleNotifier: () => Jl, _tickCallback: () => Gl, abort: () => tc, addListener: () => hc, allowedNodeEnvironmentFlags: () => jl, arch: () => fl, argv: () => pl, argv0: () => sc, assert: () => $l, binding: () => _l, browser: () => Al, chdir: () => Sl, config: () => Rl, cpuUsage: () => ci, cwd: () => vl, debugPort: () => oc, default: () => By, dlopen: () => kl, domain: () => Tl, emit: () => mc, emitWarning: () => ml, env: () => hl, execArgv: () => gl, execPath: () => ic, exit: () => Ul, features: () => Wl, hasUncaughtExceptionCaptureCallback: () => zl, hrtime: () => li, kill: () => Dl, listeners: () => vc, memoryUsage: () => ql, moduleLoadList: () => xl, nextTick: () => Sc, off: () => gc, on: () => Et, once: () => pc, openStdin: () => Fl, pid: () => rc, platform: () => dl, ppid: () => nc, prependListener: () => _c, prependOnceListener: () => wc, reallyExit: () => Bl, release: () => El, removeAllListeners: () => bc, removeListener: () => yc, resourceUsage: () => Ll, setSourceMapsEnabled: () => uc, setUncaughtExceptionCaptureCallback: () => Hl, stderr: () => Zl, stdin: () => ec, stdout: () => Xl, title: () => cl, umask: () => wl, uptime: () => lc, version: () => yl, versions: () => bl });
 function Sc(t2, ...e) {
   My(() => t2(...e));
 }
@@ -42044,8 +42783,8 @@ function Ny() {
     return (I + S) * 3 / 4 - S;
   }
   function f(p) {
-    var I, S = o(p), b = S[0], m = S[1], w = new r(c(p, b, m)), R = 0, A = m > 0 ? b - 4 : b, y;
-    for (y = 0; y < A; y += 4) I = e[p.charCodeAt(y)] << 18 | e[p.charCodeAt(y + 1)] << 12 | e[p.charCodeAt(y + 2)] << 6 | e[p.charCodeAt(y + 3)], w[R++] = I >> 16 & 255, w[R++] = I >> 8 & 255, w[R++] = I & 255;
+    var I, S = o(p), b = S[0], m = S[1], w = new r(c(p, b, m)), R = 0, A3 = m > 0 ? b - 4 : b, y;
+    for (y = 0; y < A3; y += 4) I = e[p.charCodeAt(y)] << 18 | e[p.charCodeAt(y + 1)] << 12 | e[p.charCodeAt(y + 2)] << 6 | e[p.charCodeAt(y + 3)], w[R++] = I >> 16 & 255, w[R++] = I >> 8 & 255, w[R++] = I & 255;
     return m === 2 && (I = e[p.charCodeAt(y)] << 2 | e[p.charCodeAt(y + 1)] >> 4, w[R++] = I & 255), m === 1 && (I = e[p.charCodeAt(y)] << 10 | e[p.charCodeAt(y + 1)] << 4 | e[p.charCodeAt(y + 2)] >> 2, w[R++] = I >> 8 & 255, w[R++] = I & 255), w;
   }
   function d(p) {
@@ -42056,7 +42795,7 @@ function Ny() {
     return m.join("");
   }
   function _(p) {
-    for (var I, S = p.length, b = S % 3, m = [], w = 16383, R = 0, A = S - b; R < A; R += w) m.push(h(p, R, R + w > A ? A : R + w));
+    for (var I, S = p.length, b = S % 3, m = [], w = 16383, R = 0, A3 = S - b; R < A3; R += w) m.push(h(p, R, R + w > A3 ? A3 : R + w));
     return b === 1 ? (I = p[S - 1], m.push(t2[I >> 2] + t2[I << 4 & 63] + "==")) : b === 2 && (I = (p[S - 2] << 8) + p[S - 1], m.push(t2[I >> 10] + t2[I >> 4 & 63] + t2[I << 2 & 63] + "=")), m.join("");
   }
   return ln;
@@ -42288,24 +43027,24 @@ function xc() {
     }
   }
   o.prototype._isBuffer = true;
-  function A(g, a, l) {
+  function A3(g, a, l) {
     let E = g[a];
     g[a] = g[l], g[l] = E;
   }
   o.prototype.swap16 = function() {
     let a = this.length;
     if (a % 2 !== 0) throw new RangeError("Buffer size must be a multiple of 16-bits");
-    for (let l = 0; l < a; l += 2) A(this, l, l + 1);
+    for (let l = 0; l < a; l += 2) A3(this, l, l + 1);
     return this;
   }, o.prototype.swap32 = function() {
     let a = this.length;
     if (a % 4 !== 0) throw new RangeError("Buffer size must be a multiple of 32-bits");
-    for (let l = 0; l < a; l += 4) A(this, l, l + 3), A(this, l + 1, l + 2);
+    for (let l = 0; l < a; l += 4) A3(this, l, l + 3), A3(this, l + 1, l + 2);
     return this;
   }, o.prototype.swap64 = function() {
     let a = this.length;
     if (a % 8 !== 0) throw new RangeError("Buffer size must be a multiple of 64-bits");
-    for (let l = 0; l < a; l += 8) A(this, l, l + 7), A(this, l + 1, l + 6), A(this, l + 2, l + 5), A(this, l + 3, l + 4);
+    for (let l = 0; l < a; l += 8) A3(this, l, l + 7), A3(this, l + 1, l + 6), A3(this, l + 2, l + 5), A3(this, l + 3, l + 4);
     return this;
   }, o.prototype.toString = function() {
     let a = this.length;
@@ -43165,8 +43904,8 @@ function Ky() {
   } : r = function(y) {
     return Object.getOwnPropertyNames(y);
   };
-  function n(A) {
-    console && console.warn && console.warn(A);
+  function n(A3) {
+    console && console.warn && console.warn(A3);
   }
   var i = Number.isNaN || function(y) {
     return y !== y;
@@ -43176,22 +43915,22 @@ function Ky() {
   }
   gi = s, gi.once = m, s.EventEmitter = s, s.prototype._events = void 0, s.prototype._eventsCount = 0, s.prototype._maxListeners = void 0;
   var o = 10;
-  function u(A) {
-    if (typeof A != "function") throw new TypeError('The "listener" argument must be of type Function. Received type ' + typeof A);
+  function u(A3) {
+    if (typeof A3 != "function") throw new TypeError('The "listener" argument must be of type Function. Received type ' + typeof A3);
   }
   Object.defineProperty(s, "defaultMaxListeners", { enumerable: true, get: function() {
     return o;
-  }, set: function(A) {
-    if (typeof A != "number" || A < 0 || i(A)) throw new RangeError('The value of "defaultMaxListeners" is out of range. It must be a non-negative number. Received ' + A + ".");
-    o = A;
+  }, set: function(A3) {
+    if (typeof A3 != "number" || A3 < 0 || i(A3)) throw new RangeError('The value of "defaultMaxListeners" is out of range. It must be a non-negative number. Received ' + A3 + ".");
+    o = A3;
   } }), s.init = function() {
     (this._events === void 0 || this._events === Object.getPrototypeOf(this)._events) && (this._events = /* @__PURE__ */ Object.create(null), this._eventsCount = 0), this._maxListeners = this._maxListeners || void 0;
   }, s.prototype.setMaxListeners = function(y) {
     if (typeof y != "number" || y < 0 || i(y)) throw new RangeError('The value of "n" is out of range. It must be a non-negative number. Received ' + y + ".");
     return this._maxListeners = y, this;
   };
-  function c(A) {
-    return A._maxListeners === void 0 ? s.defaultMaxListeners : A._maxListeners;
+  function c(A3) {
+    return A3._maxListeners === void 0 ? s.defaultMaxListeners : A3._maxListeners;
   }
   s.prototype.getMaxListeners = function() {
     return c(this);
@@ -43212,15 +43951,15 @@ function Ky() {
     else for (var W = U.length, G = I(U, W), v = 0; v < W; ++v) e(G[v], this, O);
     return true;
   };
-  function f(A, y, O, v) {
+  function f(A3, y, O, v) {
     var B, D, q;
-    if (u(O), D = A._events, D === void 0 ? (D = A._events = /* @__PURE__ */ Object.create(null), A._eventsCount = 0) : (D.newListener !== void 0 && (A.emit("newListener", y, O.listener ? O.listener : O), D = A._events), q = D[y]), q === void 0) q = D[y] = O, ++A._eventsCount;
-    else if (typeof q == "function" ? q = D[y] = v ? [O, q] : [q, O] : v ? q.unshift(O) : q.push(O), B = c(A), B > 0 && q.length > B && !q.warned) {
+    if (u(O), D = A3._events, D === void 0 ? (D = A3._events = /* @__PURE__ */ Object.create(null), A3._eventsCount = 0) : (D.newListener !== void 0 && (A3.emit("newListener", y, O.listener ? O.listener : O), D = A3._events), q = D[y]), q === void 0) q = D[y] = O, ++A3._eventsCount;
+    else if (typeof q == "function" ? q = D[y] = v ? [O, q] : [q, O] : v ? q.unshift(O) : q.push(O), B = c(A3), B > 0 && q.length > B && !q.warned) {
       q.warned = true;
       var K = new Error("Possible EventEmitter memory leak detected. " + q.length + " " + String(y) + " listeners added. Use emitter.setMaxListeners() to increase limit");
-      K.name = "MaxListenersExceededWarning", K.emitter = A, K.type = y, K.count = q.length, n(K);
+      K.name = "MaxListenersExceededWarning", K.emitter = A3, K.type = y, K.count = q.length, n(K);
     }
-    return A;
+    return A3;
   }
   s.prototype.addListener = function(y, O) {
     return f(this, y, O, false);
@@ -43230,8 +43969,8 @@ function Ky() {
   function d() {
     if (!this.fired) return this.target.removeListener(this.type, this.wrapFn), this.fired = true, arguments.length === 0 ? this.listener.call(this.target) : this.listener.apply(this.target, arguments);
   }
-  function h(A, y, O) {
-    var v = { fired: false, wrapFn: void 0, target: A, type: y, listener: O }, B = d.bind(v);
+  function h(A3, y, O) {
+    var v = { fired: false, wrapFn: void 0, target: A3, type: y, listener: O }, B = d.bind(v);
     return B.listener = O, v.wrapFn = B, B;
   }
   s.prototype.once = function(y, O) {
@@ -43265,8 +44004,8 @@ function Ky() {
     else if (O !== void 0) for (B = O.length - 1; B >= 0; B--) this.removeListener(y, O[B]);
     return this;
   };
-  function _(A, y, O) {
-    var v = A._events;
+  function _(A3, y, O) {
+    var v = A3._events;
     if (v === void 0) return [];
     var B = v[y];
     return B === void 0 ? [] : typeof B == "function" ? O ? [B.listener || B] : [B] : O ? b(B) : I(B, B.length);
@@ -43275,13 +44014,13 @@ function Ky() {
     return _(this, y, true);
   }, s.prototype.rawListeners = function(y) {
     return _(this, y, false);
-  }, s.listenerCount = function(A, y) {
-    return typeof A.listenerCount == "function" ? A.listenerCount(y) : p.call(A, y);
+  }, s.listenerCount = function(A3, y) {
+    return typeof A3.listenerCount == "function" ? A3.listenerCount(y) : p.call(A3, y);
   }, s.prototype.listenerCount = p;
-  function p(A) {
+  function p(A3) {
     var y = this._events;
     if (y !== void 0) {
-      var O = y[A];
+      var O = y[A3];
       if (typeof O == "function") return 1;
       if (O !== void 0) return O.length;
     }
@@ -43290,38 +44029,38 @@ function Ky() {
   s.prototype.eventNames = function() {
     return this._eventsCount > 0 ? r(this._events) : [];
   };
-  function I(A, y) {
-    for (var O = new Array(y), v = 0; v < y; ++v) O[v] = A[v];
+  function I(A3, y) {
+    for (var O = new Array(y), v = 0; v < y; ++v) O[v] = A3[v];
     return O;
   }
-  function S(A, y) {
-    for (; y + 1 < A.length; y++) A[y] = A[y + 1];
-    A.pop();
+  function S(A3, y) {
+    for (; y + 1 < A3.length; y++) A3[y] = A3[y + 1];
+    A3.pop();
   }
-  function b(A) {
-    for (var y = new Array(A.length), O = 0; O < y.length; ++O) y[O] = A[O].listener || A[O];
+  function b(A3) {
+    for (var y = new Array(A3.length), O = 0; O < y.length; ++O) y[O] = A3[O].listener || A3[O];
     return y;
   }
-  function m(A, y) {
+  function m(A3, y) {
     return new Promise(function(O, v) {
       function B(q) {
-        A.removeListener(y, D), v(q);
+        A3.removeListener(y, D), v(q);
       }
       function D() {
-        typeof A.removeListener == "function" && A.removeListener("error", B), O([].slice.call(arguments));
+        typeof A3.removeListener == "function" && A3.removeListener("error", B), O([].slice.call(arguments));
       }
-      R(A, y, D, { once: true }), y !== "error" && w(A, B, { once: true });
+      R(A3, y, D, { once: true }), y !== "error" && w(A3, B, { once: true });
     });
   }
-  function w(A, y, O) {
-    typeof A.on == "function" && R(A, "error", y, O);
+  function w(A3, y, O) {
+    typeof A3.on == "function" && R(A3, "error", y, O);
   }
-  function R(A, y, O, v) {
-    if (typeof A.on == "function") v.once ? A.once(y, O) : A.on(y, O);
-    else if (typeof A.addEventListener == "function") A.addEventListener(y, function B(D) {
-      v.once && A.removeEventListener(y, B), O(D);
+  function R(A3, y, O, v) {
+    if (typeof A3.on == "function") v.once ? A3.once(y, O) : A3.on(y, O);
+    else if (typeof A3.addEventListener == "function") A3.addEventListener(y, function B(D) {
+      v.once && A3.removeEventListener(y, B), O(D);
     });
-    else throw new TypeError('The "emitter" argument must be of type EventEmitter. Received type ' + typeof A);
+    else throw new TypeError('The "emitter" argument must be of type EventEmitter. Received type ' + typeof A3);
   }
   return gi;
 }
@@ -43684,7 +44423,7 @@ var It = H((oT, Yo) => {
   x();
   T();
   P2();
-  var Ht = (At(), ge(L)), { AbortError: bf, codes: fm } = qe(), { ERR_INVALID_ARG_TYPE: dm, ERR_STREAM_PREMATURE_CLOSE: lf } = fm, { kEmptyObject: Go, once: Qo } = $e(), { validateAbortSignal: hm, validateFunction: pm, validateObject: gm, validateBoolean: ym } = Mr(), { Promise: bm, PromisePrototypeThen: mm, SymbolDispose: mf } = Ee(), { isClosed: _m2, isReadable: cf, isReadableNodeStream: zo, isReadableStream: wm, isReadableFinished: ff, isReadableErrored: df, isWritable: hf, isWritableNodeStream: pf, isWritableStream: vm, isWritableFinished: gf, isWritableErrored: yf, isNodeStream: Sm, willEmitClose: Em, kIsClosedPromise: Am } = dt(), Br;
+  var Ht = (At(), ge(L2)), { AbortError: bf, codes: fm } = qe(), { ERR_INVALID_ARG_TYPE: dm, ERR_STREAM_PREMATURE_CLOSE: lf } = fm, { kEmptyObject: Go, once: Qo } = $e(), { validateAbortSignal: hm, validateFunction: pm, validateObject: gm, validateBoolean: ym } = Mr(), { Promise: bm, PromisePrototypeThen: mm, SymbolDispose: mf } = Ee(), { isClosed: _m2, isReadable: cf, isReadableNodeStream: zo, isReadableStream: wm, isReadableFinished: ff, isReadableErrored: df, isWritable: hf, isWritableNodeStream: pf, isWritableStream: vm, isWritableFinished: gf, isWritableErrored: yf, isNodeStream: Sm, willEmitClose: Em, kIsClosedPromise: Am } = dt(), Br;
   function Im(t2) {
     return t2.setHeader && typeof t2.abort == "function";
   }
@@ -43718,13 +44457,13 @@ var It = H((oT, Yo) => {
       t2.req.on("finish", _);
     };
     Im(t2) ? (t2.on("complete", _), d || t2.on("abort", m), t2.req ? R() : t2.on("request", R)) : o && !u && (t2.on("end", f), t2.on("close", f)), !d && typeof t2.aborted == "boolean" && t2.on("aborted", m), t2.on("end", I), t2.on("finish", _), e.error !== false && t2.on("error", S), t2.on("close", m), b ? Ht.nextTick(m) : u != null && u.errorEmitted || c != null && c.errorEmitted ? d || Ht.nextTick(w) : (!s && (!d || cf(t2)) && (h || hf(t2) === false) || !o && (!d || hf(t2)) && (p || cf(t2) === false) || c && t2.req && t2.aborted) && Ht.nextTick(w);
-    let A = () => {
+    let A3 = () => {
       r = Ko, t2.removeListener("aborted", m), t2.removeListener("complete", _), t2.removeListener("abort", m), t2.removeListener("request", R), t2.req && t2.req.removeListener("finish", _), t2.removeListener("end", f), t2.removeListener("close", f), t2.removeListener("finish", _), t2.removeListener("end", I), t2.removeListener("error", S), t2.removeListener("close", m);
     };
     if (e.signal && !b) {
       let y = () => {
         let O = r;
-        A(), O.call(t2, new bf(void 0, { cause: e.signal.reason }));
+        A3(), O.call(t2, new bf(void 0, { cause: e.signal.reason }));
       };
       if (e.signal.aborted) Ht.nextTick(y);
       else {
@@ -43735,7 +44474,7 @@ var It = H((oT, Yo) => {
         });
       }
     }
-    return A;
+    return A3;
   }
   function xm(t2, e, r) {
     let n = false, i = Ko;
@@ -43771,7 +44510,7 @@ var fr = H((gT, Pf) => {
   x();
   T();
   P2();
-  var ht = (At(), ge(L)), { aggregateTwoErrors: Tm, codes: { ERR_MULTIPLE_CALLBACK: Om }, AbortError: Rm } = qe(), { Symbol: Sf } = Ee(), { kIsDestroyed: km, isDestroyed: Cm, isFinished: Mm, isServerRequest: Bm } = dt(), Ef = Sf("kDestroy"), Jo = Sf("kConstruct");
+  var ht = (At(), ge(L2)), { aggregateTwoErrors: Tm, codes: { ERR_MULTIPLE_CALLBACK: Om }, AbortError: Rm } = qe(), { Symbol: Sf } = Ee(), { kIsDestroyed: km, isDestroyed: Cm, isFinished: Mm, isServerRequest: Bm } = dt(), Ef = Sf("kDestroy"), Jo = Sf("kConstruct");
   function Af(t2, e, r) {
     t2 && (t2.stack, e && !e.errored && (e.errored = t2), r && !r.errored && (r.errored = t2));
   }
@@ -44228,7 +44967,7 @@ var ss = H((kO, Kf) => {
   x();
   T();
   P2();
-  var zf = (At(), ge(L)), { PromisePrototypeThen: __, SymbolAsyncIterator: Gf, SymbolIterator: Qf } = Ee(), { Buffer: w_ } = (Re(), ge(Be)), { ERR_INVALID_ARG_TYPE: v_, ERR_STREAM_NULL_VALUES: S_ } = qe().codes;
+  var zf = (At(), ge(L2)), { PromisePrototypeThen: __, SymbolAsyncIterator: Gf, SymbolIterator: Qf } = Ee(), { Buffer: w_ } = (Re(), ge(Be)), { ERR_INVALID_ARG_TYPE: v_, ERR_STREAM_NULL_VALUES: S_ } = qe().codes;
   function E_(t2, e, r) {
     let n;
     if (typeof e == "string" || e instanceof w_) return new t2({ objectMode: true, ...r, read() {
@@ -44281,7 +45020,7 @@ var gn = H((jO, hd) => {
   x();
   T();
   P2();
-  var ot = (At(), ge(L)), { ArrayPrototypeIndexOf: A_, NumberIsInteger: I_, NumberIsNaN: x_, NumberParseInt: P_, ObjectDefineProperties: ps, ObjectKeys: T_, ObjectSetPrototypeOf: Xf, Promise: Zf, SafeSet: O_, SymbolAsyncDispose: R_, SymbolAsyncIterator: k_, Symbol: C_ } = Ee();
+  var ot = (At(), ge(L2)), { ArrayPrototypeIndexOf: A_, NumberIsInteger: I_, NumberIsNaN: x_, NumberParseInt: P_, ObjectDefineProperties: ps, ObjectKeys: T_, ObjectSetPrototypeOf: Xf, Promise: Zf, SafeSet: O_, SymbolAsyncDispose: R_, SymbolAsyncIterator: k_, Symbol: C_ } = Ee();
   hd.exports = le;
   le.ReadableState = Oi;
   var { EventEmitter: M_ } = (Vt(), ge(Wt)), { Stream: zt, prependListener: B_ } = Si(), { Buffer: as } = (Re(), ge(Be)), { addAbortSignal: N_ } = fn(), ed = It(), he = $e().debuglog("stream", (t2) => {
@@ -44662,7 +45401,7 @@ var Ni = H((JO, Id) => {
   x();
   T();
   P2();
-  var pr = (At(), ge(L)), { ArrayPrototypeSlice: yd, Error: hw, FunctionPrototypeSymbolHasInstance: bd, ObjectDefineProperty: md, ObjectDefineProperties: pw, ObjectSetPrototypeOf: _d, StringPrototypeToLowerCase: gw, Symbol: yw, SymbolHasInstance: bw } = Ee();
+  var pr = (At(), ge(L2)), { ArrayPrototypeSlice: yd, Error: hw, FunctionPrototypeSymbolHasInstance: bd, ObjectDefineProperty: md, ObjectDefineProperties: pw, ObjectSetPrototypeOf: _d, StringPrototypeToLowerCase: gw, Symbol: yw, SymbolHasInstance: bw } = Ee();
   Id.exports = Ie;
   Ie.WritableState = mn;
   var { EventEmitter: mw } = (Vt(), ge(Wt)), yn = Si().Stream, { Buffer: ki } = (Re(), ge(Be)), Bi = fr(), { addAbortSignal: _w } = fn(), { getHighWaterMark: ww, getDefaultHighWaterMark: vw } = dn(), { ERR_INVALID_ARG_TYPE: Sw, ERR_METHOD_NOT_IMPLEMENTED: Ew, ERR_MULTIPLE_CALLBACK: wd, ERR_STREAM_CANNOT_PIPE: Aw, ERR_STREAM_DESTROYED: bn, ERR_STREAM_ALREADY_FINISHED: Iw, ERR_STREAM_NULL_VALUES: xw, ERR_STREAM_WRITE_AFTER_END: Pw, ERR_UNKNOWN_ENCODING: vd } = qe().codes, { errorOrDestroy: Dr } = Bi;
@@ -44908,7 +45647,7 @@ var Fd = H((aR, Ud) => {
   x();
   T();
   P2();
-  var vs = (At(), ge(L)), Bw = (Re(), ge(Be)), { isReadable: Nw, isWritable: Lw, isIterable: xd, isNodeStream: qw, isReadableNodeStream: Pd, isWritableNodeStream: Td, isDuplexNodeStream: Dw, isReadableStream: Od, isWritableStream: Rd } = dt(), kd = It(), { AbortError: qd, codes: { ERR_INVALID_ARG_TYPE: Uw, ERR_INVALID_RETURN_VALUE: Cd } } = qe(), { destroyer: jr } = fr(), Fw = gt(), Dd = gn(), jw = Ni(), { createDeferredPromise: Md } = $e(), Bd = ss(), Nd = globalThis.Blob || Bw.Blob, $w = typeof Nd < "u" ? function(e) {
+  var vs = (At(), ge(L2)), Bw = (Re(), ge(Be)), { isReadable: Nw, isWritable: Lw, isIterable: xd, isNodeStream: qw, isReadableNodeStream: Pd, isWritableNodeStream: Td, isDuplexNodeStream: Dw, isReadableStream: Od, isWritableStream: Rd } = dt(), kd = It(), { AbortError: qd, codes: { ERR_INVALID_ARG_TYPE: Uw, ERR_INVALID_RETURN_VALUE: Cd } } = qe(), { destroyer: jr } = fr(), Fw = gt(), Dd = gn(), jw = Ni(), { createDeferredPromise: Md } = $e(), Bd = ss(), Nd = globalThis.Blob || Bw.Blob, $w = typeof Nd < "u" ? function(e) {
     return e instanceof Nd;
   } : function(e) {
     return false;
@@ -45143,7 +45882,7 @@ var Ui = H((GR, Xd) => {
   x();
   T();
   P2();
-  var wn = (At(), ge(L)), { ArrayIsArray: Jw, Promise: Xw, SymbolAsyncIterator: Zw, SymbolDispose: ev } = Ee(), Di = It(), { once: tv } = $e(), rv = fr(), Qd = gt(), { aggregateTwoErrors: nv, codes: { ERR_INVALID_ARG_TYPE: Ds, ERR_INVALID_RETURN_VALUE: Rs, ERR_MISSING_ARGS: iv, ERR_STREAM_DESTROYED: ov, ERR_STREAM_PREMATURE_CLOSE: sv }, AbortError: av } = qe(), { validateFunction: uv, validateAbortSignal: lv } = Mr(), { isIterable: gr, isReadable: ks, isReadableNodeStream: qi, isNodeStream: Kd, isTransformStream: Wr, isWebStream: cv, isReadableStream: Cs, isReadableFinished: fv } = dt(), dv = globalThis.AbortController || kr().AbortController, Ms, Bs, Ns;
+  var wn = (At(), ge(L2)), { ArrayIsArray: Jw, Promise: Xw, SymbolAsyncIterator: Zw, SymbolDispose: ev } = Ee(), Di = It(), { once: tv } = $e(), rv = fr(), Qd = gt(), { aggregateTwoErrors: nv, codes: { ERR_INVALID_ARG_TYPE: Ds, ERR_INVALID_RETURN_VALUE: Rs, ERR_MISSING_ARGS: iv, ERR_STREAM_DESTROYED: ov, ERR_STREAM_PREMATURE_CLOSE: sv }, AbortError: av } = qe(), { validateFunction: uv, validateAbortSignal: lv } = Mr(), { isIterable: gr, isReadable: ks, isReadableNodeStream: qi, isNodeStream: Kd, isTransformStream: Wr, isWebStream: cv, isReadableStream: Cs, isReadableFinished: fv } = dt(), dv = globalThis.AbortController || kr().AbortController, Ms, Bs, Ns;
   function Yd(t2, e, r) {
     let n = false;
     t2.on("close", () => {
@@ -45222,38 +45961,38 @@ var Ui = H((GR, Xd) => {
     function p(R) {
       I(R, --_ === 0);
     }
-    function I(R, A) {
+    function I(R, A3) {
       var y;
-      if (R && (!f || f.code === "ERR_STREAM_PREMATURE_CLOSE") && (f = R), !(!f && !A)) {
+      if (R && (!f || f.code === "ERR_STREAM_PREMATURE_CLOSE") && (f = R), !(!f && !A3)) {
         for (; h.length; ) h.shift()(f);
-        (y = c) === null || y === void 0 || y[ev](), n.abort(), A && (f || o.forEach((O) => O()), wn.nextTick(e, f, d));
+        (y = c) === null || y === void 0 || y[ev](), n.abort(), A3 && (f || o.forEach((O) => O()), wn.nextTick(e, f, d));
       }
     }
     let S;
     for (let R = 0; R < t2.length; R++) {
-      let A = t2[R], y = R < t2.length - 1, O = R > 0, v = y || r?.end !== false, B = R === t2.length - 1;
-      if (Kd(A)) {
+      let A3 = t2[R], y = R < t2.length - 1, O = R > 0, v = y || r?.end !== false, B = R === t2.length - 1;
+      if (Kd(A3)) {
         let D = function(q) {
           q && q.name !== "AbortError" && q.code !== "ERR_STREAM_PREMATURE_CLOSE" && p(q);
         };
         var w = D;
         if (v) {
-          let { destroy: q, cleanup: K } = Yd(A, y, O);
-          h.push(q), ks(A) && B && o.push(K);
+          let { destroy: q, cleanup: K } = Yd(A3, y, O);
+          h.push(q), ks(A3) && B && o.push(K);
         }
-        A.on("error", D), ks(A) && B && o.push(() => {
-          A.removeListener("error", D);
+        A3.on("error", D), ks(A3) && B && o.push(() => {
+          A3.removeListener("error", D);
         });
       }
-      if (R === 0) if (typeof A == "function") {
-        if (S = A({ signal: i }), !gr(S)) throw new Rs("Iterable, AsyncIterable or Stream", "source", S);
-      } else gr(A) || qi(A) || Wr(A) ? S = A : S = Qd.from(A);
-      else if (typeof A == "function") {
+      if (R === 0) if (typeof A3 == "function") {
+        if (S = A3({ signal: i }), !gr(S)) throw new Rs("Iterable, AsyncIterable or Stream", "source", S);
+      } else gr(A3) || qi(A3) || Wr(A3) ? S = A3 : S = Qd.from(A3);
+      else if (typeof A3 == "function") {
         if (Wr(S)) {
           var b;
           S = Ls((b = S) === null || b === void 0 ? void 0 : b.readable);
         } else S = Ls(S);
-        if (S = A(S, { signal: i }), y) {
+        if (S = A3(S, { signal: i }), y) {
           if (!gr(S, true)) throw new Rs("AsyncIterable", `transform[${R - 1}]`, S);
         } else {
           var m;
@@ -45273,24 +46012,24 @@ var Ui = H((GR, Xd) => {
           let { destroy: K, cleanup: U } = Yd(S, false, true);
           h.push(K), B && o.push(U);
         }
-      } else if (Kd(A)) {
+      } else if (Kd(A3)) {
         if (qi(S)) {
           _ += 2;
-          let D = yv(S, A, p, { end: v });
-          ks(A) && B && o.push(D);
+          let D = yv(S, A3, p, { end: v });
+          ks(A3) && B && o.push(D);
         } else if (Wr(S) || Cs(S)) {
           let D = S.readable || S;
-          _++, Li(D, A, p, { end: v });
-        } else if (gr(S)) _++, Li(S, A, p, { end: v });
+          _++, Li(D, A3, p, { end: v });
+        } else if (gr(S)) _++, Li(S, A3, p, { end: v });
         else throw new Ds("val", ["Readable", "Iterable", "AsyncIterable", "ReadableStream", "TransformStream"], S);
-        S = A;
-      } else if (cv(A)) {
-        if (qi(S)) _++, qs(Ls(S), A, p, { end: v });
-        else if (Cs(S) || gr(S)) _++, qs(S, A, p, { end: v });
-        else if (Wr(S)) _++, qs(S.readable, A, p, { end: v });
+        S = A3;
+      } else if (cv(A3)) {
+        if (qi(S)) _++, qs(Ls(S), A3, p, { end: v });
+        else if (Cs(S) || gr(S)) _++, qs(S, A3, p, { end: v });
+        else if (Wr(S)) _++, qs(S.readable, A3, p, { end: v });
         else throw new Ds("val", ["Readable", "Iterable", "AsyncIterable", "ReadableStream", "TransformStream"], S);
-        S = A;
-      } else S = Qd.from(A);
+        S = A3;
+      } else S = Qd.from(A3);
     }
     return (i != null && i.aborted || s != null && s.aborted) && wn.nextTick(u), S;
   }
@@ -46098,14 +46837,14 @@ var Lh = H((oM, Nh) => {
         if (!S.enabled) return;
         let m = S, w = Number(/* @__PURE__ */ new Date()), R = w - (h || w);
         m.diff = R, m.prev = h, m.curr = w, h = w, b[0] = r.coerce(b[0]), typeof b[0] != "string" && b.unshift("%O");
-        let A = 0;
+        let A3 = 0;
         b[0] = b[0].replace(/%([a-zA-Z%])/g, (O, v) => {
           if (O === "%%") return "%";
-          A++;
+          A3++;
           let B = r.formatters[v];
           if (typeof B == "function") {
-            let D = b[A];
-            O = B.call(m, D), b.splice(A, 1), A--;
+            let D = b[A3];
+            O = B.call(m, D), b.splice(A3, 1), A3--;
           }
           return O;
         }), r.formatArgs.call(m, b), (m.log || r.log).apply(m, b);
@@ -46195,7 +46934,7 @@ var Yt = H((ze, zi) => {
       t2 = ze.storage.getItem("debug") || ze.storage.getItem("DEBUG");
     } catch {
     }
-    return !t2 && typeof L < "u" && "env" in L && (t2 = L.env.DEBUG), t2;
+    return !t2 && typeof L2 < "u" && "env" in L2 && (t2 = L2.env.DEBUG), t2;
   }
   function S0() {
     try {
@@ -46599,29 +47338,29 @@ var Vh = H((VM, Xs) => {
   x();
   T();
   P2();
-  typeof L > "u" || !L.version || L.version.indexOf("v0.") === 0 || L.version.indexOf("v1.") === 0 && L.version.indexOf("v1.8.") !== 0 ? Xs.exports = { nextTick: k0 } : Xs.exports = L;
+  typeof L2 > "u" || !L2.version || L2.version.indexOf("v0.") === 0 || L2.version.indexOf("v1.") === 0 && L2.version.indexOf("v1.8.") !== 0 ? Xs.exports = { nextTick: k0 } : Xs.exports = L2;
   function k0(t2, e, r, n) {
     if (typeof t2 != "function") throw new TypeError('"callback" argument must be a function');
     var i = arguments.length, s, o;
     switch (i) {
       case 0:
       case 1:
-        return L.nextTick(t2);
+        return L2.nextTick(t2);
       case 2:
-        return L.nextTick(function() {
+        return L2.nextTick(function() {
           t2.call(null, e);
         });
       case 3:
-        return L.nextTick(function() {
+        return L2.nextTick(function() {
           t2.call(null, e, r);
         });
       case 4:
-        return L.nextTick(function() {
+        return L2.nextTick(function() {
           t2.call(null, e, r, n);
         });
       default:
         for (s = new Array(i - 1), o = 0; o < s.length; ) s[o++] = arguments[o];
-        return L.nextTick(function() {
+        return L2.nextTick(function() {
           t2.apply(null, s);
         });
     }
@@ -47259,7 +47998,7 @@ var Ot = H((ut) => {
     }
     for (let i of n) for (let s of Object.getOwnPropertyNames(i.prototype)) (r || s !== "constructor") && Object.defineProperty(t2.prototype, s, Object.getOwnPropertyDescriptor(i.prototype, s) ?? /* @__PURE__ */ Object.create(null));
   }
-  ut.nextTick = typeof L?.nextTick == "function" ? L.nextTick : (t2) => {
+  ut.nextTick = typeof L2?.nextTick == "function" ? L2.nextTick : (t2) => {
     setTimeout(t2, 0);
   };
   ut.MQTTJS_VERSION = up().version;
@@ -47458,7 +48197,7 @@ var yp = H((eo) => {
   P2();
   Object.defineProperty(eo, "__esModule", { value: true });
   eo.LRUCache = void 0;
-  var Yr = typeof performance == "object" && performance && typeof performance.now == "function" ? performance : Date, hp = /* @__PURE__ */ new Set(), da = typeof L == "object" && L ? L : {}, pp = (t2, e, r, n) => {
+  var Yr = typeof performance == "object" && performance && typeof performance.now == "function" ? performance : Date, hp = /* @__PURE__ */ new Set(), da = typeof L2 == "object" && L2 ? L2 : {}, pp = (t2, e, r, n) => {
     typeof da.emitWarning == "function" ? da.emitWarning(t2, e, r, n) : console.error(`[${r}] ${e}: ${t2}`);
   }, Zi = globalThis.AbortController, dp = globalThis.AbortSignal;
   if (typeof Zi > "u") {
@@ -47583,7 +48322,7 @@ var yp = H((eo) => {
       return this.#y;
     }
     constructor(e) {
-      let { max: r = 0, ttl: n, ttlResolution: i = 1, ttlAutopurge: s, updateAgeOnGet: o, updateAgeOnHas: u, allowStale: c, dispose: f, disposeAfter: d, noDisposeOnSet: h, noUpdateTTL: _, maxSize: p = 0, maxEntrySize: I = 0, sizeCalculation: S, fetchMethod: b, memoMethod: m, noDeleteOnFetchRejection: w, noDeleteOnStaleGet: R, allowStaleOnFetchRejection: A, allowStaleOnFetchAbort: y, ignoreFetchAbort: O } = e;
+      let { max: r = 0, ttl: n, ttlResolution: i = 1, ttlAutopurge: s, updateAgeOnGet: o, updateAgeOnHas: u, allowStale: c, dispose: f, disposeAfter: d, noDisposeOnSet: h, noUpdateTTL: _, maxSize: p = 0, maxEntrySize: I = 0, sizeCalculation: S, fetchMethod: b, memoMethod: m, noDeleteOnFetchRejection: w, noDeleteOnStaleGet: R, allowStaleOnFetchRejection: A3, allowStaleOnFetchAbort: y, ignoreFetchAbort: O } = e;
       if (r !== 0 && !Xt(r)) throw new TypeError("max option must be a nonnegative integer");
       let v = r ? gp(r) : Array;
       if (!v) throw new Error("invalid max value: " + r);
@@ -47593,7 +48332,7 @@ var yp = H((eo) => {
       }
       if (m !== void 0 && typeof m != "function") throw new TypeError("memoMethod must be a function if defined");
       if (this.#k = m, b !== void 0 && typeof b != "function") throw new TypeError("fetchMethod must be a function if specified");
-      if (this.#R = b, this.#x = !!b, this.#n = /* @__PURE__ */ new Map(), this.#r = new Array(r).fill(void 0), this.#e = new Array(r).fill(void 0), this.#l = new v(r), this.#d = new v(r), this.#a = 0, this.#o = 0, this.#m = ha.create(r), this.#i = 0, this.#b = 0, typeof f == "function" && (this.#g = f), typeof d == "function" ? (this.#y = d, this.#s = []) : (this.#y = void 0, this.#s = void 0), this.#v = !!this.#g, this.#c = !!this.#y, this.noDisposeOnSet = !!h, this.noUpdateTTL = !!_, this.noDeleteOnFetchRejection = !!w, this.allowStaleOnFetchRejection = !!A, this.allowStaleOnFetchAbort = !!y, this.ignoreFetchAbort = !!O, this.maxEntrySize !== 0) {
+      if (this.#R = b, this.#x = !!b, this.#n = /* @__PURE__ */ new Map(), this.#r = new Array(r).fill(void 0), this.#e = new Array(r).fill(void 0), this.#l = new v(r), this.#d = new v(r), this.#a = 0, this.#o = 0, this.#m = ha.create(r), this.#i = 0, this.#b = 0, typeof f == "function" && (this.#g = f), typeof d == "function" ? (this.#y = d, this.#s = []) : (this.#y = void 0, this.#s = void 0), this.#v = !!this.#g, this.#c = !!this.#y, this.noDisposeOnSet = !!h, this.noUpdateTTL = !!_, this.noDeleteOnFetchRejection = !!w, this.allowStaleOnFetchRejection = !!A3, this.allowStaleOnFetchAbort = !!y, this.ignoreFetchAbort = !!O, this.maxEntrySize !== 0) {
         if (this.#f !== 0 && !Xt(this.#f)) throw new TypeError("maxSize must be a positive integer if specified");
         if (!Xt(this.maxEntrySize)) throw new TypeError("maxEntrySize must be a positive integer if specified");
         this.#j();
@@ -47860,9 +48599,9 @@ var yp = H((eo) => {
         let R = p;
         return this.#e[r] === p && (S === void 0 ? R.__staleWhileFetching ? this.#e[r] = R.__staleWhileFetching : this.#A(e, "fetch") : (n.status && (n.status.fetchUpdated = true), this.set(e, S, c.options))), S;
       }, d = (S) => (n.status && (n.status.fetchRejected = true, n.status.fetchError = S), h(S)), h = (S) => {
-        let { aborted: b } = o.signal, m = b && n.allowStaleOnFetchAbort, w = m || n.allowStaleOnFetchRejection, R = w || n.noDeleteOnFetchRejection, A = p;
-        if (this.#e[r] === p && (!R || A.__staleWhileFetching === void 0 ? this.#A(e, "fetch") : m || (this.#e[r] = A.__staleWhileFetching)), w) return n.status && A.__staleWhileFetching !== void 0 && (n.status.returnedStale = true), A.__staleWhileFetching;
-        if (A.__returned === A) throw S;
+        let { aborted: b } = o.signal, m = b && n.allowStaleOnFetchAbort, w = m || n.allowStaleOnFetchRejection, R = w || n.noDeleteOnFetchRejection, A3 = p;
+        if (this.#e[r] === p && (!R || A3.__staleWhileFetching === void 0 ? this.#A(e, "fetch") : m || (this.#e[r] = A3.__staleWhileFetching)), w) return n.status && A3.__staleWhileFetching !== void 0 && (n.status.returnedStale = true), A3.__staleWhileFetching;
+        if (A3.__returned === A3) throw S;
       }, _ = (S, b) => {
         let m = this.#R?.(e, s, c);
         m && m instanceof Promise && m.then((w) => S(w === void 0 ? void 0 : w), b), o.signal.addEventListener("abort", () => {
@@ -47881,20 +48620,20 @@ var yp = H((eo) => {
     async fetch(e, r = {}) {
       let { allowStale: n = this.allowStale, updateAgeOnGet: i = this.updateAgeOnGet, noDeleteOnStaleGet: s = this.noDeleteOnStaleGet, ttl: o = this.ttl, noDisposeOnSet: u = this.noDisposeOnSet, size: c = 0, sizeCalculation: f = this.sizeCalculation, noUpdateTTL: d = this.noUpdateTTL, noDeleteOnFetchRejection: h = this.noDeleteOnFetchRejection, allowStaleOnFetchRejection: _ = this.allowStaleOnFetchRejection, ignoreFetchAbort: p = this.ignoreFetchAbort, allowStaleOnFetchAbort: I = this.allowStaleOnFetchAbort, context: S, forceRefresh: b = false, status: m, signal: w } = r;
       if (!this.#x) return m && (m.fetch = "get"), this.get(e, { allowStale: n, updateAgeOnGet: i, noDeleteOnStaleGet: s, status: m });
-      let R = { allowStale: n, updateAgeOnGet: i, noDeleteOnStaleGet: s, ttl: o, noDisposeOnSet: u, size: c, sizeCalculation: f, noUpdateTTL: d, noDeleteOnFetchRejection: h, allowStaleOnFetchRejection: _, allowStaleOnFetchAbort: I, ignoreFetchAbort: p, status: m, signal: w }, A = this.#n.get(e);
-      if (A === void 0) {
+      let R = { allowStale: n, updateAgeOnGet: i, noDeleteOnStaleGet: s, ttl: o, noDisposeOnSet: u, size: c, sizeCalculation: f, noUpdateTTL: d, noDeleteOnFetchRejection: h, allowStaleOnFetchRejection: _, allowStaleOnFetchAbort: I, ignoreFetchAbort: p, status: m, signal: w }, A3 = this.#n.get(e);
+      if (A3 === void 0) {
         m && (m.fetch = "miss");
-        let y = this.#B(e, A, R, S);
+        let y = this.#B(e, A3, R, S);
         return y.__returned = y;
       } else {
-        let y = this.#e[A];
+        let y = this.#e[A3];
         if (this.#t(y)) {
           let q = n && y.__staleWhileFetching !== void 0;
           return m && (m.fetch = "inflight", q && (m.returnedStale = true)), q ? y.__staleWhileFetching : y.__returned = y;
         }
-        let O = this.#p(A);
-        if (!b && !O) return m && (m.fetch = "hit"), this.#O(A), i && this.#P(A), m && this.#I(m, A), y;
-        let v = this.#B(e, A, R, S), D = v.__staleWhileFetching !== void 0 && n;
+        let O = this.#p(A3);
+        if (!b && !O) return m && (m.fetch = "hit"), this.#O(A3), i && this.#P(A3), m && this.#I(m, A3), y;
+        let v = this.#B(e, A3, R, S), D = v.__staleWhileFetching !== void 0 && n;
         return m && (m.fetch = O ? "stale" : "refresh", D && O && (m.returnedStale = true)), D ? v.__staleWhileFetching : v.__returned = v;
       }
     }
@@ -48475,7 +49214,7 @@ var Oa = H((_U, Mt) => {
     var t2, e, r = typeof Symbol == "function" ? Symbol : {}, n = r.iterator || "@@iterator", i = r.toStringTag || "@@toStringTag";
     function s(p, I, S, b) {
       var m = I && I.prototype instanceof u ? I : u, w = Object.create(m.prototype);
-      return bt(w, "_invoke", (function(R, A, y) {
+      return bt(w, "_invoke", (function(R, A3, y) {
         var O, v, B, D = 0, q = y || [], K = false, U = { p: 0, n: 0, v: t2, a: W, f: W.bind(t2, 4), d: function(J, ee) {
           return O = J, v = 0, B = t2, U.n = ee, o;
         } };
@@ -48499,7 +49238,7 @@ var Oa = H((_U, Mt) => {
                   B = e.value, v < 2 && (v = 0);
                 } else v === 1 && (e = O.return) && e.call(O), v < 2 && (B = TypeError("The iterator does not provide a '" + G + "' method"), v = 1);
                 O = t2;
-              } else if ((e = (K = U.n < 0) ? B : R.call(A, U)) !== o) break;
+              } else if ((e = (K = U.n < 0) ? B : R.call(A3, U)) !== o) break;
             } catch (z) {
               O = t2, v = 1, B = z;
             } finally {
@@ -48720,8 +49459,8 @@ var Gp = H((ao, zp) => {
       return S;
     }
     var c = function(b, m, w, R) {
-      return function(A) {
-        var y = m(A);
+      return function(A3) {
+        var y = m(A3);
         return function(O) {
           var v = b(O);
           O.addEventListener("message", function(ee) {
@@ -48778,13 +49517,13 @@ var Gp = H((ao, zp) => {
     var _ = function(b) {
       return function(m) {
         return h(h({}, m), {}, { connect: function(R) {
-          var A = R.call;
+          var A3 = R.call;
           return i(s.mark(function y() {
             var O, v, B, D;
             return s.wrap(function(q) {
               for (; ; ) switch (q.prev = q.next) {
                 case 0:
-                  return O = new MessageChannel(), v = O.port1, B = O.port2, q.next = 1, A("connect", { port: v }, [v]);
+                  return O = new MessageChannel(), v = O.port1, B = O.port2, q.next = 1, A3("connect", { port: v }, [v]);
                 case 1:
                   return D = q.sent, b.set(B, D), q.abrupt("return", B);
                 case 2:
@@ -48794,7 +49533,7 @@ var Gp = H((ao, zp) => {
             }, y);
           }));
         }, disconnect: function(R) {
-          var A = R.call;
+          var A3 = R.call;
           return (function() {
             var y = i(s.mark(function O(v) {
               var B;
@@ -48807,7 +49546,7 @@ var Gp = H((ao, zp) => {
                     }
                     throw new Error("The given port is not connected.");
                   case 1:
-                    return D.next = 2, A("disconnect", { portId: B });
+                    return D.next = 2, A3("disconnect", { portId: B });
                   case 2:
                   case "end":
                     return D.stop();
@@ -48819,9 +49558,9 @@ var Gp = H((ao, zp) => {
             };
           })();
         }, isSupported: function(R) {
-          var A = R.call;
+          var A3 = R.call;
           return function() {
-            return A("isSupported");
+            return A3("isSupported");
           };
         } });
       };
@@ -48857,7 +49596,7 @@ var Kp = H((uo, Qp) => {
       };
     }, o = function(m, w) {
       return function(R) {
-        return function(A) {
+        return function(A3) {
           for (var y = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 0, O = arguments.length, v = new Array(O > 2 ? O - 2 : 0), B = 2; B < O; B++) v[B - 2] = arguments[B];
           var D = /* @__PURE__ */ Symbol(), q = m(w);
           w.set(q, D);
@@ -48865,7 +49604,7 @@ var Kp = H((uo, Qp) => {
             return R(y, q).then(function() {
               var W = w.get(q);
               if (W === void 0) throw new Error("The timer is in an undefined state.");
-              W === D && (A.apply(void 0, v), w.get(q) === D && K());
+              W === D && (A3.apply(void 0, v), w.get(q) === D && K());
             });
           };
           return K(), q;
@@ -48873,13 +49612,13 @@ var Kp = H((uo, Qp) => {
       };
     }, u = function(m, w) {
       return function(R) {
-        return function(A) {
+        return function(A3) {
           for (var y = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 0, O = arguments.length, v = new Array(O > 2 ? O - 2 : 0), B = 2; B < O; B++) v[B - 2] = arguments[B];
           var D = /* @__PURE__ */ Symbol(), q = m(w);
           return w.set(q, D), R(y, q).then(function() {
             var K = w.get(q);
             if (K === void 0) throw new Error("The timer is in an undefined state.");
-            K === D && (w.delete(q), A.apply(void 0, v));
+            K === D && (w.delete(q), A3.apply(void 0, v));
           }), q;
         };
       };
@@ -48895,13 +49634,13 @@ var Kp = H((uo, Qp) => {
       });
     }, setInterval: function(m) {
       var w = m.call;
-      return _(function(R, A) {
-        return w("set", { delay: R, now: performance.timeOrigin + performance.now(), timerId: A, timerType: "interval" });
+      return _(function(R, A3) {
+        return w("set", { delay: R, now: performance.timeOrigin + performance.now(), timerId: A3, timerType: "interval" });
       });
     }, setTimeout: function(m) {
       var w = m.call;
-      return p(function(R, A) {
-        return w("set", { delay: R, now: performance.timeOrigin + performance.now(), timerId: A, timerType: "timeout" });
+      return p(function(R, A3) {
+        return w("set", { delay: R, now: performance.timeOrigin + performance.now(), timerId: A3, timerType: "timeout" });
       });
     } }), S = function(m) {
       var w = new Worker(m);
@@ -48948,7 +49687,7 @@ var Yn = H((vr) => {
   P2();
   Object.defineProperty(vr, "__esModule", { value: true });
   vr.isReactNativeBrowser = vr.isWebWorker = void 0;
-  var bE = () => typeof window < "u" ? typeof navigator < "u" && navigator.userAgent?.toLowerCase().indexOf(" electron/") > -1 && L?.versions ? !Object.prototype.hasOwnProperty.call(L.versions, "electron") : typeof window.document < "u" : false, Xp = () => !!(typeof self == "object" && self?.constructor?.name?.includes("WorkerGlobalScope") && typeof Deno > "u"), Zp = () => typeof navigator < "u" && navigator.product === "ReactNative", mE = bE() || Xp() || Zp();
+  var bE = () => typeof window < "u" ? typeof navigator < "u" && navigator.userAgent?.toLowerCase().indexOf(" electron/") > -1 && L2?.versions ? !Object.prototype.hasOwnProperty.call(L2.versions, "electron") : typeof window.document < "u" : false, Xp = () => !!(typeof self == "object" && self?.constructor?.name?.includes("WorkerGlobalScope") && typeof Deno > "u"), Zp = () => typeof navigator < "u" && navigator.product === "ReactNative", mE = bE() || Xp() || Zp();
   vr.isWebWorker = Xp();
   vr.isReactNativeBrowser = Zp();
   vr.default = mE;
@@ -49356,15 +50095,15 @@ var go = H((lt) => {
         let w = { cmd: "subscribe", subscriptions: b, messageId: m };
         if (f && (w.properties = f), this.options.resubscribe) {
           this.log("subscribe :: resubscribe true");
-          let A = [];
+          let A3 = [];
           b.forEach((y) => {
             if (this.options.reconnectPeriod > 0) {
               let O = { qos: y.qos };
-              s === 5 && (O.nl = y.nl || false, O.rap = y.rap || false, O.rh = y.rh || 0, O.properties = y.properties), this._resubscribeTopics[y.topic] = O, A.push(y.topic);
+              s === 5 && (O.nl = y.nl || false, O.rap = y.rap || false, O.rh = y.rh || 0, O.properties = y.properties), this._resubscribeTopics[y.topic] = O, A3.push(y.topic);
             }
-          }), this.messageIdToTopic[w.messageId] = A;
+          }), this.messageIdToTopic[w.messageId] = A3;
         }
-        let R = new Promise((A, y) => {
+        let R = new Promise((A3, y) => {
           this.outgoing[w.messageId] = { volatile: true, cmd: "subscribe", cb: (O, v) => {
             if (O) {
               y(new mt.ErrorWithSubackPacket(O.message, v));
@@ -49376,16 +50115,16 @@ var go = H((lt) => {
               return;
             }
             for (let D = 0; D < B.length; D += 1) b[D].qos = B[D];
-            A(v);
+            A3(v);
           } };
         });
         return this.log("subscribe :: call _sendPacket"), this._sendPacket(w), R;
       }, S = () => {
         let b = this.options.subscribeBatchSize ?? h.length, m = [];
         for (let w = 0; w < h.length; w += b) {
-          let R = h.slice(w, w + b), A = this._nextId();
-          if (A === null) return this.log("No messageId left"), false;
-          m.push(I(R, A));
+          let R = h.slice(w, w + b), A3 = this._nextId();
+          if (A3 === null) return this.log("No messageId left"), false;
+          m.push(I(R, A3));
         }
         return Promise.all(m).then((w) => {
           i(null, h, w.at(-1));
@@ -49827,7 +50566,7 @@ function qE() {
     }
     return G;
   }
-  let A = (W) => String.fromCodePoint(...W), y = function(W) {
+  let A3 = (W) => String.fromCodePoint(...W), y = function(W) {
     return W >= 48 && W < 58 ? 26 + (W - 48) : W >= 65 && W < 91 ? W - 65 : W >= 97 && W < 123 ? W - 97 : e;
   }, O = function(W, G) {
     return W + 22 + 75 * (W < 26) - ((G != 0) << 5);
@@ -49879,7 +50618,7 @@ function qE() {
     }
     return G.join("");
   };
-  return Ha = { version: "2.3.1", ucs2: { decode: R, encode: A }, decode: B, encode: D, toASCII: function(W) {
+  return Ha = { version: "2.3.1", ucs2: { decode: R, encode: A3 }, decode: B, encode: D, toASCII: function(W) {
     return w(W, function(G) {
       return d.test(G) ? "xn--" + D(G) : G;
     });
@@ -50040,7 +50779,7 @@ function Er() {
     var R = S(S(z));
     w["%Error.prototype%"] = R;
   }
-  var A = function z(V) {
+  var A3 = function z(V) {
     var te;
     if (V === "%AsyncFunction%") te = f("async function () {}");
     else if (V === "%GeneratorFunction%") te = f("function* () {}");
@@ -50065,7 +50804,7 @@ function Er() {
     var Y = V, X;
     if (v(y, Y) && (X = y[Y], Y = "%" + X[0] + "%"), v(w, Y)) {
       var ce = w[Y];
-      if (ce === b && (ce = A(Y)), typeof ce > "u" && !te) throw new o("intrinsic " + V + " exists, but is not available. Please file an issue!");
+      if (ce === b && (ce = A3(Y)), typeof ce > "u" && !te) throw new o("intrinsic " + V + " exists, but is not available. Please file an issue!");
       return { alias: X, name: Y, value: ce };
     }
     throw new s("intrinsic " + V + " does not exist!");
@@ -50581,7 +51320,7 @@ Or(ty, { URL: () => IA, Url: () => wA, default: () => Ve, fileURLToPath: () => Z
 function hA() {
   if (Vg) return Eu;
   Vg = true;
-  var t2 = typeof Map == "function" && Map.prototype, e = Object.getOwnPropertyDescriptor && t2 ? Object.getOwnPropertyDescriptor(Map.prototype, "size") : null, r = t2 && e && typeof e.get == "function" ? e.get : null, n = t2 && Map.prototype.forEach, i = typeof Set == "function" && Set.prototype, s = Object.getOwnPropertyDescriptor && i ? Object.getOwnPropertyDescriptor(Set.prototype, "size") : null, o = i && s && typeof s.get == "function" ? s.get : null, u = i && Set.prototype.forEach, c = typeof WeakMap == "function" && WeakMap.prototype, f = c ? WeakMap.prototype.has : null, d = typeof WeakSet == "function" && WeakSet.prototype, h = d ? WeakSet.prototype.has : null, _ = typeof WeakRef == "function" && WeakRef.prototype, p = _ ? WeakRef.prototype.deref : null, I = Boolean.prototype.valueOf, S = Object.prototype.toString, b = Function.prototype.toString, m = String.prototype.match, w = String.prototype.slice, R = String.prototype.replace, A = String.prototype.toUpperCase, y = String.prototype.toLowerCase, O = RegExp.prototype.test, v = Array.prototype.concat, B = Array.prototype.join, D = Array.prototype.slice, q = Math.floor, K = typeof BigInt == "function" ? BigInt.prototype.valueOf : null, U = Object.getOwnPropertySymbols, W = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? Symbol.prototype.toString : null, G = typeof Symbol == "function" && typeof Symbol.iterator == "object", J = typeof Symbol == "function" && Symbol.toStringTag && (typeof Symbol.toStringTag === G || true) ? Symbol.toStringTag : null, ee = Object.prototype.propertyIsEnumerable, z = (typeof Reflect == "function" ? Reflect.getPrototypeOf : Object.getPrototypeOf) || ([].__proto__ === Array.prototype ? function(k) {
+  var t2 = typeof Map == "function" && Map.prototype, e = Object.getOwnPropertyDescriptor && t2 ? Object.getOwnPropertyDescriptor(Map.prototype, "size") : null, r = t2 && e && typeof e.get == "function" ? e.get : null, n = t2 && Map.prototype.forEach, i = typeof Set == "function" && Set.prototype, s = Object.getOwnPropertyDescriptor && i ? Object.getOwnPropertyDescriptor(Set.prototype, "size") : null, o = i && s && typeof s.get == "function" ? s.get : null, u = i && Set.prototype.forEach, c = typeof WeakMap == "function" && WeakMap.prototype, f = c ? WeakMap.prototype.has : null, d = typeof WeakSet == "function" && WeakSet.prototype, h = d ? WeakSet.prototype.has : null, _ = typeof WeakRef == "function" && WeakRef.prototype, p = _ ? WeakRef.prototype.deref : null, I = Boolean.prototype.valueOf, S = Object.prototype.toString, b = Function.prototype.toString, m = String.prototype.match, w = String.prototype.slice, R = String.prototype.replace, A3 = String.prototype.toUpperCase, y = String.prototype.toLowerCase, O = RegExp.prototype.test, v = Array.prototype.concat, B = Array.prototype.join, D = Array.prototype.slice, q = Math.floor, K = typeof BigInt == "function" ? BigInt.prototype.valueOf : null, U = Object.getOwnPropertySymbols, W = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? Symbol.prototype.toString : null, G = typeof Symbol == "function" && typeof Symbol.iterator == "object", J = typeof Symbol == "function" && Symbol.toStringTag && (typeof Symbol.toStringTag === G || true) ? Symbol.toStringTag : null, ee = Object.prototype.propertyIsEnumerable, z = (typeof Reflect == "function" ? Reflect.getPrototypeOf : Object.getPrototypeOf) || ([].__proto__ === Array.prototype ? function(k) {
     return k.__proto__;
   } : null);
   function V(k, M) {
@@ -50825,7 +51564,7 @@ function hA() {
   }
   function vo(k) {
     var M = k.charCodeAt(0), re = { 8: "b", 9: "t", 10: "n", 12: "f", 13: "r" }[M];
-    return re ? "\\" + re : "\\x" + (M < 16 ? "0" : "") + A.call(M.toString(16));
+    return re ? "\\" + re : "\\x" + (M < 16 ? "0" : "") + A3.call(M.toString(16));
   }
   function g(k) {
     return "Object(" + k + ")";
@@ -50888,8 +51627,8 @@ function pA() {
     return !!_(b, m);
   };
   return Iu = function() {
-    var m, w, R, A = { assert: function(y) {
-      if (!A.has(y)) throw new n("Side channel does not contain " + r(y));
+    var m, w, R, A3 = { assert: function(y) {
+      if (!A3.has(y)) throw new n("Side channel does not contain " + r(y));
     }, get: function(y) {
       if (i && y && (typeof y == "object" || typeof y == "function")) {
         if (m) return o(m, y);
@@ -50906,7 +51645,7 @@ function pA() {
     }, set: function(y, O) {
       i && y && (typeof y == "object" || typeof y == "function") ? (m || (m = new i()), u(m, y, O)) : s ? (w || (w = new s()), d(w, y, O)) : (R || (R = { key: {}, next: null }), I(R, y, O));
     } };
-    return A;
+    return A3;
   }, Iu;
 }
 function Cu() {
@@ -50929,12 +51668,12 @@ function Xg() {
     for (; m.length > 1; ) {
       var w = m.pop(), R = w.obj[w.prop];
       if (r(R)) {
-        for (var A = [], y = 0; y < R.length; ++y) typeof R[y] < "u" && A.push(R[y]);
-        w.obj[w.prop] = A;
+        for (var A3 = [], y = 0; y < R.length; ++y) typeof R[y] < "u" && A3.push(R[y]);
+        w.obj[w.prop] = A3;
       }
     }
   }, s = function(m, w) {
-    for (var R = w && w.plainObjects ? /* @__PURE__ */ Object.create(null) : {}, A = 0; A < m.length; ++A) typeof m[A] < "u" && (R[A] = m[A]);
+    for (var R = w && w.plainObjects ? /* @__PURE__ */ Object.create(null) : {}, A3 = 0; A3 < m.length; ++A3) typeof m[A3] < "u" && (R[A3] = m[A3]);
     return R;
   }, o = function b(m, w, R) {
     if (!w) return m;
@@ -50945,8 +51684,8 @@ function Xg() {
       return m;
     }
     if (!m || typeof m != "object") return [m].concat(w);
-    var A = m;
-    return r(m) && !r(w) && (A = s(m, R)), r(m) && r(w) ? (w.forEach(function(y, O) {
+    var A3 = m;
+    return r(m) && !r(w) && (A3 = s(m, R)), r(m) && r(w) ? (w.forEach(function(y, O) {
       if (e.call(m, O)) {
         var v = m[O];
         v && typeof v == "object" && y && typeof y == "object" ? m[O] = b(v, y, R) : m.push(y);
@@ -50954,10 +51693,10 @@ function Xg() {
     }), m) : Object.keys(w).reduce(function(y, O) {
       var v = w[O];
       return e.call(y, O) ? y[O] = b(y[O], v, R) : y[O] = v, y;
-    }, A);
+    }, A3);
   }, u = function(m, w) {
-    return Object.keys(w).reduce(function(R, A) {
-      return R[A] = w[A], R;
+    return Object.keys(w).reduce(function(R, A3) {
+      return R[A3] = w[A3], R;
     }, m);
   }, c = function(b, m, w) {
     var R = b.replace(/\+/g, " ");
@@ -50967,7 +51706,7 @@ function Xg() {
     } catch {
       return R;
     }
-  }, f = 1024, d = function(m, w, R, A, y) {
+  }, f = 1024, d = function(m, w, R, A3, y) {
     if (m.length === 0) return m;
     var O = m;
     if (typeof m == "symbol" ? O = Symbol.prototype.toString.call(m) : typeof m != "string" && (O = String(m)), R === "iso-8859-1") return escape(O).replace(/%u[0-9a-f]{4}/gi, function(W) {
@@ -50998,7 +51737,7 @@ function Xg() {
     }
     return v;
   }, h = function(m) {
-    for (var w = [{ obj: { o: m }, prop: "o" }], R = [], A = 0; A < w.length; ++A) for (var y = w[A], O = y.obj[y.prop], v = Object.keys(O), B = 0; B < v.length; ++B) {
+    for (var w = [{ obj: { o: m }, prop: "o" }], R = [], A3 = 0; A3 < w.length; ++A3) for (var y = w[A3], O = y.obj[y.prop], v = Object.keys(O), B = 0; B < v.length; ++B) {
       var D = v[B], q = O[D];
       typeof q == "object" && q !== null && R.indexOf(q) === -1 && (w.push({ obj: O, prop: D }), R.push(q));
     }
@@ -51011,7 +51750,7 @@ function Xg() {
     return [].concat(m, w);
   }, S = function(m, w) {
     if (r(m)) {
-      for (var R = [], A = 0; A < m.length; A += 1) R.push(w(m[A]));
+      for (var R = [], A3 = 0; A3 < m.length; A3 += 1) R.push(w(m[A3]));
       return R;
     }
     return w(m);
@@ -51033,7 +51772,7 @@ function gA() {
     return c.call(b);
   }, skipNulls: false, strictNullHandling: false }, h = function(b) {
     return typeof b == "string" || typeof b == "number" || typeof b == "boolean" || typeof b == "symbol" || typeof b == "bigint";
-  }, _ = {}, p = function S(b, m, w, R, A, y, O, v, B, D, q, K, U, W, G, J, ee, z) {
+  }, _ = {}, p = function S(b, m, w, R, A3, y, O, v, B, D, q, K, U, W, G, J, ee, z) {
     for (var V = b, te = z, Y = 0, X = false; (te = te.get(_)) !== void 0 && !X; ) {
       var ce = te.get(b);
       if (Y += 1, typeof ce < "u") {
@@ -51065,14 +51804,14 @@ function gA() {
       de = q ? me.sort(q) : me;
     }
     var ye = v ? m.replace(/\./g, "%2E") : m, Ae = R && s(V) && V.length === 1 ? ye + "[]" : ye;
-    if (A && s(V) && V.length === 0) return Ae + "[]";
+    if (A3 && s(V) && V.length === 0) return Ae + "[]";
     for (var we = 0; we < de.length; ++we) {
       var ve = de[we], Te = typeof ve == "object" && typeof ve.value < "u" ? ve.value : V[ve];
       if (!(O && Te === null)) {
         var xe = K && v ? ve.replace(/\./g, "%2E") : ve, rt = s(V) ? typeof w == "function" ? w(Ae, xe) : Ae : Ae + (K ? "." + xe : "[" + xe + "]");
         z.set(b, Y);
         var Oe = t2();
-        Oe.set(_, z), u(ne, S(Te, rt, w, R, A, y, O, v, w === "comma" && J && s(V) ? null : B, D, q, K, U, W, G, J, ee, Oe));
+        Oe.set(_, z), u(ne, S(Te, rt, w, R, A3, y, O, v, w === "comma" && J && s(V) ? null : B, D, q, K, U, W, G, J, ee, Oe));
       }
     }
     return ne;
@@ -51088,16 +51827,16 @@ function gA() {
       if (!n.call(r.formatters, b.format)) throw new TypeError("Unknown format option provided.");
       w = b.format;
     }
-    var R = r.formatters[w], A = d.filter;
-    (typeof b.filter == "function" || s(b.filter)) && (A = b.filter);
+    var R = r.formatters[w], A3 = d.filter;
+    (typeof b.filter == "function" || s(b.filter)) && (A3 = b.filter);
     var y;
     if (b.arrayFormat in i ? y = b.arrayFormat : "indices" in b ? y = b.indices ? "indices" : "repeat" : y = d.arrayFormat, "commaRoundTrip" in b && typeof b.commaRoundTrip != "boolean") throw new TypeError("`commaRoundTrip` must be a boolean, or absent");
     var O = typeof b.allowDots > "u" ? b.encodeDotInKeys === true ? true : d.allowDots : !!b.allowDots;
-    return { addQueryPrefix: typeof b.addQueryPrefix == "boolean" ? b.addQueryPrefix : d.addQueryPrefix, allowDots: O, allowEmptyArrays: typeof b.allowEmptyArrays == "boolean" ? !!b.allowEmptyArrays : d.allowEmptyArrays, arrayFormat: y, charset: m, charsetSentinel: typeof b.charsetSentinel == "boolean" ? b.charsetSentinel : d.charsetSentinel, commaRoundTrip: b.commaRoundTrip, delimiter: typeof b.delimiter > "u" ? d.delimiter : b.delimiter, encode: typeof b.encode == "boolean" ? b.encode : d.encode, encodeDotInKeys: typeof b.encodeDotInKeys == "boolean" ? b.encodeDotInKeys : d.encodeDotInKeys, encoder: typeof b.encoder == "function" ? b.encoder : d.encoder, encodeValuesOnly: typeof b.encodeValuesOnly == "boolean" ? b.encodeValuesOnly : d.encodeValuesOnly, filter: A, format: w, formatter: R, serializeDate: typeof b.serializeDate == "function" ? b.serializeDate : d.serializeDate, skipNulls: typeof b.skipNulls == "boolean" ? b.skipNulls : d.skipNulls, sort: typeof b.sort == "function" ? b.sort : null, strictNullHandling: typeof b.strictNullHandling == "boolean" ? b.strictNullHandling : d.strictNullHandling };
+    return { addQueryPrefix: typeof b.addQueryPrefix == "boolean" ? b.addQueryPrefix : d.addQueryPrefix, allowDots: O, allowEmptyArrays: typeof b.allowEmptyArrays == "boolean" ? !!b.allowEmptyArrays : d.allowEmptyArrays, arrayFormat: y, charset: m, charsetSentinel: typeof b.charsetSentinel == "boolean" ? b.charsetSentinel : d.charsetSentinel, commaRoundTrip: b.commaRoundTrip, delimiter: typeof b.delimiter > "u" ? d.delimiter : b.delimiter, encode: typeof b.encode == "boolean" ? b.encode : d.encode, encodeDotInKeys: typeof b.encodeDotInKeys == "boolean" ? b.encodeDotInKeys : d.encodeDotInKeys, encoder: typeof b.encoder == "function" ? b.encoder : d.encoder, encodeValuesOnly: typeof b.encodeValuesOnly == "boolean" ? b.encodeValuesOnly : d.encodeValuesOnly, filter: A3, format: w, formatter: R, serializeDate: typeof b.serializeDate == "function" ? b.serializeDate : d.serializeDate, skipNulls: typeof b.skipNulls == "boolean" ? b.skipNulls : d.skipNulls, sort: typeof b.sort == "function" ? b.sort : null, strictNullHandling: typeof b.strictNullHandling == "boolean" ? b.strictNullHandling : d.strictNullHandling };
   };
   return Tu = function(S, b) {
-    var m = S, w = I(b), R, A;
-    typeof w.filter == "function" ? (A = w.filter, m = A("", m)) : s(w.filter) && (A = w.filter, R = A);
+    var m = S, w = I(b), R, A3;
+    typeof w.filter == "function" ? (A3 = w.filter, m = A3("", m)) : s(w.filter) && (A3 = w.filter, R = A3);
     var y = [];
     if (typeof m != "object" || m === null) return "";
     var O = i[w.arrayFormat], v = O === "comma" && w.commaRoundTrip;
@@ -51122,10 +51861,10 @@ function yA() {
   }, o = "utf8=%26%2310003%3B", u = "utf8=%E2%9C%93", c = function(p, I) {
     var S = { __proto__: null }, b = I.ignoreQueryPrefix ? p.replace(/^\?/, "") : p;
     b = b.replace(/%5B/gi, "[").replace(/%5D/gi, "]");
-    var m = I.parameterLimit === 1 / 0 ? void 0 : I.parameterLimit, w = b.split(I.delimiter, m), R = -1, A, y = I.charset;
-    if (I.charsetSentinel) for (A = 0; A < w.length; ++A) w[A].indexOf("utf8=") === 0 && (w[A] === u ? y = "utf-8" : w[A] === o && (y = "iso-8859-1"), R = A, A = w.length);
-    for (A = 0; A < w.length; ++A) if (A !== R) {
-      var O = w[A], v = O.indexOf("]="), B = v === -1 ? O.indexOf("=") : v + 1, D, q;
+    var m = I.parameterLimit === 1 / 0 ? void 0 : I.parameterLimit, w = b.split(I.delimiter, m), R = -1, A3, y = I.charset;
+    if (I.charsetSentinel) for (A3 = 0; A3 < w.length; ++A3) w[A3].indexOf("utf8=") === 0 && (w[A3] === u ? y = "utf-8" : w[A3] === o && (y = "iso-8859-1"), R = A3, A3 = w.length);
+    for (A3 = 0; A3 < w.length; ++A3) if (A3 !== R) {
+      var O = w[A3], v = O.indexOf("]="), B = v === -1 ? O.indexOf("=") : v + 1, D, q;
       B === -1 ? (D = I.decoder(O, n.decoder, y, "key"), q = I.strictNullHandling ? null : "") : (D = I.decoder(O.slice(0, B), n.decoder, y, "key"), q = t2.maybeMap(s(O.slice(B + 1), I), function(U) {
         return I.decoder(U, n.decoder, y, "value");
       })), q && I.interpretNumericEntities && y === "iso-8859-1" && (q = i(q)), O.indexOf("[]=") > -1 && (q = r(q) ? [q] : q);
@@ -51139,7 +51878,7 @@ function yA() {
       if (R === "[]" && I.parseArrays) w = I.allowEmptyArrays && (b === "" || I.strictNullHandling && b === null) ? [] : [].concat(b);
       else {
         w = I.plainObjects ? /* @__PURE__ */ Object.create(null) : {};
-        var A = R.charAt(0) === "[" && R.charAt(R.length - 1) === "]" ? R.slice(1, -1) : R, y = I.decodeDotInKeys ? A.replace(/%2E/g, ".") : A, O = parseInt(y, 10);
+        var A3 = R.charAt(0) === "[" && R.charAt(R.length - 1) === "]" ? R.slice(1, -1) : R, y = I.decodeDotInKeys ? A3.replace(/%2E/g, ".") : A3, O = parseInt(y, 10);
         !I.parseArrays && y === "" ? w = { 0: b } : !isNaN(O) && R !== y && String(O) === y && O >= 0 && I.parseArrays && O <= I.arrayLimit ? (w = [], w[O] = b) : y !== "__proto__" && (w[y] = b);
       }
       b = w;
@@ -51147,18 +51886,18 @@ function yA() {
     return b;
   }, d = function(p, I, S, b) {
     if (p) {
-      var m = S.allowDots ? p.replace(/\.([^.[]+)/g, "[$1]") : p, w = /(\[[^[\]]*])/, R = /(\[[^[\]]*])/g, A = S.depth > 0 && w.exec(m), y = A ? m.slice(0, A.index) : m, O = [];
+      var m = S.allowDots ? p.replace(/\.([^.[]+)/g, "[$1]") : p, w = /(\[[^[\]]*])/, R = /(\[[^[\]]*])/g, A3 = S.depth > 0 && w.exec(m), y = A3 ? m.slice(0, A3.index) : m, O = [];
       if (y) {
         if (!S.plainObjects && e.call(Object.prototype, y) && !S.allowPrototypes) return;
         O.push(y);
       }
-      for (var v = 0; S.depth > 0 && (A = R.exec(m)) !== null && v < S.depth; ) {
-        if (v += 1, !S.plainObjects && e.call(Object.prototype, A[1].slice(1, -1)) && !S.allowPrototypes) return;
-        O.push(A[1]);
+      for (var v = 0; S.depth > 0 && (A3 = R.exec(m)) !== null && v < S.depth; ) {
+        if (v += 1, !S.plainObjects && e.call(Object.prototype, A3[1].slice(1, -1)) && !S.allowPrototypes) return;
+        O.push(A3[1]);
       }
-      if (A) {
+      if (A3) {
         if (S.strictDepth === true) throw new RangeError("Input depth exceeded depth option of " + S.depth + " and strictDepth is true");
-        O.push("[" + m.slice(A.index) + "]");
+        O.push("[" + m.slice(A3.index) + "]");
       }
       return f(O, I, S, b);
     }
@@ -51177,8 +51916,8 @@ function yA() {
     var I = h(p);
     if (_ === "" || _ === null || typeof _ > "u") return I.plainObjects ? /* @__PURE__ */ Object.create(null) : {};
     for (var S = typeof _ == "string" ? c(_, I) : _, b = I.plainObjects ? /* @__PURE__ */ Object.create(null) : {}, m = Object.keys(S), w = 0; w < m.length; ++w) {
-      var R = m[w], A = d(R, S[R], I, typeof _ == "string");
-      b = t2.merge(b, A, I);
+      var R = m[w], A3 = d(R, S[R], I, typeof _ == "string");
+      b = t2.merge(b, A3, I);
     }
     return I.allowSparse === true ? b : t2.compact(b);
   }, Ou;
@@ -51285,7 +52024,7 @@ function mA() {
   e.prototype.resolve = function(y) {
     return this.resolveObject(m(y, false, true)).format();
   };
-  function A(y, O) {
+  function A3(y, O) {
     return y ? m(y, false, true).resolveObject(O) : O;
   }
   return e.prototype.resolveObject = function(y) {
@@ -51348,7 +52087,7 @@ function mA() {
   }, e.prototype.parseHost = function() {
     var y = this.host, O = n.exec(y);
     O && (O = O[0], O !== ":" && (this.port = O.substr(1)), y = y.substr(0, y.length - O.length)), y && (this.hostname = y);
-  }, Ir.parse = m, Ir.resolve = R, Ir.resolveObject = A, Ir.format = w, Ir.Url = e, Ir;
+  }, Ir.parse = m, Ir.resolve = R, Ir.resolveObject = A3, Ir.format = w, Ir.Url = e, Ir;
 }
 function Zg(t2) {
   if (typeof t2 == "string") t2 = new URL(t2);
@@ -51510,16 +52249,16 @@ var bo = H((Zn) => {
   };
   Zn.BufferedDuplex = Mu;
 });
-var ei = H((ir) => {
+var ei = H((ir2) => {
   "use strict";
   x();
   T();
   P2();
-  var Nu = ir && ir.__importDefault || function(t2) {
+  var Nu = ir2 && ir2.__importDefault || function(t2) {
     return t2 && t2.__esModule ? t2 : { default: t2 };
   };
-  Object.defineProperty(ir, "__esModule", { value: true });
-  ir.streamBuilder = ir.browserStreamBuilder = void 0;
+  Object.defineProperty(ir2, "__esModule", { value: true });
+  ir2.streamBuilder = ir2.browserStreamBuilder = void 0;
   var mo = (Re(), ge(Be)), ay = Nu(iy()), UA = Nu(Yt()), FA = Qt(), jA = Nu(Yn()), Bu = bo(), nr = (0, UA.default)("mqttjs:ws"), $A = ["rejectUnauthorized", "ca", "cert", "key", "pfx", "passphrase"];
   function uy(t2, e) {
     let r = `${t2.protocol}://${t2.hostname}:${t2.port}${t2.path}`;
@@ -51560,7 +52299,7 @@ var ei = H((ir) => {
       s.destroy();
     }), s;
   };
-  ir.streamBuilder = zA;
+  ir2.streamBuilder = zA;
   var GA = (t2, e) => {
     nr("browserStreamBuilder");
     let r, i = WA(e).browserBufferSize || 1024 * 512, s = e.browserBufferTimeout || 1e3, o = !e.objectMode, u = HA(t2, e), c = d(e, S, b);
@@ -51570,8 +52309,8 @@ var ei = H((ir) => {
     let f = typeof u.addEventListener < "u";
     u.readyState === u.OPEN ? (r = c, r.socket = u) : (r = new Bu.BufferedDuplex(e, c, u), f ? u.addEventListener("open", h) : u.onopen = h), f ? (u.addEventListener("close", _), u.addEventListener("error", p), u.addEventListener("message", I)) : (u.onclose = _, u.onerror = p, u.onmessage = I);
     function d(m, w, R) {
-      let A = new FA.Transform({ objectMode: m.objectMode });
-      return A._write = w, A._flush = R, A;
+      let A3 = new FA.Transform({ objectMode: m.objectMode });
+      return A3._write = w, A3._flush = R, A3;
     }
     function h() {
       nr("WebSocket onOpen"), r instanceof Bu.BufferedDuplex && r.socketReady();
@@ -51597,8 +52336,8 @@ var ei = H((ir) => {
       o && typeof m == "string" && (m = mo.Buffer.from(m, "utf8"));
       try {
         u.send(m);
-      } catch (A) {
-        return R(A);
+      } catch (A3) {
+        return R(A3);
       }
       R();
     }
@@ -51607,7 +52346,7 @@ var ei = H((ir) => {
     }
     return r;
   };
-  ir.browserStreamBuilder = GA;
+  ir2.browserStreamBuilder = GA;
 });
 var Lu = {};
 Or(Lu, { Server: () => Qe, Socket: () => Qe, Stream: () => Qe, _createServerHandle: () => Qe, _normalizeArgs: () => Qe, _setSimultaneousAccepts: () => Qe, connect: () => Qe, createConnection: () => Qe, createServer: () => Qe, default: () => QA, isIP: () => Qe, isIPv4: () => Qe, isIPv6: () => Qe });
@@ -51814,7 +52553,7 @@ var my = H((on2) => {
   Object.defineProperty(on2, "__esModule", { value: true });
   on2.connectAsync = TI;
   var vI = _o(Yt()), SI = _o((ry(), ge(ty))), EI = _o(go()), Ku = _o(Yn());
-  typeof L?.nextTick != "function" && (L.nextTick = setImmediate);
+  typeof L2?.nextTick != "function" && (L2.nextTick = setImmediate);
   var Yu = (0, vI.default)("mqttjs"), ct = null, Dt = null;
   function AI() {
     return ct || (ct = /* @__PURE__ */ Object.create(null), ct.ws = ei().streamBuilder, ct.wss = ei().streamBuilder, ct.mqtt = Fu().default, ct.tcp = Fu().default, ct.ssl = $u().default, ct.tls = ct.ssl, ct.mqtts = $u().default), ct;
@@ -51841,7 +52580,7 @@ var my = H((on2) => {
       if (s.port != null && (o.port = Number(s.port)), o.host = s.hostname, o.query = s.query, o.auth = s.auth, o.protocol = s.protocol, o.path = s.path, e = { ...o, ...e }, !e.protocol && !u) throw new Error("Missing protocol");
       e.protocol = e.protocol || xI();
     }
-    if (e.protocol = yy(e.protocol), e.unixSocket = e.unixSocket || e.protocol?.includes("+unix"), e.unixSocket ? e.protocol = e.protocol.replace("+unix", "") : !e.protocol?.startsWith("ws") && !e.protocol?.startsWith("wx") && delete e.path, PI(e), e.query && typeof e.query.clientId == "string" && (e.clientId = e.query.clientId), Ku.default || e.unixSocket ? e.socksProxy = void 0 : e.socksProxy === void 0 && typeof L < "u" && (e.socksProxy = L.env.MQTTJS_SOCKS_PROXY), e.cert && e.key) if (e.protocol) {
+    if (e.protocol = yy(e.protocol), e.unixSocket = e.unixSocket || e.protocol?.includes("+unix"), e.unixSocket ? e.protocol = e.protocol.replace("+unix", "") : !e.protocol?.startsWith("ws") && !e.protocol?.startsWith("wx") && delete e.path, PI(e), e.query && typeof e.query.clientId == "string" && (e.clientId = e.query.clientId), Ku.default || e.unixSocket ? e.socksProxy = void 0 : e.socksProxy === void 0 && typeof L2 < "u" && (e.socksProxy = L2.env.MQTTJS_SOCKS_PROXY), e.cert && e.key) if (e.protocol) {
       if (!Ju.includes(e.protocol)) switch (e.protocol) {
         case "mqtt":
           e.protocol = "mqtts";
@@ -52292,12 +53031,12 @@ async function abrirSala(meu, ev) {
       eu2 = perfil(p);
       avisar();
     },
-    largar() {
+    largar(nivel2 = "normal") {
       numero++;
       emCorrida2 = true;
       const grade2 = montarGrade(jogadores());
-      for (const [, l] of ligados) l.c.enviar({ t: "largar", n: numero, grade: grade2 });
-      ev.largar(numero, grade2, "dono");
+      for (const [, l] of ligados) l.c.enviar({ t: "largar", n: numero, grade: grade2, nivel: nivel2 });
+      ev.largar(numero, grade2, "dono", nivel2);
     },
     // entradas: [id, origem, tm, estado]. Pela ponte vai uma a cada duas, para não lotar o servidor
     mundo(entradas) {
@@ -52385,7 +53124,8 @@ async function entrarSala(codigo, meu, ev) {
       } else if (!meuId2) return;
       else if (d.t === "largar" && Array.isArray(d.grade) && d.grade.length === 4) {
         numero = d.n;
-        ev.largar(numero, d.grade.map((g, vaga) => ({ id: String(g.id), ...perfil(g), vaga, robo: !!g.robo })), meuId2);
+        const nivel2 = ["facil", "normal", "dificil"].includes(d.nivel) ? d.nivel : "normal";
+        ev.largar(numero, d.grade.map((g, vaga) => ({ id: String(g.id), ...perfil(g), vaga, robo: !!g.robo })), meuId2, nivel2);
       } else if (d.t === "mundo" && d.n === numero && Array.isArray(d.c)) {
         for (const [id, origem, tm, e] of d.c.slice(0, 4)) if (id !== meuId2 && valida(e) && Number.isFinite(tm)) ev.estado(String(id), String(origem), tm, e);
       } else if (d.t === "voltar") ev.voltar();
@@ -52436,6 +53176,168 @@ function trilha() {
   };
 }
 
+// src/historia.js
+var FASES = [
+  {
+    n: 1,
+    nome: "Ponte do Templo",
+    rival: "Kael",
+    quem: 0,
+    desafio: "Corrida contra Kael",
+    armadilha: "\xF3leo",
+    tipo: "corrida",
+    existe: true,
+    fala: "Na minha ponte, quem n\xE3o faz a curva de lado fica para tr\xE1s.",
+    objetivo: "Chegue em 1\xBA ou 2\xBA."
+  },
+  { n: 2, nome: "Pico Gelado", rival: "corredor novo A", quem: -1, desafio: "Duelo contra o corredor novo A", armadilha: "gelo que escorrega", tipo: "corrida" },
+  { n: 3, nome: "Mata das On\xE7as", rival: "Yara", quem: 1, desafio: "Contra o rel\xF3gio de Yara", armadilha: "troncos caindo", tipo: "tempo" },
+  { n: 4, nome: "Porto Naufragado", rival: "corredor novo B", quem: -1, desafio: "Duelo contra o corredor novo B", armadilha: "ondas na pista", tipo: "corrida" },
+  { n: 5, nome: "P\xE2ntano da N\xE9voa", rival: "Morvan", quem: 2, desafio: "\xDAltimo sai, com Morvan", armadilha: "lama que segura", tipo: "eliminacao" },
+  { n: 6, nome: "C\xE2nion de Areia", rival: "corredor novo C", quem: -1, desafio: "Duelo contra o corredor novo C", armadilha: "areia movedi\xE7a", tipo: "corrida" },
+  { n: 7, nome: "Mosteiro da Serra", rival: "Bruto", quem: 3, desafio: "Prova de drift de Bruto", armadilha: "pedras rolando", tipo: "drift" },
+  { n: 8, nome: "O Po\xE7o", rival: "o chefe", quem: -1, desafio: "Corrida contra o chefe", armadilha: "serras", tipo: "corrida" }
+];
+var situacao = (fase2, vencidas2) => fase2.n in vencidas2 ? "vencida" : fase2.n === 1 || fase2.n - 1 in vencidas2 ? "liberada" : "trancada";
+var proxima = (vencidas2) => FASES.find((f) => situacao(f, vencidas2) === "liberada") ?? null;
+function venceu(fase2, c, lugar2) {
+  if (fase2.tipo === "corrida") return lugar2 <= 2;
+  if (fase2.tipo === "tempo") return !c.estourou && c.fim <= c.meta;
+  if (fase2.tipo === "eliminacao") return !c.eliminado;
+  return c.pontos >= c.meta;
+}
+function registrar(vencidas2, fase2, c, lugar2) {
+  if (!venceu(fase2, c, lugar2)) return vencidas2;
+  const marca = fase2.tipo === "drift" ? Math.round(c.pontos) : +c.fim.toFixed(1), antes = vencidas2[fase2.n];
+  const melhor = antes === void 0 ? marca : fase2.tipo === "drift" ? Math.max(antes, marca) : Math.min(antes, marca);
+  return { ...vencidas2, [fase2.n]: melhor };
+}
+function lerProgresso(v) {
+  const bom = {};
+  for (const f of FASES) {
+    if (!Number.isFinite(v?.[f.n])) break;
+    bom[f.n] = v[f.n];
+  }
+  return bom;
+}
+
+// src/ilha.json
+var ilha_default = { areas: [[0.1719, 0.6716], [0.1944, 0.2967], [0.3742, 0.3139], [0.5809, 0.3037], [0.7876, 0.3689], [0.8056, 0.6269], [0.5854, 0.6855], [0.5045, 0.4992]], estrada: [[145.1, 264.6], [134.4, 251.7], [122.1, 238.7], [111.8, 225.1], [107, 210.5], [110.5, 193.9], [121.1, 174.2], [136.2, 153.6], [153.1, 130.6], [169.5, 116.6], [187.1, 106.7], [206.2, 94.4], [225.4, 93.2], [243.7, 97.3], [260.6, 102.9], [276.6, 111.1], [292.7, 118.1], [309.8, 122.1], [328.4, 120.5], [348.2, 114], [368.8, 106.3], [389.5, 101.8], [409.7, 100.9], [429.8, 104.7], [449.8, 110.4], [469.9, 116.2], [490.3, 119.9], [511.2, 119.2], [532.5, 115.9], [553.7, 112.1], [574.6, 110.7], [594.7, 114], [614.7, 121], [634.1, 129.7], [652.8, 139.5], [670.8, 149.4], [690.9, 159.7], [710.5, 169.8], [725.9, 180], [733, 188.9], [729.9, 202.5], [718.8, 219.2], [703.1, 232.2], [685.6, 244], [668.1, 252.4], [647.9, 271.2], [625.9, 283.2], [603.5, 292.4], [581.8, 294.8], [560.6, 290.1], [539.3, 280.7], [517.3, 272.2], [494.1, 269.2], [468.8, 272.5], [441.9, 278.6], [414.8, 284.2], [388.6, 286.3], [363.1, 282.5], [335.9, 276.6], [310.3, 267.8], [290.2, 257.1], [279.1, 244.9], [277.3, 229.4], [282.1, 211.9], [290.7, 195.8], [300.6, 184.3], [312.5, 176.4], [327.6, 171.1], [344, 167.6], [360.1, 164.1], [374.6, 163.4], [388.7, 159.8], [402.6, 170.5], [416.5, 185.1], [425.8, 190.7]], marcos: [0, 9, 17, 26, 35, 43, 52, 74] };
+
+// src/telas.js
+var A2 = "ativos/telas/";
+var ICONES = {
+  voltar: '<path d="M15 4l-8 8 8 8"/>',
+  carro: '<path d="M3 16l2-6h11l3 4h2v3H3z"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+  amigos: '<circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 6"/>',
+  chave: '<path d="M14 6a5 5 0 1 0 4 8l4 4-2 2-4-4a5 5 0 0 1-8-4l3 3 3-1 1-3z"/>',
+  ajustes: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
+  cadeado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  certo: '<path d="M4 12l5 5 11-11"/>'
+};
+var icone = (nome, tam = 22, classe = "") => `<svg class="ic ${classe}" width="${tam}" height="${tam}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome]}</svg>`;
+var pos = (x2, y, w, h) => `left:${x2}px;top:${y}px;width:${w}px;height:${h}px`;
+var cabecalho = (titulo, sub, volta2) => `<div class="cab"><button class="redondo" data-ir="${volta2}" id="voltar" aria-label="Voltar">${icone("voltar", 20, "claro")}</button><div><h1>${titulo}</h1><span>${sub}</span></div></div>`;
+var niveis = (x2, y, w, h, nivel2, tam = 13) => `<div class="fila" role="group" aria-label="Dificuldade" style="${pos(x2, y, w, h)};font-size:${tam}px">${ORDEM_DOS_NIVEIS.map((n) => `<button class="chip" data-nivel="${n}" aria-pressed="${n === nivel2}">${NIVEIS_DE_JOGO[n].nome}</button>`).join("")}</div>`;
+function vulto(fase2) {
+  const cab = {
+    2: "M16 26 Q14 8 30 8 Q46 8 44 26 L40 34 L20 34 Z",
+    4: "M17 27 Q17 12 30 11 Q43 12 43 27 L38 36 L22 36 Z M6 20 Q30 4 54 20 Q30 14 6 20 Z",
+    6: "M18 28 Q14 14 30 9 Q46 14 42 28 L30 40 Z",
+    8: "M18 26 Q18 12 30 12 Q42 12 42 26 L38 36 L22 36 Z M18 18 L6 2 L24 12 Z M42 18 L54 2 L36 12 Z"
+  }[fase2.n];
+  const cor = { 2: "#4d86a8", 4: "#2f8a8a", 6: "#b07830", 8: "#a3171f" }[fase2.n];
+  return `<svg width="100%" height="100%" viewBox="0 0 60 60" role="img" aria-label="${fase2.rival}, ainda n\xE3o desenhado"><rect width="60" height="60" fill="${cor}"/><path d="M8 60 Q10 40 30 38 Q50 40 52 60 Z" fill="#0b0608"/><path d="${cab}" fill="#0b0608"/><path d="M22 23l6 2-6 2zM38 23l-6 2 6 2z" fill="#ffd25a"/></svg>`;
+}
+var retrato = (fase2) => fase2.quem >= 0 ? `<img src="${A2}rosto${fase2.quem}.jpg" alt="${fase2.rival}">` : vulto(fase2);
+function principal({ vencidas: vencidas2 }) {
+  const vez = proxima(vencidas2), placa2 = (id, ir2, x2, y, w, h, dentro, classe = "") => `<button id="${id}"${ir2 ? ` data-ir="${ir2}"` : ""} class="placa ${classe}" style="${pos(x2, y, w, h)}">${dentro}</button>`;
+  const item = (id, ir2, y, ic2, rotulo, sub) => placa2(id, ir2, 560, y, 272, 60, `${icone(ic2, 28)}<span><b>${rotulo}</b><small>${sub}</small></span>`, "linha");
+  return { fundo: "menu-vazio.jpg", escuro: "linear-gradient(90deg,rgba(10,6,8,0) 52%,rgba(10,6,8,.88) 70%)", html: `<img class="cenario" src="${A2}menu-vazio.jpg" alt="" style="${pos(0, 0, 844, 390)}"><span id="vitrine"></span><span class="veu"></span><h1 class="marca">Drive Combat</h1>` + placa2("ir-historia", "historia", 560, 22, 272, 132, `<img src="${A2}ilha.jpg" alt=""><span><b>Hist\xF3ria</b><small>Cap\xEDtulo 1 \xB7 ${vez ? `fase ${vez.n} de 8` : "completo"}</small></span>`, "historia") + item("ir-drive", "drive", 164, "carro", "Modo Drive", "Os circuitos, do seu jeito") + item("amigos", "", 232, "amigos", "Com amigos", "Sala com tudo liberado") + placa2("ir-garagem", "garagem", 560, 302, 132, 52, `${icone("chave", 20)}<b>Garagem</b>`, "linha meia") + placa2("ir-ajustes", "ajustes", 700, 302, 132, 52, `${icone("ajustes", 20)}<b>Ajustes</b>`, "linha meia") };
+}
+function historia({ vencidas: vencidas2, faseSel: faseSel2 }) {
+  const feitas = Object.keys(vencidas2).length, vez = proxima(vencidas2);
+  const sel = FASES.find((f) => f.n === faseSel2) ?? vez ?? FASES[0];
+  const caminho = feitas ? "M" + ilha_default.estrada.slice(0, ilha_default.marcos[Math.min(7, feitas)] + 1).map((p) => p.join(" ")).join(" L") : "";
+  let h = `<img src="${A2}ilha.jpg" alt="Mapa da ilha: oito \xE1reas ligadas por uma estrada de corrida" style="${pos(0, 0, 844, 390)}">`;
+  if (caminho) h += `<svg style="position:absolute;left:0;top:0;pointer-events:none" width="844" height="390" viewBox="0 0 844 390" aria-hidden="true"><path class="vencido brilho" d="${caminho}"/><path class="vencido" d="${caminho}"/></svg>`;
+  h += cabecalho("Cap\xEDtulo 1", "A ilha do torneio", "principal");
+  h += `<div class="contagem-fases"><b>${feitas} / 8</b>${FASES.map((f) => `<i class="${f.n in vencidas2 ? "feita" : ""}"></i>`).join("")}</div>`;
+  h += `<svg style="position:absolute;left:16px;top:112px;opacity:.9" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="14" fill="none" stroke="#F6EAD0"/><path d="M22 2l4 20-4-4-4 4z" fill="#E0A92E"/><path d="M22 42l-4-20 4 4 4-4z" fill="#F6EAD0"/><path d="M2 22l20-4-4 4 4 4zM42 22l-20 4 4-4-4-4z" fill="#8fa4b8"/></svg>`;
+  FASES.forEach((f, i) => {
+    let x2 = Math.round(ilha_default.areas[i][0] * 844), y = Math.round(ilha_default.areas[i][1] * 390);
+    const chefe = f.n === 8, r = chefe ? 28 : 23;
+    if (chefe) y += 19;
+    const s2 = situacao(f, vencidas2), agora2 = vez?.n === f.n, cy = y - r - 10;
+    const classe = `alfinete ${s2 === "vencida" ? "feita" : agora2 ? "vez" : chefe ? "chefe" : ""} ${f.n === sel.n ? "sel" : ""}`;
+    h += `<span class="ponta ${classe}" style="left:${x2 - 7}px;top:${y - 13}px"></span>`;
+    h += `<button class="${classe}" data-fase="${f.n}" aria-label="Fase ${f.n}: ${f.nome}" style="${pos(x2 - r, cy - r, 2 * r, 2 * r)}">${retrato(f)}</button>`;
+    if (!agora2) h += `<span class="selo ${s2 === "vencida" ? "feita" : ""}" style="left:${x2 + r - 15}px;top:${cy - r - 5}px">${s2 === "vencida" ? icone("certo", 12, "escuro") : s2 === "liberada" ? "" : icone("cadeado", 12, "claro")}</span>`;
+    h += `<span class="rotulo ${s2 === "vencida" || agora2 ? "ouro" : ""}" style="left:${x2}px;top:${y + 2}px">${f.n} \xB7 ${chefe ? "Chefe" : f.nome}</span>`;
+  });
+  const s = situacao(sel, vencidas2);
+  const acao = s === "trancada" ? `<span class="fechada">${icone("cadeado", 18, "claro")} Ven\xE7a a anterior</span>` : !sel.existe ? `<span class="fechada">Circuito em constru\xE7\xE3o</span>` : `<button id="ver-fase" class="vermelho" data-ir="fase" style="width:170px;height:46px;font-size:16px">${s === "vencida" ? "Correr de novo" : "Ver fase"}</button>`;
+  h += `<div class="cartao-fase"><div><b>${sel.n} \xB7 ${sel.nome}</b><br><span>${sel.desafio} \xB7 Armadilha: ${sel.armadilha}</span></div>${acao}</div>`;
+  return { fundo: "ilha.jpg", escuro: "linear-gradient(rgba(10,6,8,.6),rgba(10,6,8,.6))", html: h };
+}
+function fase({ vencidas: vencidas2, faseSel: faseSel2, escolha: escolha2, nivel: nivel2 }) {
+  const f = FASES.find((x2) => x2.n === faseSel2) ?? FASES[0];
+  const premio = f.n < 8 ? `Vencer abre a fase ${f.n + 1}.` : "Vencer fecha o cap\xEDtulo.";
+  const h = cabecalho(`Fase ${f.n} \xB7 ${f.nome}`, f.desafio, "historia") + `<div class="placa quadro" style="${pos(12, 62, 392, 318)}"><img src="${A2}mapa${f.n - 1}.jpg" alt="Circuito ${f.nome}"><div><b>Circuito de ${f.rival}</b><br><span>3 voltas \xB7 Armadilha: ${f.armadilha}</span><br><small>O mesmo circuito vale no Modo Drive e com amigos.</small></div></div><div class="alfinete rosto-fase" style="${pos(326, 68, 70, 70)}">${retrato(f)}</div><div class="placa texto" style="${pos(414, 62, 418, 318)}"><h2>${f.n in vencidas2 ? "Fase vencida" : "Seu desafio"}</h2><p><i>"${f.fala ?? ""}"</i></p><p>Para passar: ${f.objetivo ?? ""}</p><p>${premio}</p></div><button id="trocar" class="placa linha" data-ir="garagem" style="${pos(428, 200, 390, 52)}"><img class="mini" src="${A2}rosto${escolha2.piloto}.jpg" alt=""><span><small class="ouro">VOC\xCA VAI COM</small><b>${PILOTOS[escolha2.piloto].nome} \xB7 ${CARROS[escolha2.carro].nome}</b></span><span class="fim-linha">trocar</span></button><span class="legenda" style="left:428px;top:258px">DIFICULDADE</span>` + niveis(428, 272, 390, 44, nivel2) + `<button id="correr-fase" class="vermelho" style="${pos(428, 324, 390, 46)};font-size:20px">Correr</button>`;
+  return { fundo: "ilha.jpg", escuro: "linear-gradient(rgba(12,8,10,.76),rgba(12,8,10,.76))", html: h };
+}
+var rostos = (x2, y, lado, vao, piloto, vertical = false) => PILOTOS.map((p, i) => `<button class="rosto" data-piloto="${i}" aria-label="${p.nome}" aria-pressed="${i === piloto}" style="${pos(vertical ? x2 : x2 + i * (lado + vao), vertical ? y + i * (lado + vao) : y, lado, lado)}"><img src="${A2}rosto${i}.jpg" alt=""></button>`).join("");
+var carrinhos = (x2, y, w, h, vao, carro2) => CARROS.map((c, i) => `<button class="carrinho" data-carro="${i}" aria-label="${c.nome}" aria-pressed="${i === carro2}" style="${pos(x2 + i * (w + vao), y, w, h)}"><img src="${A2}carrinho${i}.webp" alt=""></button>`).join("");
+var trancado = (x2, y, w, h, raio, rotulo = "Trancado: ganhe na Hist\xF3ria") => `<span class="trancado" role="img" aria-label="${rotulo}" style="${pos(x2, y, w, h)};border-radius:${raio}">${icone("cadeado", 15, "claro")}</span>`;
+function drive({ escolha: escolha2, nivel: nivel2 }) {
+  let h = cabecalho("Modo Drive", "Corredores e carros se ganham na Hist\xF3ria", "principal");
+  FASES.forEach((f, i) => {
+    const pronto = !!f.existe;
+    h += `<button class="cartao" data-mapa="${i}" aria-pressed="${pronto}"${pronto ? "" : " disabled"} style="${pos(12 + i % 4 * 206, 58 + Math.floor(i / 4) * 108, 201, 102)}"><img src="${A2}mapa${i}.jpg" alt=""><span><b>${f.nome}</b><small>${pronto ? `Circuito de ${f.rival}` : "em constru\xE7\xE3o"}</small></span></button>`;
+  });
+  h += `<div class="fila" style="${pos(12, 280, 488, 44)};font-size:12px">${["Corrida", "Rel\xF3gio", "\xDAltimo sai", "Drift", "Duelo"].map((m, i) => `<button class="chip" aria-pressed="${!i}"${i ? ' disabled title="em breve"' : ""}>${m}</button>`).join("")}</div>`;
+  h += niveis(512, 280, 320, 44, nivel2, 12) + rostos(12, 334, 46, 5, escolha2.piloto);
+  h += trancado(217, 334, 46, 46, "50%", "Mais 4 corredores: ganhe na Hist\xF3ria") + carrinhos(276, 334, 62, 46, 4, escolha2.carro);
+  h += `<button id="correr" class="vermelho" style="${pos(552, 334, 280, 46)};font-size:20px">Correr</button>`;
+  return { fundo: "ilha.jpg", escuro: "linear-gradient(rgba(12,8,10,.84),rgba(12,8,10,.84))", html: h };
+}
+var NOMES_DAS_BARRAS = { velocidade: "Velocidade", arrancada: "Arrancada", curva: "Curva", drift: "Drift", resistencia: "Resist\xEAncia" };
+function garagem({ escolha: escolha2, volta: volta2 }) {
+  const { piloto: p, carro: c } = escolha2, dupla = p === c, hab = HABILIDADES[c];
+  const coop = volta2 === "sala";
+  let h = `<img class="cenario" src="${A2}garagem.jpg" alt="" style="${pos(0, 0, 844, 390)}"><span id="vitrine" data-quem="${p}${c}"></span>`;
+  h += `<span class="dica" style="left:380px;top:296px">arraste para girar</span>`;
+  h += cabecalho("Garagem", coop ? "Com amigos: tudo liberado" : "Hist\xF3ria e Modo Drive", volta2);
+  h += `<span class="legenda" style="left:12px;top:60px">CORREDOR</span>` + rostos(12, 76, 54, 7, p, true);
+  for (let i = 0; i < 4; i++) h += trancado(74, 83 + i * 61, 40, 40, "50%", coop ? "Em cria\xE7\xE3o" : void 0);
+  h += `<span class="legenda" style="left:142px;top:308px">CARRO</span>` + carrinhos(142, 322, 82, 60, 4, c);
+  for (let i = 0; i < 4; i++) h += trancado(490 + i % 2 * 55, 322 + Math.floor(i / 2) * 31, 52, 29, "7px", coop ? "Em cria\xE7\xE3o" : void 0);
+  h += `<div class="placa" style="${pos(612, 7, 222, 376)}"></div>`;
+  h += `<div class="ficha" style="left:624px;top:14px;width:198px"><b class="titulo"><span id="nome-piloto">${PILOTOS[p].nome}</span> \xB7 <span id="nome-carro">${CARROS[c].nome}</span></b><br><span>${PILOTOS[p].quem} \xB7 carro ${ESTILOS[c]}</span></div>`;
+  h += `<div class="ficha caixa ${dupla ? "ativa" : ""}" id="vantagem" style="${pos(622, 58, 202, 48)}"><small class="ouro">${dupla ? "DUPLA CERTA" : "SEM B\xD4NUS DE DUPLA"}</small><br><span>${dupla ? DUPLAS[c].texto : `O carro de ${PILOTOS[p].nome} \xE9 o ${CARROS[p].nome}`}</span></div>`;
+  h += `<div class="ficha caixa" style="${pos(622, 111, 202, 48)}"><small class="ouro">HABILIDADE DO CARRO \xB7 em breve</small><br><span><b>${hab.nome}</b>: ${hab.faz}</span></div>`;
+  let total2 = 0;
+  BARRAS_DE_PONTOS.forEach((a, k) => {
+    const v = doPar(c, p, a), y = 163 + k * 16;
+    total2 += v;
+    h += `<span class="ficha" style="left:624px;top:${y}px">${NOMES_DAS_BARRAS[a]}</span><span class="barra" style="left:712px;top:${y + 3}px"><i style="width:${Math.max(6, Math.min(100, 50 + (v - 100) * 1.6))}%"></i></span><span class="ficha ${v > 100 ? "ouro" : v < 100 ? "menos" : ""}" data-barra="${a}" style="left:802px;top:${y}px">${v}</span>`;
+  });
+  h += `<span class="ficha ouro" style="left:624px;top:244px">Total</span><span class="ficha ouro" id="pontos" style="left:802px;top:244px">${total2}</span>`;
+  ["Equip. 1", "Equip. 2", "Pintura"].forEach((r, k) => {
+    h += `<span class="vaga" style="left:${622 + k * 69}px;top:260px">${icone("cadeado", 16, "claro")}${r}</span>`;
+  });
+  h += `<button id="pronto" class="vermelho" data-ir="${volta2}" style="${pos(622, 326, 202, 48)};font-size:18px">Pronto</button>`;
+  return { fundo: "garagem.jpg", escuro: "linear-gradient(rgba(10,6,8,.7),rgba(10,6,8,.7))", html: h };
+}
+function circuitosDaSala() {
+  const um = (f, i) => `<button class="cartao" data-circuito="${i}" aria-pressed="${!!f.existe}"${f.existe ? "" : " disabled"} style="${pos(266 + i % 3 * 191, 56 + Math.floor(i / 3) * 86, 185, 82)}"><img src="${A2}mapa${i}.jpg" alt=""><span><b>${f.nome}</b><small>${f.existe ? `Circuito de ${f.rival}` : "em constru\xE7\xE3o"}</small></span></button>`;
+  const prontos = FASES.filter((f) => f.existe).length;
+  return FASES.map(um).join("") + `<button class="cartao aleatorio" id="aleatorio" disabled style="${pos(648, 228, 185, 82)}"><span><b>Aleat\xF3rio</b><small>${prontos > 1 ? "" : "quando houver 2 circuitos"}</small></span></button>`;
+}
+var TELAS = { principal, historia, fase, drive, garagem };
+var IMAGENS = ["menu.jpg", "menu-vazio.jpg", "ilha.jpg", ...CARROS.map((_, i) => `carrinho${i}.webp`), ...PILOTOS.map((_, i) => `rosto${i}.jpg`)].map((n) => A2 + n);
+var PASTA = A2;
+
 // src/jogo.js
 var $2 = (id) => document.getElementById(id);
 var guardado = (k, d) => {
@@ -52454,6 +53356,14 @@ var guardar = (k, v) => {
 };
 var opcoes = { canhoto: false, linha: true, ...guardado("proto-opcoes", {}) };
 var escolha = { carro: 0, piloto: 0, ...guardado("proto-escolha", {}) };
+var nivel = guardado("proto-nivel", "normal");
+if (!NIVEIS_DE_JOGO[nivel]) nivel = "normal";
+var nivelDaSala = null;
+var vencidas = lerProgresso(guardado("proto-historia", {}));
+var tela = "principal";
+var voltaGaragem = "principal";
+var faseSel = 0;
+var faseCorrendo = null;
 var semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 var prontas = 0;
 var passoCarga = () => {
@@ -52481,14 +53391,7 @@ var cena = new Scene();
 var camera = new PerspectiveCamera(56, 2, 0.5, 1200);
 var cenario = criarPonte(cena, renderer, texturas, modelos.cabeca);
 var efeitos = criarEfeitos(cena, camera);
-var podio = new Group();
-podio.add(new Mesh(new CylinderGeometry(2.5, 2.8, 0.3, 32), new MeshBasicMaterial({ color: "#241619" })));
-var anel = new Mesh(new TorusGeometry(2.55, 0.09, 8, 40), new MeshBasicMaterial({ color: "#e0a92e" }));
-anel.rotation.x = Math.PI / 2;
-anel.position.y = 0.17;
-podio.add(anel);
-cena.add(podio);
-var nova = (grade2) => novaCorrida(escolha.carro === escolha.piloto ? escolha.carro : -1, grade2);
+var nova = (grade2) => novaCorrida(escolha.carro === escolha.piloto ? escolha.carro : -1, grade2, !grade2 && faseCorrendo ? { tipo: faseCorrendo.tipo } : null, grade2 ? nivelDaSala : nivel, escolha);
 var corrida = nova();
 var carro = null;
 var rivais = [];
@@ -52551,20 +53454,17 @@ var t = 0;
 var ultimoH = corrida.j.h;
 var tremor = 0;
 function desenhar(dt2, salto = false) {
+  if (estado === "menu") return;
   const j = corrida.j, correndo = estado === "correndo" || emCorrida && estado !== "contando";
   t += dt2;
-  const noMenu = estado === "menu", acabou = estado === "fim", abrindo = estado === "abertura";
-  const alturaPodio = noMenu ? 0.3 : 0;
-  carro.grupo.position.set(j.x, alturaPodio, j.z);
-  carro.grupo.rotation.y = noMenu ? j.h + t * 0.5 : j.h - j.drift * 0.13 + (j.rodando ? j.rodando * 16 : 0);
-  podio.visible = noMenu;
-  podio.position.set(j.x, 0.1, j.z);
+  const acabou = estado === "fim", abrindo = estado === "abertura";
+  carro.grupo.position.set(j.x, 0, j.z);
+  carro.grupo.rotation.y = j.h - j.drift * 0.13 + (j.rodando ? j.rodando * 16 : 0);
   const dirVista = dt2 ? Math.max(-1, Math.min(1, -volta(j.h - ultimoH) / dt2 / 1.6)) : 0;
   ultimoH = j.h;
-  animarCarro(carro, dt2, noMenu ? { t } : { v: acabou ? 0 : j.v, dir: acabou ? 0 : dirVista, drift: j.drift, turbo: acabou ? 0 : j.turbo, rodando: j.rodando, festa: acabou && posicao(corrida) <= 2, t });
+  animarCarro(carro, dt2, { v: acabou ? 0 : j.v, dir: acabou ? 0 : dirVista, drift: j.drift, turbo: acabou ? 0 : j.turbo, rodando: j.rodando, festa: acabou && posicao(corrida) <= 2, t });
   corrida.rivais.forEach((r, k) => {
     const m = rivais[k];
-    m.grupo.visible = !noMenu;
     m.grupo.position.set(r.x, 0, r.z);
     const giro = dt2 ? Math.max(-1, Math.min(1, -volta(r.h - (m.h ?? r.h)) / dt2 / 1.2)) : 0;
     m.h = r.h;
@@ -52586,32 +53486,33 @@ function desenhar(dt2, salto = false) {
     if (j.rodando) efeitos.fumaca(...traseira(Math.random() * 2 - 1), "#4a2a6a");
     if (j.turbo && Math.random() < 0.7) efeitos.fumaca(...traseira(0), "#ffb060");
   }
-  efeitos.atualizar(dt2, t, j, VMAX, opcoes.linha && !noMenu && !abrindo);
+  efeitos.atualizar(dt2, t, j, VMAX, opcoes.linha && !abrindo);
   const w = renderer.domElement.clientWidth || window.innerWidth, h = renderer.domElement.clientHeight || window.innerHeight;
   let foco = carro.grupo.position;
   if (abrindo) {
     if (camera.view?.enabled) camera.clearViewOffset();
     foco = filmar();
-  } else if (noMenu || acabou) {
-    const a = acabou ? t * 0.35 : j.h + 0.35;
+  } else if (acabou) {
+    const a = t * 0.35;
     camera.position.set(j.x + Math.sin(a) * 6.6, 2.7, j.z + Math.cos(a) * 6.6);
     camera.lookAt(j.x, 1.05, j.z);
     if (w >= h) camera.setViewOffset(w, h, w * 0.23, 0, w, h);
     else camera.setViewOffset(w, h, 0, h * 0.22, w, h);
     camera.fov = 46;
   } else {
+    const nv = nivelDe(corrida.nivel);
     if (camera.view?.enabled) {
       camera.clearViewOffset();
-      camera.fov = 56;
+      camera.fov = nv.campo;
     }
     const alvoAng = j.h + volta(j.va - j.h) * 0.65;
     angCam = salto ? alvoAng : angCam + volta(alvoAng - angCam) * Math.min(1, 7 * dt2);
     tremor = Math.max(0, tremor - dt2 * 3);
     const s = semMovimento ? 0 : tremor * 0.12;
-    camera.position.set(j.x - Math.sin(angCam) * 6.2 + (Math.random() - 0.5) * s, 2.9 + (Math.random() - 0.5) * s, j.z - Math.cos(angCam) * 6.2);
+    camera.position.set(j.x - Math.sin(angCam) * nv.distancia + (Math.random() - 0.5) * s, nv.altura + (Math.random() - 0.5) * s, j.z - Math.cos(angCam) * nv.distancia);
     camera.lookAt(j.x + Math.sin(angCam) * 9, 1, j.z + Math.cos(angCam) * 9);
     const ritmo = Math.min(1, Math.abs(j.v) / VMAX);
-    const fov2 = 56 + 18 * ritmo * ritmo + (j.turbo ? 9 * Math.min(1, j.turbo * 2) : 0);
+    const fov2 = nv.campo + nv.abertura * ritmo * ritmo + (j.turbo ? 9 * Math.min(1, j.turbo * 2) : 0);
     camera.fov += (fov2 - camera.fov) * Math.min(1, 6 * dt2);
   }
   camera.updateProjectionMatrix();
@@ -52676,7 +53577,7 @@ function comecarContagem() {
   estado = "contando";
   contagem = 3;
   entrada.toques = 0;
-  camera.fov = 56;
+  camera.fov = nivelDe(corrida.nivel).campo;
   angCam = corrida.j.h;
   mostrar(null);
   hud();
@@ -52806,11 +53707,102 @@ $2("largada").firstElementChild.innerHTML = Array.from({ length: BARRAS }, (_, i
   return `<path class="${meio2 > LARGADA.ate ? "vermelho" : meio2 > LARGADA.de ? "verde" : ""}" d="M${ponto(70)}L${ponto(77 + 19 * i / (BARRAS - 1))}"/>`;
 }).join("");
 var barras = [...$2("largada").querySelectorAll("path")];
-function mostrar(tela) {
-  if (tela === "menu" && sala) tela = "sala";
-  for (const id of ["menu", "pausa", "fim", "abertura", "sala"]) $2(id).hidden = id !== tela;
-  $2("controles").hidden = $2("hud").hidden = tela === "menu" || tela === "fim" || tela === "abertura" || tela === "sala";
+var naGaragemDaSala = () => tela === "garagem" && voltaGaragem === "sala";
+function sairDaGaragemDaSala() {
+  if (naGaragemDaSala()) tela = voltaGaragem = "principal";
 }
+function mostrar(qual) {
+  if (qual === "menu" && sala && !naGaragemDaSala()) qual = "sala";
+  for (const id of ["pausa", "fim", "abertura", "sala"]) $2(id).hidden = id !== qual;
+  $2("telas").hidden = qual !== "menu";
+  $2("ajustes").hidden = true;
+  $2("controles").hidden = $2("hud").hidden = qual === "menu" || qual === "fim" || qual === "abertura" || qual === "sala";
+  if (qual === "menu") pintar();
+}
+function pintar() {
+  const t2 = TELAS[tela]({ vencidas, escolha, nivel, faseSel, volta: voltaGaragem });
+  $2("telas").style.backgroundImage = `${t2.escuro},url(${PASTA}${t2.fundo})`;
+  $2("palco").innerHTML = t2.html;
+  if (tela === "garagem" || tela === "principal") porVitrine();
+}
+var vitrine = null;
+var arrasto = null;
+var ampliacao = () => Math.min(innerWidth / 844, innerHeight / 390);
+function porVitrine() {
+  const lugar2 = $2("vitrine");
+  try {
+    vitrine ??= criarVitrine(modelos);
+  } catch (erro) {
+    console.warn(erro);
+    if (tela === "principal") {
+      $2("palco").querySelector(".cenario").src = PASTA + "menu.jpg";
+      lugar2.remove();
+    } else lugar2.outerHTML = `<img class="sem3d" src="${PASTA}carrinho${escolha.carro}.webp" alt="">`;
+    return;
+  }
+  if (tela === "principal") vitrine.desfile();
+  else vitrine.escolher(escolha.carro, escolha.piloto);
+  lugar2.replaceWith(vitrine.canvas);
+  vitrine.quadro(0, ampliacao());
+}
+$2("palco").addEventListener("pointerdown", (e) => {
+  if (tela === "garagem" && !e.target.closest("button")) arrasto = { id: e.pointerId, x: e.clientX };
+});
+window.addEventListener("pointermove", (e) => {
+  if (arrasto?.id !== e.pointerId) return;
+  vitrine?.girar((e.clientX - arrasto.x) / ampliacao() * 0.012);
+  arrasto.x = e.clientX;
+});
+for (const tipo of ["pointerup", "pointercancel"]) window.addEventListener(tipo, (e) => {
+  if (arrasto?.id === e.pointerId) arrasto = null;
+});
+function ir(destino) {
+  if (destino === "ajustes") {
+    $2("ajustes").hidden = false;
+    return;
+  }
+  if (destino === "sala") {
+    sairDaGaragemDaSala();
+    mostrar("sala");
+    mostrarSala();
+    return;
+  }
+  if (destino === "garagem" && tela !== "garagem") voltaGaragem = tela;
+  if (destino === "fase" && !faseSel) faseSel = proxima(vencidas)?.n ?? 1;
+  tela = destino;
+  mostrar("menu");
+}
+var ajustarPalco = () => {
+  if (document.activeElement?.tagName === "INPUT") return;
+  for (const id of ["palco", "sala-palco"]) $2(id).style.setProperty("--k", ampliacao());
+};
+window.addEventListener("resize", ajustarPalco);
+ajustarPalco();
+for (const src of IMAGENS) new Image().src = src;
+$2("ajustes-voltar").onclick = () => {
+  $2("ajustes").hidden = true;
+};
+$2("palco").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.ir) ir(d.ir);
+  else if (d.fase) {
+    faseSel = +d.fase;
+    pintar();
+  } else if (d.piloto) {
+    escolha.piloto = +d.piloto;
+    aplicarEscolha();
+  } else if (d.carro) {
+    escolha.carro = +d.carro;
+    aplicarEscolha();
+  } else if (b.id === "amigos") {
+    mostrar("sala");
+    mostrarSala();
+    avisarSala("");
+  } else if (b.id === "correr") correr(null);
+  else if (b.id === "correr-fase") correr(FASES.find((f) => f.n === faseSel));
+});
 function aplicarOpcoes() {
   document.body.classList.toggle("canhoto", opcoes.canhoto);
   for (const b of document.querySelectorAll("[data-opcao]")) {
@@ -52824,26 +53816,26 @@ for (const b of document.querySelectorAll("[data-opcao]")) b.onclick = () => {
   opcoes[b.dataset.opcao] = !opcoes[b.dataset.opcao];
   aplicarOpcoes();
 };
+function mostrarNivel() {
+  const convidado = sala?.papel === "convidado";
+  for (const b of document.querySelectorAll("[data-nivel]")) {
+    b.setAttribute("aria-pressed", b.dataset.nivel === nivel);
+    b.disabled = convidado && b.closest("#sala") !== null;
+  }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest?.("[data-nivel]");
+  if (!b || b.disabled) return;
+  nivel = b.dataset.nivel;
+  guardar("proto-nivel", nivel);
+  mostrarNivel();
+});
 function aplicarEscolha() {
-  $2("nome-carro").textContent = CARROS[escolha.carro].nome;
-  $2("frase-carro").textContent = CARROS[escolha.carro].frase;
-  $2("nome-piloto").textContent = PILOTOS[escolha.piloto].nome;
-  $2("frase-piloto").textContent = PILOTOS[escolha.piloto].quem;
-  const dupla = escolha.carro === escolha.piloto;
-  $2("vantagem").textContent = dupla ? `\u2605 Dupla certa: ${DUPLAS[escolha.carro].texto}` : `Carro de ${PILOTOS[escolha.piloto].nome}: ${CARROS[escolha.piloto].nome}`;
-  $2("vantagem").classList.toggle("ativa", dupla);
-  for (const el of document.querySelectorAll(".nome-carro")) el.textContent = CARROS[escolha.carro].nome;
-  for (const el of document.querySelectorAll(".nome-piloto")) el.textContent = PILOTOS[escolha.piloto].nome;
   guardar("proto-escolha", escolha);
   montarCarros();
+  if (!$2("telas").hidden) pintar();
   sala?.escolher(meuPerfil());
 }
-for (const b of document.querySelectorAll("[data-troca]")) b.onclick = () => {
-  const [k, d] = b.dataset.troca.split(":");
-  escolha[k] = (escolha[k] + Number(d) + 4) % 4;
-  aplicarEscolha();
-  desenhar(0);
-};
 function largar() {
   const eu2 = grade?.find((g) => g.id === meuId);
   corrida = nova(eu2 && { vaga: eu2.vaga, outros: grade.filter((g) => g !== eu2).map((g) => ({ ...g, robo: g.robo && sala.papel === "dono" })) });
@@ -52853,7 +53845,7 @@ function largar() {
   entrada.toques = 0;
   contagem = 3;
   estado = "contando";
-  camera.fov = 56;
+  camera.fov = nivelDe(corrida.nivel).campo;
   angCam = ultimoH = corrida.j.h;
   mostrado = "";
   tempoFaixa = 0;
@@ -52872,11 +53864,11 @@ function pausar() {
   $2("recomecar").hidden = !!sala;
   $2("pausa-sair").hidden = !sala;
 }
-$2("correr").onclick = () => {
-  document.documentElement.requestFullscreen?.().then(() => screen.orientation?.lock?.("landscape")).catch(() => {
-  });
+function correr(fase2) {
+  faseCorrendo = fase2;
+  telaCheia();
   abrir();
-};
+}
 $2("engrenagem").onclick = pausar;
 $2("continuar").onclick = () => {
   estado = contagem > 0 ? "contando" : "correndo";
@@ -52886,6 +53878,9 @@ $2("recomecar").onclick = largar;
 $2("denovo").onclick = () => sala ? sala.voltar() : largar();
 $2("garagem").onclick = () => {
   if (sala) return sairDaSala();
+  tela = faseCorrendo ? "historia" : "drive";
+  faseSel = 0;
+  faseCorrendo = null;
   corrida = nova();
   estado = "menu";
   mostrar("menu");
@@ -52898,19 +53893,26 @@ var telaCheia = () => {
 var avisarSala = (texto) => {
   $2("sala-aviso").textContent = texto;
 };
+var listaDesenhada = "";
 function mostrarSala() {
   const dentro = !!sala;
   $2("sala-porta").hidden = dentro;
   $2("sala-dentro").hidden = !dentro;
-  $2("sala-sair").textContent = dentro ? "Sair da sala" : "Voltar";
+  $2("sala").classList.toggle("dentro", dentro);
+  $2("sala-sair").setAttribute("aria-label", dentro ? "Sair da sala" : "Voltar");
   if (!dentro) return;
   $2("sala-codigo").textContent = sala.codigo;
   const como = (x2) => {
     const l = sala.papel === "dono" ? sala.ligacao(x2.id) : x2.id === meuId ? sala.ligacao() : null;
-    return l ? ` \xB7 ${l.via === "ponte" ? "pela ponte" : "direto"}${l.atraso ? " " + l.atraso + " ms" : ""}` : "";
+    return l ? `${l.via === "ponte" ? " \xB7 ponte" : ""}${l.atraso ? " \xB7 " + l.atraso + " ms" : ""}` : "";
   };
-  $2("lista").innerHTML = lista.map((x2) => `<li class="${x2.id === meuId ? "eu" : ""}">${x2.nome || PILOTOS[x2.piloto].nome} \xB7 ${PILOTOS[x2.piloto].nome} no ${CARROS[x2.carro].nome}${x2.id === "dono" ? " \xB7 dono" : como(x2)}</li>`).join("");
+  const linhas2 = lista.map((x2) => `<li class="${x2.id === meuId ? "eu" : ""}"><img class="rosto-sala" src="${PASTA}rosto${x2.piloto}.jpg" alt=""><span><b>${x2.nome || PILOTOS[x2.piloto].nome}${x2.id === "dono" ? " \xB7 dono" : ""}</b><small>${PILOTOS[x2.piloto].nome} no ${CARROS[x2.carro].nome}${x2.id === "dono" ? "" : como(x2)}</small></span><img class="kart-sala" src="${PASTA}carrinho${x2.carro}.webp" alt=""></li>`).join("");
+  if (linhas2 !== listaDesenhada) $2("lista").innerHTML = listaDesenhada = linhas2;
+  $2("vaga-livre").hidden = lista.length > 3;
   $2("largar").hidden = sala.papel !== "dono";
+  $2("sala-niveis").hidden = sala.papel !== "dono";
+  $2("nivel-do-dono").hidden = sala.papel === "dono";
+  mostrarNivel();
   $2("espera").hidden = sala.papel === "dono";
 }
 var eventos = {
@@ -52921,9 +53923,12 @@ var eventos = {
     $2("espera").textContent = correndoLa ? "Tem corrida em andamento. Voc\xEA entra na pr\xF3xima." : "Esperando o dono da sala largar\u2026";
     if (sala) mostrarSala();
   },
-  largar(numero, nova_, eu2) {
+  largar(numero, nova_, eu2, nivelDele) {
+    sairDaGaragemDaSala();
+    faseCorrendo = null;
     meuId = eu2;
     grade = nova_;
+    nivelDaSala = nivelDele;
     emCorrida = true;
     trilhas = /* @__PURE__ */ new Map();
     ultimos = /* @__PURE__ */ new Map();
@@ -52952,6 +53957,7 @@ var eventos = {
     sairDaSala();
     estado = "menu";
     mostrar("sala");
+    mostrarSala();
     avisarSala(motivo);
   }
 };
@@ -52966,6 +53972,7 @@ function paraSala() {
   desenhar(0, true);
 }
 function sairDaSala() {
+  sairDaGaragemDaSala();
   sala?.sair();
   sala = null;
   lista = [];
@@ -53000,11 +54007,6 @@ async function ligar(fazer) {
 }
 var tentativa = 0;
 $2("apelido").value = guardado("proto-apelido", "");
-$2("amigos").onclick = () => {
-  mostrar("sala");
-  mostrarSala();
-  avisarSala("");
-};
 $2("criar").onclick = () => ligar(() => abrirSala(meuPerfil(), eventos));
 $2("entrar").onclick = () => {
   const codigo = limparCodigo($2("codigo").value);
@@ -53021,7 +54023,13 @@ $2("sala-sair").onclick = () => {
     mostrarSala();
   } else mostrar("menu");
 };
-$2("largar").onclick = () => sala?.largar();
+$2("largar").onclick = () => sala?.largar(nivel);
+$2("meu-carro").onclick = () => {
+  voltaGaragem = "sala";
+  tela = "garagem";
+  mostrar("menu");
+};
+$2("sala-mapas").innerHTML = circuitosDaSala();
 $2("convidar").onclick = async () => {
   const url = `${location.origin}${location.pathname}?sala=${sala.codigo}`;
   try {
@@ -53051,18 +54059,18 @@ function enviar(agora2) {
   ultimoEnvio = agora2;
   const meu = meuEstado(corrida);
   if (sala.papel !== "dono") return sala.estado(agora2, meu);
-  sala.mundo([["dono", "j", agora2, meu], ...corrida.rivais.flatMap((r) => !r.remoto ? [[r.id, "r", agora2, estadoDe(r)]] : ultimos.has(r.id) ? [[r.id, "j", ...ultimos.get(r.id)]] : [])]);
+  sala.mundo([["dono", "j", agora2, meu], ...corrida.rivais.flatMap((r) => !r.remoto ? [[r.id, "r", agora2, estadoDe(r, corrida.ritmo)]] : ultimos.has(r.id) ? [[r.id, "j", ...ultimos.get(r.id)]] : [])]);
 }
 $2("assim").onclick = () => document.body.classList.add("empe-ok");
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) pausar();
 });
-var xs = pontos.map((p) => p.x);
-var zs = pontos.map((p) => p.z);
+var xs = pontos2.map((p) => p.x);
+var zs = pontos2.map((p) => p.z);
 var caixa = { x: Math.min(...xs), z: Math.min(...zs), l: Math.max(...xs) - Math.min(...xs), a: Math.max(...zs) - Math.min(...zs) };
 var noMapa = (x2, z) => [caixa.l - (x2 - caixa.x), caixa.a - (z - caixa.z)];
 $2("mapa").setAttribute("viewBox", `-14 -14 ${caixa.l + 28} ${caixa.a + 28}`);
-$2("mapa").innerHTML = `<path d="M${pontos.filter((_, i) => i % 6 === 0).map((p) => noMapa(p.x, p.z).join(" ")).join("L")}Z" class="trilho"/><circle r="11"/><circle r="11"/><circle r="11"/><circle r="14" class="eu"/>`;
+$2("mapa").innerHTML = `<path d="M${pontos2.filter((_, i) => i % 6 === 0).map((p) => noMapa(p.x, p.z).join(" ")).join("L")}Z" class="trilho"/><circle r="11"/><circle r="11"/><circle r="11"/><circle r="14" class="eu"/>`;
 var AVISOS = { perfeita: "Largada perfeita!", queimou: "Queimou a largada!", turbo1: "Turbo!", turbo2: "Super turbo!", turbo3: "TURBO M\xC1XIMO!", especial: "ESPECIAL!", oleo: "\xD3leo!", volta: "Nova volta" };
 var ordemAntes = "";
 function classificacao() {
@@ -53080,7 +54088,7 @@ function hud() {
   }
   $2("volta").textContent = `VOLTA ${Math.max(1, Math.min(VOLTAS, j.voltaN))}/${VOLTAS}`;
   $2("relogio").textContent = tempo(corrida.t);
-  const kmh = Math.round(Math.abs(j.v) * 3.6);
+  const kmh = Math.round(Math.abs(j.v) * corrida.ritmo * 3.6);
   $2("veloc").textContent = kmh;
   $2("ponteiro").style.strokeDasharray = `${Math.min(1, kmh / 180) * 132} 200`;
   $2("barra").style.width = j.especial * 100 + "%";
@@ -53093,6 +54101,8 @@ function hud() {
   });
   $2("linhaperto").hidden = !(j.drift && j.perto);
   $2("brilho").style.opacity = j.turbo ? Math.min(1, j.turbo * 2) : 0;
+  const riscos = nivelDe(corrida.nivel).riscos / 100 * Math.max(0, Math.min(1, (j.v / VMAX - 0.55) / 0.45));
+  $2("riscos").style.opacity = estado === "correndo" ? riscos.toFixed(2) : 0;
   const pontosMapa = $2("mapa").querySelectorAll("circle");
   corrida.rivais.forEach((r, k) => {
     const [x3, y2] = noMapa(r.x, r.z);
@@ -53107,17 +54117,26 @@ function hud() {
 }
 function terminar() {
   estado = "fim";
-  const recorde = guardado("proto-recorde2", null);
+  const chave = corrida.nivel === "normal" ? "proto-recorde2" : "proto-recorde2-" + corrida.nivel;
+  const recorde = guardado(chave, null);
   const novo = recorde === null || corrida.fim < recorde;
-  if (novo) guardar("proto-recorde2", corrida.fim);
+  if (novo) guardar(chave, corrida.fim);
   $2("denovo").textContent = sala ? "Voltar \xE0 sala" : "Correr de novo";
   $2("denovo").hidden = sala?.papel === "convidado";
   $2("fim-espera").hidden = sala?.papel !== "convidado";
-  $2("garagem").textContent = sala ? "Sair da sala" : "Trocar de carro";
+  $2("garagem").textContent = sala ? "Sair da sala" : faseCorrendo ? "Voltar ao mapa" : "Trocar de carro";
   const lugarFinal = posicao(corrida), fim = corrida.fim;
-  $2("recorde").textContent = novo ? "Novo recorde neste aparelho" : `Recorde: ${tempo(recorde)}`;
+  const onde = nivelDe(corrida.nivel).nome;
+  $2("recorde").textContent = novo ? `Novo recorde no ${onde}` : `Recorde no ${onde}: ${tempo(recorde)}`;
   $2("placar").innerHTML = linhas(classificacao());
   $2("titulo-fim").textContent = lugarFinal === 1 ? "Vit\xF3ria" : "Chegada";
+  if (faseCorrendo) {
+    const passou = venceu(faseCorrendo, corrida, lugarFinal);
+    vencidas = registrar(vencidas, faseCorrendo, corrida, lugarFinal);
+    if (passou) guardar("proto-historia", vencidas);
+    $2("titulo-fim").textContent = passou ? "Fase vencida" : "Ainda n\xE3o";
+    $2("recorde").textContent = passou ? faseCorrendo.n < 8 ? `A fase ${faseCorrendo.n + 1} abriu.` : "Cap\xEDtulo completo!" : `Para passar: ${faseCorrendo.objetivo}`;
+  }
   let k = semMovimento ? 1 : 0;
   const contar = () => {
     $2("resultado").textContent = `${lugarFinal}\xBA lugar em ${tempo(fim * k)}`;
@@ -53194,6 +54213,7 @@ function quadro(agora2) {
     }
     if (estado !== "menu" && estado !== "abertura") hud();
     if (estado !== "pausa") desenhar(dt2);
+    if ((tela === "garagem" || tela === "principal") && !$2("telas").hidden) vitrine?.quadro(dt2, ampliacao(), !window.__jogo?.semDesenho);
     quadros++;
     soma += dt2;
     if (soma >= 2) {
@@ -53247,7 +54267,7 @@ window.__jogo = {
   avancar,
   hud,
   desenhar,
-  pontos,
+  pontos: pontos2,
   N,
   DS,
   mod,
@@ -53259,17 +54279,23 @@ window.__jogo = {
   },
   get carro() {
     return carro;
-  }
+  },
+  get vitrine() {
+    return vitrine;
+  },
+  numeros: [NUM_CARROS, NUM_CORREDORES]
 };
 aplicarOpcoes();
 aplicarEscolha();
+mostrarNivel();
 mostrar("menu");
 desenhar(0, true);
 $2("carregando").hidden = true;
 var convite = limparCodigo(new URLSearchParams(location.search).get("sala"));
 if (convite.length === 4) {
   $2("codigo").value = convite;
-  $2("amigos").click();
+  mostrar("sala");
+  mostrarSala();
   avisarSala("Convite recebido: escolha um apelido e toque em Entrar.");
 }
 requestAnimationFrame(quadro);
