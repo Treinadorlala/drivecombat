@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Drive Combat</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="ativos/app/aba-64.png">
+<link rel="apple-touch-icon" href="ativos/app/apple-180.png">
+<meta name="theme-color" content="#120c0e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Drive Combat">
 <meta name="claude:search" content="Jogo de corrida de kart em 3D para celular, em fase de amostra. A pessoa escolhe carro e corredor, dirige arrastando o polegar, faz drift para ganhar turbo, segue uma linha tracejada colorida e corre 3 voltas contra três rivais, numa ponte de madeira sobre um desfiladeiro, com portal de templo, pagodes e uma cabeça colossal de pedra. Antes da largada passa uma abertura mostrando a pista.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
@@ -181,6 +189,8 @@ ol li b{width:1em;color:#e0a92e}ol li i{width:.5em;height:1em;border-radius:2px}
 #sala-palco .aleatorio{background:rgba(124,15,22,.85)}#sala-palco .aleatorio>span{top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;padding:0 8px}#sala-palco .aleatorio b{font-size:16px}
 #sala-palco #sala-aviso{left:236px;top:12px;width:406px;text-align:center;color:#ffd45a;font-weight:700;background:rgba(18,12,14,.94);border:1px solid #e0a92e;border-radius:10px;padding:7px 10px}#sala-palco #sala-aviso:empty{display:none}
 #ajustes{z-index:6}#ajustes p{text-align:left}
+#como-instalar ol{text-align:left;margin:6px 0 6px 22px;line-height:1.5}#como-instalar p{font-size:.85em;opacity:.8}
+#como-instalar ol li{display:list-item;font:inherit;padding:0;background:none}
 #engrenagem{position:absolute;right:calc(var(--d) + 36*var(--u));top:calc(var(--t) + 2*var(--u));width:calc(12*var(--u));height:calc(12*var(--u));min-width:40px;min-height:40px;border-radius:50%;border:2px solid #e0a92e;background:rgba(36,22,25,.7);color:#f6ead0;font-size:calc(5*var(--u));pointer-events:auto}
 #fps{position:absolute;left:45%;bottom:2px;font:600 12px system-ui}
 .painel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,6,8,.55);z-index:5;padding:2vh 2vw}
@@ -274,6 +284,12 @@ summary{font:700 clamp(11px,3.2vh,14px) system-ui;cursor:pointer;padding:4px}
   <div class="som"><div class="volumes"><label>Música<input type="range" min="0" max="100" step="5" data-volume="musica" aria-label="Volume da música"><output></output></label><label>Efeitos<input type="range" min="0" max="100" step="5" data-volume="efeitos" aria-label="Volume dos efeitos"><output></output></label></div><button data-mudo><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="cx" d="M3 9h4l5-4v14l-5-4H3z"/><path class="ondas" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="xis" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span></span></button></div>
   <details open><summary>Como jogar</summary><p>Largada: na contagem, toque no ACELERA até as barrinhas chegarem no verde e mantenha ali até o JÁ. No verde você sai com turbo; antes dele ou no vermelho, queima a largada e sai mais devagar.</p><p>Arraste o polegar para dirigir. Na curva, deslize o outro polegar do ACELERA para o FREIO virando: o carro derrapa. Solte o FREIO para ganhar o turbo; frear de novo corta o turbo.</p><p>Linha verde: acelere. Amarela: alivie. Vermelha: entre no drift.</p></details>
   <button class="principal" id="ajustes-voltar">Voltar</button>
+</div></div>
+<div class="painel" id="como-instalar" style="z-index:7" hidden><div>
+  <h1>Instalar o jogo</h1>
+  <ol id="como-passos"></ol>
+  <p>Abriu pelo WhatsApp ou Instagram? Abra no navegador primeiro. Se já instalou, é só tocar no ícone Drive Combat.</p>
+  <button class="principal" id="como-instalar-ok">Entendi</button>
 </div></div>
 <div id="sala" hidden><div id="sala-palco">
   <div class="cab"><button class="redondo" id="sala-sair" aria-label="Voltar"><svg class="ic claro" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><div><h1>Com amigos</h1><span>Aqui tudo fica liberado</span></div></div>
@@ -39171,11 +39187,11 @@ function wrapPeerConnectionEvent(window2, eventNameToWrap, wrapper) {
   if (!window2.RTCPeerConnection) {
     return;
   }
-  const addEventListener = Object.getOwnPropertyDescriptor(
+  const addEventListener2 = Object.getOwnPropertyDescriptor(
     EventTarget.prototype,
     "addEventListener"
   );
-  if (!addEventListener.writable) {
+  if (!addEventListener2.writable) {
     log2("Unable to polyfill events");
     return;
   }
@@ -53697,6 +53713,7 @@ var ICONES = {
   amigos: '<circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 6"/>',
   chave: '<path d="M14 6a5 5 0 1 0 4 8l4 4-2 2-4-4a5 5 0 0 1-8-4l3 3 3-1 1-3z"/>',
   ajustes: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
+  baixar: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
   cadeado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   certo: '<path d="M4 12l5 5 11-11"/>'
 };
@@ -53715,10 +53732,10 @@ function vulto(fase2) {
   return `<svg width="100%" height="100%" viewBox="0 0 60 60" role="img" aria-label="${fase2.rival}, ainda n\xE3o desenhado"><rect width="60" height="60" fill="${cor}"/><path d="M8 60 Q10 40 30 38 Q50 40 52 60 Z" fill="#0b0608"/><path d="${cab}" fill="#0b0608"/><path d="M22 23l6 2-6 2zM38 23l-6 2 6 2z" fill="#ffd25a"/></svg>`;
 }
 var retrato = (fase2) => fase2.quem >= 0 ? `<img src="${A2}rosto${fase2.quem}.jpg" alt="${fase2.rival}">` : vulto(fase2);
-function principal({ vencidas: vencidas2 }) {
+function principal({ vencidas: vencidas2, instalar }) {
   const vez = proxima(vencidas2), placa2 = (id, ir2, x2, y, w, h, dentro, classe = "") => `<button id="${id}"${ir2 ? ` data-ir="${ir2}"` : ""} class="placa ${classe}" style="${pos(x2, y, w, h)}">${dentro}</button>`;
   const item = (id, ir2, y, ic2, rotulo, sub) => placa2(id, ir2, 560, y, 272, 60, `${icone(ic2, 28)}<span><b>${rotulo}</b><small>${sub}</small></span>`, "linha");
-  return { fundo: "menu-vazio.jpg", escuro: "linear-gradient(90deg,rgba(10,6,8,0) 52%,rgba(10,6,8,.88) 70%)", html: `<img class="cenario" src="${A2}menu-vazio.jpg" alt="" style="${pos(0, 0, 844, 390)}"><span id="vitrine"></span><span class="veu"></span><h1 class="marca" aria-label="Drive Combat">${logo_default}</h1>` + placa2("ir-historia", "historia", 560, 22, 272, 132, `<img src="${A2}ilha.jpg" alt=""><span><b>Hist\xF3ria</b><small>Cap\xEDtulo 1 \xB7 ${vez ? `fase ${vez.n} de 8` : "completo"}</small></span>`, "historia") + item("ir-drive", "drive", 164, "carro", "Modo Drive", "Os circuitos, do seu jeito") + item("amigos", "", 232, "amigos", "Com amigos", "Sala com tudo liberado") + placa2("ir-garagem", "garagem", 560, 302, 132, 52, `${icone("chave", 20)}<b>Garagem</b>`, "linha meia") + placa2("ir-ajustes", "ajustes", 700, 302, 132, 52, `${icone("ajustes", 20)}<b>Ajustes</b>`, "linha meia") };
+  return { fundo: "menu-vazio.jpg", escuro: "linear-gradient(90deg,rgba(10,6,8,0) 52%,rgba(10,6,8,.88) 70%)", html: `<img class="cenario" src="${A2}menu-vazio.jpg" alt="" style="${pos(0, 0, 844, 390)}"><span id="vitrine"></span><span class="veu"></span><h1 class="marca" aria-label="Drive Combat">${logo_default}</h1>` + (instalar ? placa2("instalar", "", 388, 12, 158, 44, `${icone("baixar", 20)}<b>Instalar jogo</b>`, "linha meia") : "") + placa2("ir-historia", "historia", 560, 22, 272, 132, `<img src="${A2}ilha.jpg" alt=""><span><b>Hist\xF3ria</b><small>Cap\xEDtulo 1 \xB7 ${vez ? `fase ${vez.n} de 8` : "completo"}</small></span>`, "historia") + item("ir-drive", "drive", 164, "carro", "Modo Drive", "Os circuitos, do seu jeito") + item("amigos", "", 232, "amigos", "Com amigos", "Sala com tudo liberado") + placa2("ir-garagem", "garagem", 560, 302, 132, 52, `${icone("chave", 20)}<b>Garagem</b>`, "linha meia") + placa2("ir-ajustes", "ajustes", 700, 302, 132, 52, `${icone("ajustes", 20)}<b>Ajustes</b>`, "linha meia") };
 }
 function historia({ vencidas: vencidas2, faseSel: faseSel2 }) {
   const feitas = Object.keys(vencidas2).length, vez = proxima(vencidas2);
@@ -53802,6 +53819,48 @@ function circuitosDaSala() {
 var TELAS = { principal, historia, fase, drive, garagem };
 var IMAGENS = ["menu.jpg", "menu-vazio.jpg", "ilha.jpg", ...CARROS.map((_, i) => `carrinho${i}.webp`), ...PILOTOS.map((_, i) => `rosto${i}.jpg`)].map((n) => A2 + n);
 var PASTA = A2;
+
+// src/app.js
+var NO_ENDERECO = ["treinadorlala.github.io", "localhost"].includes(location.hostname);
+function passos() {
+  const ua = navigator.userAgent;
+  if (/iphone|ipad|ipod/i.test(ua) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    return ["Abra este endere\xE7o no Safari.", "Toque em Compartilhar (o quadrado com a seta para cima).", "Toque em Adicionar \xE0 Tela de In\xEDcio e confirme."];
+  if (/android/i.test(ua))
+    return ["Abra este endere\xE7o no Chrome.", "Toque nos tr\xEAs pontinhos, no alto da tela.", "Toque em Instalar app (ou Adicionar \xE0 tela inicial) e confirme."];
+  return ["Abra este endere\xE7o no Chrome ou no Edge.", "Clique no \xEDcone de instalar, no fim da barra de endere\xE7o, ou procure Instalar no menu."];
+}
+function criarInstalador(aoMudar) {
+  let instalado = matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches || navigator.standalone === true;
+  let convite2 = null;
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    convite2 = e;
+  });
+  addEventListener("appinstalled", () => {
+    convite2 = null;
+    instalado = true;
+    aoMudar();
+  });
+  if (NO_ENDERECO && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch((erro) => console.warn(erro));
+  const ensinar = () => {
+    document.getElementById("como-passos").replaceChildren(...passos().map((texto) => Object.assign(document.createElement("li"), { textContent: texto })));
+    document.getElementById("como-instalar").hidden = false;
+  };
+  return {
+    pode: () => NO_ENDERECO && !instalado,
+    async instalar() {
+      if (!convite2) return ensinar();
+      const pedido = convite2;
+      convite2 = null;
+      try {
+        await pedido.prompt();
+      } catch {
+        ensinar();
+      }
+    }
+  };
+}
 
 // src/jogo.js
 var $2 = (id) => document.getElementById(id);
@@ -54186,8 +54245,9 @@ function mostrar(qual) {
   $2("controles").hidden = $2("hud").hidden = qual === "menu" || qual === "fim" || qual === "abertura" || qual === "sala";
   if (qual === "menu") pintar();
 }
+var instalador = criarInstalador(() => $2("instalar")?.remove());
 function pintar() {
-  const t2 = TELAS[tela]({ vencidas, escolha, nivel, faseSel, volta: voltaGaragem });
+  const t2 = TELAS[tela]({ vencidas, escolha, nivel, faseSel, volta: voltaGaragem, instalar: instalador.pode() });
   $2("telas").style.backgroundImage = `${t2.escuro},url(${PASTA}${t2.fundo})`;
   $2("palco").innerHTML = t2.html;
   if (tela === "garagem" || tela === "principal") porVitrine();
@@ -54249,6 +54309,9 @@ for (const src of IMAGENS) new Image().src = src;
 $2("ajustes-voltar").onclick = () => {
   $2("ajustes").hidden = true;
 };
+$2("como-instalar-ok").onclick = () => {
+  $2("como-instalar").hidden = true;
+};
 $2("palco").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || b.disabled) return;
@@ -54267,7 +54330,8 @@ $2("palco").addEventListener("click", (e) => {
     mostrar("sala");
     mostrarSala();
     avisarSala("");
-  } else if (b.id === "correr") correr(null);
+  } else if (b.id === "instalar") instalador.instalar();
+  else if (b.id === "correr") correr(null);
   else if (b.id === "correr-fase") correr(FASES.find((f) => f.n === faseSel));
 });
 function aplicarOpcoes() {
