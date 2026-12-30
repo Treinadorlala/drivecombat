@@ -37157,6 +37157,10 @@ var ROBOS = {
   // no Pico, cheio de curva fechada, eles fazem as curvas mais devagar (1 = igual aos outros)
 };
 var PROVAS = { tempo: 120, drift: 6e3, driftRaio: 70 };
+var MARCAS_DRIVE = {
+  tempo: { ponte: 106, pico: 133, vale: 107, pantano: 129, canion: 129, mosteiro: 133, poco: 139 },
+  drift: { ponte: 3e3, pico: 4700, mata: 5100, vale: 2800, pantano: 5600, canion: 4500, poco: 5200 }
+};
 var EQUIPAMENTOS = {
   direcao: [
     { id: "pneus", nome: "Pneus de Garra", faz: "o drift carrega o turbo mais r\xE1pido", drift: 1.18 },
@@ -40933,6 +40937,7 @@ function pedraEm(k, t2) {
 var pedraLado = (o, e) => Math.sign(o.lado || 1) * PISTA.pedraDe * (1 - 2 * e.u / PISTA.pedraRola);
 var naAgua = (i) => AGUAS.some((a) => i >= a.de && i < a.ate);
 var serraLado = (k, t2) => PISTA.serraDe * Math.sin(2 * Math.PI * (t2 + k * PISTA.serraDefasagem) / PISTA.serraCiclo);
+var marcaDe = (tipo, pista) => MARCAS_DRIVE[tipo]?.[pista] ?? PROVAS[tipo];
 var metaDe = (tipo, nivel2, base) => {
   const nv = nivelDe(nivel2);
   return (base ?? 0) * (tipo === "tempo" ? nv.relogio / 100 * 100 / nv.ritmo : tipo === "drift" ? nv.drift / 100 : 1);
@@ -62499,14 +62504,23 @@ var opcao = (classe, dado, i, nome, escolhido, livre, estilo, img) => `<button c
 var rostos = (x2, y, lado, vao, piloto, livre, colunas = PILOTOS.length) => PILOTOS.map((p, i) => opcao("rosto", "piloto", i, p.nome, i === piloto, livre(i), pos(x2 + i % colunas * (lado + vao), y + Math.floor(i / colunas) * (lado + vao), lado, lado), `rosto${i}.jpg`)).join("");
 var carrinhos = (x2, y, w, h, vao, carro2, livre) => CARROS.map((c, i) => opcao("carrinho", "carro", i, c.nome, i === carro2, livre(i), pos(x2 + i * (w + vao), y, w, h), `carrinho${i}.webp`)).join("");
 var trancado = (x2, y, w, h, raio, rotulo = "Trancado: ganhe na Hist\xF3ria") => `<span class="trancado" role="img" aria-label="${rotulo}" style="${pos(x2, y, w, h)};border-radius:${raio}">${icone("cadeado", 15, "claro")}</span>`;
-function drive({ escolha: escolha2, nivel: nivel2, pista, vencidas: vencidas2 }) {
+var TIPOS_DO_DRIVE = [["corrida", "Corrida"], ["tempo", "Rel\xF3gio"], ["eliminacao", "\xDAltimo sai"], ["drift", "Drift"], ["duelo", "Duelo"]];
+function sobreAProva(prova, pista, nivel2) {
+  const dono = FASES.find((f) => f.pista === pista).rival, meta = () => metaDe(prova, nivel2, marcaDe(prova, pista));
+  if (prova === "tempo") return `Ven\xE7a o tempo de ${dono}: ${minutos(meta())}`;
+  if (prova === "drift") return `Fa\xE7a ${Math.round(meta())} pontos de drift nas curvas`;
+  if (prova === "duelo") return `Um contra um com ${dono}`;
+  if (prova === "eliminacao") return "A cada volta os \xFAltimos saem";
+  return "Corredores e carros se ganham na Hist\xF3ria";
+}
+function drive({ escolha: escolha2, nivel: nivel2, pista, prova, vencidas: vencidas2 }) {
   const livre = (i) => aberto(i, vencidas2);
-  let h = cabecalho("Modo Drive", "Corredores e carros se ganham na Hist\xF3ria", "principal");
+  let h = cabecalho("Modo Drive", sobreAProva(prova, pista, nivel2), "principal");
   FASES.forEach((f, i) => {
     const pronto = !!f.existe;
     h += `<button class="cartao" data-mapa="${f.pista ?? ""}" aria-pressed="${pronto && f.pista === pista}"${pronto ? "" : " disabled"} style="${pos(12 + i % 4 * 206, 58 + Math.floor(i / 4) * 92, 201, 88)}"><img src="${A2}mapa${i}.jpg" alt=""><span><b>${f.nome}</b><small>${pronto ? `Circuito de ${f.rival}` : "em constru\xE7\xE3o"}</small></span></button>`;
   });
-  h += `<div class="fila" style="${pos(12, 242, 488, 44)};font-size:12px">${["Corrida", "Rel\xF3gio", "\xDAltimo sai", "Drift", "Duelo"].map((m, i) => `<button class="chip" aria-pressed="${!i}"${i ? ' disabled title="em breve"' : ""}>${m}</button>`).join("")}</div>`;
+  h += `<div class="fila" role="group" aria-label="Prova" style="${pos(12, 242, 488, 44)};font-size:12px">${TIPOS_DO_DRIVE.map(([id, nome]) => `<button class="chip" data-prova="${id}" aria-pressed="${id === prova}">${nome}</button>`).join("")}</div>`;
   h += niveis(512, 242, 320, 44, nivel2, 12) + rostos(12, 290, 44, 2, escolha2.piloto, livre);
   h += carrinhos(12, 338, 52, 45, 3, escolha2.carro, livre);
   h += `<button id="correr" class="vermelho" style="${pos(540, 290, 292, 93)};font-size:24px">Correr</button>`;
@@ -62649,6 +62663,9 @@ var pistaDrive = guardado("proto-pista", "ponte");
 if (!Object.hasOwn(TRACADOS, pistaDrive)) pistaDrive = "ponte";
 var escolhaDaSala = pistaDrive;
 var pistaDaLargada = "ponte";
+var TIPOS_DO_DRIVE2 = ["corrida", "tempo", "eliminacao", "drift", "duelo"];
+var provaDrive = guardado("proto-prova", "corrida");
+if (!TIPOS_DO_DRIVE2.includes(provaDrive)) provaDrive = "corrida";
 var semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 var prontas2 = 0;
 var passoCarga = () => {
@@ -62698,7 +62715,8 @@ var nova = (grade2) => {
   const pista = pistaDaVez(grade2);
   prepararPista(pista);
   const abertos = grade2 ? TODOS : libera(), quem = { ...escolha, equip: equipBoa(escolha.equip, abertos), liberados: abertos };
-  return novaCorrida(escolha.carro === escolha.piloto ? escolha.carro : -1, grade2, !grade2 && faseCorrendo ? { tipo: faseCorrendo.tipo, meta: PROVAS[faseCorrendo.tipo] } : null, grade2 ? nivelDaSala : nivel, quem, pista);
+  const tipo = grade2 ? null : faseCorrendo?.tipo ?? (provaDrive === "corrida" ? null : provaDrive);
+  return novaCorrida(escolha.carro === escolha.piloto ? escolha.carro : -1, grade2, tipo ? { tipo, meta: marcaDe(tipo, pista) } : null, grade2 ? nivelDaSala : nivel, quem, pista);
 };
 var corrida = nova();
 var carro = null;
@@ -62829,7 +62847,7 @@ function desenhar(dt2, salto = false) {
   carro.grupo.rotation.y = j.h - j.drift * 0.13 + (j.rodando ? j.rodando * 16 : 0);
   const dirVista = dt2 ? Math.max(-1, Math.min(1, -volta(j.h - ultimoH) / dt2 / 1.6)) : 0;
   ultimoH = j.h;
-  animarCarro(carro, dt2, { v: acabou ? 0 : j.v, dir: acabou ? 0 : dirVista, drift: j.drift, turbo: acabou ? 0 : j.turbo, rodando: j.rodando, festa: acabou && (corrida.tipo === "tempo" || corrida.tipo === "drift" ? venceu(faseCorrendo ?? FASES[2], corrida, 1) : posicao(corrida) <= bomLugar()), agua: naAgua(j.i), t });
+  animarCarro(carro, dt2, { v: acabou ? 0 : j.v, dir: acabou ? 0 : dirVista, drift: j.drift, turbo: acabou ? 0 : j.turbo, rodando: j.rodando, festa: acabou && (corrida.tipo === "tempo" || corrida.tipo === "drift" ? venceu(corrida, corrida, 1) : posicao(corrida) <= bomLugar()), agua: naAgua(j.i), t });
   corrida.rivais.forEach((r, k) => {
     const m = rivais[k];
     m.grupo.visible = !r.fora;
@@ -62935,7 +62953,8 @@ function roteiro() {
   const j = corrida.j, f = [Math.sin(j.h), Math.cos(j.h)];
   const doCarro = (frente, lado, y) => new Vector3(j.x + f[0] * frente - f[1] * lado, y, j.z + f[1] * frente + f[0] * lado);
   return [
-    ...cenario.roteiro(!grade && corrida.tipo === "eliminacao" ? SAEM.length : VOLTAS, 1 + corrida.rivais.length),
+    // sozinho contra a marca, a abertura não fala em "1 corredores"
+    ...cenario.roteiro(!grade && corrida.tipo === "eliminacao" ? SAEM.length : VOLTAS, 1 + corrida.rivais.length).map((c) => ({ ...c, sub: c.sub.replace(/\b1 corredores\b/, "sozinho") })),
     { dura: 2.6, de: doCarro(5.5, 3.6, 1.6), ate: doCarro(-6.2, 0, 2.9), olha: doCarro(0, 0, 1.2), olha2: doCarro(9, 0, 1), fov: 52, meio: doCarro(0, 7, 2.4), titulo: `${carro.nome} \xB7 ${CARROS[escolha.carro].nome}`, sub: "na linha de largada" }
   ];
 }
@@ -63155,7 +63174,7 @@ function mostrar(qual) {
 }
 var instalador = criarInstalador(() => $2("instalar")?.remove());
 function pintar() {
-  const t2 = TELAS[tela]({ vencidas, escolha, nivel, faseSel, volta: voltaGaragem, instalar: instalador.pode(), pista: pistaDrive, libera: libera(), familia });
+  const t2 = TELAS[tela]({ vencidas, escolha, nivel, faseSel, volta: voltaGaragem, instalar: instalador.pode(), pista: pistaDrive, prova: provaDrive, libera: libera(), familia });
   $2("telas").style.backgroundImage = `${t2.escuro},url(${PASTA}${t2.fundo})`;
   $2("palco").innerHTML = t2.html;
   if (tela === "garagem" || tela === "principal") porVitrine();
@@ -63252,6 +63271,11 @@ $2("palco").addEventListener("click", (e) => {
     guardar("proto-pista", pistaDrive);
     corrida = nova();
     pintar();
+  } else if (d.prova) {
+    provaDrive = d.prova;
+    guardar("proto-prova", provaDrive);
+    corrida = nova();
+    pintar();
   } else if (b.id === "correr") correr(null);
   else if (b.id === "correr-fase") correr(FASES.find((f) => f.n === faseSel));
 });
@@ -63308,7 +63332,7 @@ document.addEventListener("click", (e) => {
   nivel = b.dataset.nivel;
   guardar("proto-nivel", nivel);
   mostrarNivel();
-  if (tela === "fase" && !$2("telas").hidden) pintar();
+  if ((tela === "fase" || tela === "drive") && !$2("telas").hidden) pintar();
 });
 function aplicarEscolha() {
   guardar("proto-escolha", escolha);
@@ -63729,7 +63753,8 @@ function terminar() {
   const onde = nivelDe(corrida.nivel).nome;
   $2("recorde").textContent = novo ? `Novo recorde no ${onde}` : recorde === null ? "" : `Recorde no ${onde}: ${soDrift() ? pontosDe(recorde) : tempo(recorde)}`;
   $2("placar").innerHTML = linhas(contraRelogio() ? placarDoRelogio() : soDrift() ? placarDoDrift() : classificacao());
-  $2("titulo-fim").textContent = lugarFinal === 1 ? "Vit\xF3ria" : "Chegada";
+  const sozinho = contraRelogio() || soDrift(), ganhou = sozinho ? venceu(corrida, corrida, 1) : lugarFinal === 1;
+  $2("titulo-fim").textContent = ganhou ? "Vit\xF3ria" : sozinho ? "Ainda n\xE3o" : corrida.eliminado ? "Eliminado" : "Chegada";
   if (faseCorrendo) {
     const passou = venceu(faseCorrendo, corrida, lugarFinal);
     vencidas = registrar(vencidas, faseCorrendo, corrida, lugarFinal);
@@ -63750,7 +63775,7 @@ function terminar() {
       requestAnimationFrame(contar);
     }
   };
-  som.efeito((faseCorrendo ? venceu(faseCorrendo, corrida, lugarFinal) : lugarFinal === 1) ? "vitoria" : "derrota");
+  som.efeito((faseCorrendo ? venceu(faseCorrendo, corrida, lugarFinal) : ganhou) ? "vitoria" : "derrota");
   const placarFinal = () => {
     contar();
     mostrar("fim");
