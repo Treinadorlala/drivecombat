@@ -363,7 +363,7 @@ summary{font:700 clamp(11px,3.2vh,14px) system-ui;cursor:pointer;padding:4px}
     <p class="meio" id="nivel-do-dono" style="left:12px;top:302px;width:242px">O dono escolhe a dificuldade</p>
     <button class="chip solto" id="convidar" style="left:12px;top:340px;width:242px;height:42px">Mandar convite</button>
     <div id="sala-mapas"></div>
-    <div class="fila" role="group" aria-label="Modo" style="left:266px;top:324px;width:340px;height:50px;font-size:12px"><button class="chip" aria-pressed="true">Corrida</button><button class="chip" disabled title="em breve">Último sai</button><button class="chip" disabled title="em breve">Drift</button></div>
+    <div class="fila" id="sala-modos" role="group" aria-label="Modo" style="left:266px;top:324px;width:346px;height:50px;font-size:10px"><button class="chip" data-modo="corrida" aria-pressed="true" disabled>Corrida</button><button class="chip" data-modo="tempo" aria-pressed="false" disabled>Relógio</button><button class="chip" data-modo="eliminacao" aria-pressed="false" disabled>Último sai</button><button class="chip" data-modo="drift" aria-pressed="false" disabled>Drift</button><button class="chip" data-modo="duelo" aria-pressed="false" disabled>Duelo</button></div>
     <button class="vermelho" id="largar" style="left:618px;top:320px;width:214px;height:56px;font-size:24px">Largar</button>
     <p class="meio" id="espera" style="left:618px;top:326px;width:214px" hidden></p>
   </div>
@@ -41020,7 +41020,8 @@ function novaCorrida(dupla = -1, grade2 = null, desafio = null, nivel2 = "normal
     lentoF: 0,
     empurra: 0,
     mira: -1,
-    mirando: 0
+    mirando: 0,
+    pontos: 0
   });
   const rivais2 = grade2 ? grade2.outros.map((o, k) => ({ ...robo(...VAGAS[o.vaga], ROBOS.maximas[k]), id: o.id, vaga: o.vaga, prog: VAGAS[o.vaga][0], remoto: !o.robo, carro: o.carro, at: atributos(o.carro, o.piloto) })) : GRID.map(([lado, frente], k) => {
     const chefe = desafio?.tipo === "chefe", dono = chefe ? CHEFE : donoDaPista(pistaAtual);
@@ -41030,11 +41031,14 @@ function novaCorrida(dupla = -1, grade2 = null, desafio = null, nivel2 = "normal
   if (desafio?.tipo === "eliminacao") rivais2.forEach((r) => {
     r.vmax *= ROBOS.ultimoSai;
   });
-  if (desafio?.tipo === "duelo") {
+  if (desafio?.tipo === "duelo" && grade2) rivais2.forEach((r) => {
+    r.vmax = ROBOS.duelo;
+  });
+  if (desafio?.tipo === "duelo" && !grade2) {
     const dono = donoDaPista(pistaAtual);
     rivais2.splice(0, rivais2.length, { ...robo(-10, -2.5, ROBOS.duelo), vaga: 1, prog: -10, carro: dono, piloto: dono, at: atributos(dono, dono) });
   }
-  if (desafio?.tipo === "tempo" || desafio?.tipo === "drift") rivais2.length = 0;
+  if (!grade2 && (desafio?.tipo === "tempo" || desafio?.tipo === "drift")) rivais2.length = 0;
   rivais2.forEach(posRival);
   rivais2.forEach((r, k) => {
     Object.assign(r, doInicio(!quem.equip ? null : grade2 ? equipBoa(grade2.outros[k].equip) : equipDoRobo(k, quem.liberados ?? TODOS)));
@@ -41064,7 +41068,11 @@ function novaCorrida(dupla = -1, grade2 = null, desafio = null, nivel2 = "normal
     pontos: 0,
     eliminadas: 0,
     eliminado: false,
-    estourou: false
+    estourou: false,
+    // na sala: o lugar de cada vaga no último sai (0 = ainda correndo). seguidor: quem só obedece ao dono
+    grupo: !!grade2,
+    seguidor: false,
+    lugares: [0, 0, 0, 0, 0, 0, 0, 0]
   };
 }
 var suave = (a, b, c, d, f) => b + 0.5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a)));
@@ -41075,10 +41083,10 @@ function posRival(r) {
   r.h = volta(b.ang + volta(c.ang - b.ang) * f);
   r.i = mod(k);
 }
-var estadoDe = (r, ritmo = 1) => [r.x, r.z, r.h, r.v * ritmo, r.s, 0, r.turbo, r.rodando, r.fim, r.hab, r.mira, r.atq, r.miraA, r.def, r.refl];
-var meuEstado = (c) => [c.j.x, c.j.z, c.j.h, c.j.v * c.ritmo, total(c.j), c.j.drift, c.j.turbo, c.j.rodando, c.fim || 0, c.j.hab, c.j.mira, c.j.atq, c.j.miraA, c.j.def, c.j.refl];
+var estadoDe = (r, ritmo = 1) => [r.x, r.z, r.h, r.v * ritmo, r.s, 0, r.turbo, r.rodando, r.fim, r.hab, r.mira, r.atq, r.miraA, r.def, r.refl, r.pontos ?? 0, 0];
+var meuEstado = (c) => [c.j.x, c.j.z, c.j.h, c.j.v * c.ritmo, total(c.j), c.j.drift, c.j.turbo, c.j.rodando, c.fim || 0, c.j.hab, c.j.mira, c.j.atq, c.j.miraA, c.j.def, c.j.refl, c.pontos, codigoDosLugares(c.lugares)];
 function receber(r, e) {
-  [r.x, r.z, r.h, r.v, r.s, r.drift, r.turbo, r.rodando, r.fim, r.hab, r.mira, r.atq, r.miraA, r.def, r.refl] = e;
+  [r.x, r.z, r.h, r.v, r.s, r.drift, r.turbo, r.rodando, r.fim, r.hab, r.mira, r.atq, r.miraA, r.def, r.refl, r.pontos] = e;
   r.i = mod(Math.floor(r.s / DS));
 }
 function virarRobo(r) {
@@ -41111,7 +41119,7 @@ var total = (j) => {
   const q = pontos2[j.i];
   return (j.voltaN - 1) * COMPRIMENTO + j.i * DS + (j.x - q.x) * q.tx + (j.z - q.z) * q.tz;
 };
-var posicao = (c) => c.eliminado ? c.lugarSaida : 1 + c.rivais.filter((r) => r.fim ? !c.fim || r.fim < c.fim : !c.fim && r.s > total(c.j)).length;
+var posicao = (c) => c.lugares[c.j.vaga] || (c.eliminado ? c.lugarSaida : c.tipo === "drift" ? 1 + c.rivais.filter((r) => r.pontos > c.pontos).length : 1 + c.rivais.filter((r) => r.fim ? !c.fim || r.fim < c.fim : !c.fim && r.s > total(c.j)).length);
 function soltarTurbo(c, nivel2) {
   const [dur, mult] = TURBOS[nivel2];
   if (!dur) return;
@@ -41644,7 +41652,7 @@ function passo(c, e, real) {
     j.ameaca = ameaca;
     if (ameaca) c.eventos.push(ameaca === "mira" ? "na_mira" : "tornado_vindo");
   }
-  if (c.tipo === "eliminacao") eliminar(c);
+  if (c.tipo === "eliminacao") (c.grupo ? eliminarNaSala : eliminar)(c);
   if (c.tipo === "drift" && !c.bateu && c.meta && c.pontos >= c.meta) {
     c.bateu = true;
     c.eventos.push("meta");
@@ -41654,6 +41662,53 @@ function passo(c, e, real) {
     c.fim = c.t;
     j.drift = 0;
   }
+}
+var codigoDosLugares = (lugares) => lugares.reduce((s, l, vaga) => s + l * 9 ** vaga, 0);
+var lugaresDoCodigo = (n) => Array.from({ length: 8 }, (_, vaga) => Math.floor(n / 9 ** vaga) % 9);
+function voltaDoLugar(lugar2, total2) {
+  for (let k = 0, restam = total2; k < SAEM.length; restam -= SAEM[k++]) if (lugar2 > restam - SAEM[k]) return k + 1;
+  return 0;
+}
+function aplicarLugares(c, lugares) {
+  const todos = 1 + c.rivais.length;
+  lugares.forEach((lugar2, vaga) => {
+    if (!lugar2 || c.lugares[vaga]) return;
+    c.lugares[vaga] = lugar2;
+    const volta2 = voltaDoLugar(lugar2, todos), k = c.rivais.findIndex((r) => r.vaga === vaga);
+    if (k >= 0) {
+      const r = c.rivais[k];
+      if (volta2) {
+        r.fora = true;
+        r.saiuNa = volta2;
+        c.eventos.push("saiu" + k);
+      } else r.fim ||= c.t;
+    } else if (vaga === c.j.vaga) {
+      if (volta2) {
+        c.eliminado = true;
+        c.lugarSaida = lugar2;
+        c.saiuNa = volta2;
+        c.eventos.push("eliminado");
+      }
+      c.fim ||= c.t;
+      c.j.drift = 0;
+    }
+  });
+  const fora = c.lugares.filter((l, vaga) => l && voltaDoLugar(l, todos)).length;
+  c.eliminadas = SAEM.reduce((n, _, k) => fora >= SAEM.slice(0, k + 1).reduce((a, b) => a + b, 0) ? k + 1 : n, 0);
+}
+function eliminarNaSala(c) {
+  if (c.seguidor || c.eliminadas >= SAEM.length) return;
+  const volta2 = c.eliminadas + 1, quantos = SAEM[c.eliminadas];
+  const correm = [{ vaga: c.j.vaga, feito: c.j.voltaN > volta2, s: total(c.j) }, ...c.rivais.map((r) => ({ vaga: r.vaga, feito: r.s >= volta2 * COMPRIMENTO, s: r.s }))].filter((x2) => !c.lugares[x2.vaga]);
+  if (correm.filter((x2) => x2.feito).length < correm.length - quantos) return;
+  const ordem = correm.sort((a, b) => a.feito - b.feito || a.s - b.s), lugares = [0, 0, 0, 0, 0, 0, 0, 0];
+  ordem.slice(0, quantos).forEach((x2, k) => {
+    lugares[x2.vaga] = correm.length - k;
+  });
+  if (volta2 === SAEM.length) ordem.slice(quantos).reverse().forEach((x2, k) => {
+    lugares[x2.vaga] = k + 1;
+  });
+  aplicarLugares(c, lugares);
 }
 function eliminar(c) {
   if (c.eliminado || c.eliminadas >= SAEM.length) return;
@@ -62058,7 +62113,9 @@ var limparCodigo = (t2) => String(t2 ?? "").toUpperCase().replace(/[^A-Z]/g, "")
 var limparNome = (t2) => String(t2 ?? "").replace(/[<>&"'`]/g, "").trim().slice(0, 12);
 var indice = (n) => Number.isInteger(n) && n >= 0 && n < NUM_CARROS.length ? n : 0;
 var perfil = (d) => ({ nome: limparNome(d.nome), carro: indice(d.carro), piloto: indice(d.piloto), equip: equipBoa(d.equip) });
-var valida = (e) => Array.isArray(e) && e.length === 15 && e.every(Number.isFinite);
+var valida = (e) => Array.isArray(e) && e.length === 17 && e.every(Number.isFinite);
+var MODOS = ["corrida", "tempo", "eliminacao", "drift", "duelo"];
+var modoBom = (m) => MODOS.includes(m) ? m : "corrida";
 var agora = () => performance.now() / 1e3;
 var nada = () => {
 };
@@ -62077,9 +62134,14 @@ function meuAparelho() {
     return novo();
   }
 }
-function montarGrade(jogadores) {
+function montarGrade(jogadores, modo = "corrida", pista = PISTAS[0]) {
   const grade2 = jogadores.slice(0, 4).map((j, vaga) => ({ ...j, vaga, robo: false })), todos = [0, 1, 2, 3, 4, 5, 6, 7];
-  for (let vaga = grade2.length; vaga < 8; vaga++) {
+  if (modo === "duelo" && grade2.length === 1) {
+    const dono = FASES.find((f) => f.pista === pista).quem;
+    grade2.push({ id: "robo1", nome: "", carro: dono, piloto: dono, equip: equipDoRobo(2), vaga: 1, robo: true });
+  }
+  const cheia = modo === "corrida" || modo === "eliminacao";
+  for (let vaga = grade2.length; cheia && vaga < 8; vaga++) {
     const carro2 = todos.find((c) => !grade2.some((g) => g.carro === c)) ?? vaga;
     const piloto = !grade2.some((g) => g.piloto === carro2) ? carro2 : todos.find((p) => !grade2.some((g) => g.piloto === p)) ?? vaga;
     grade2.push({ id: "robo" + vaga, nome: "", carro: carro2, piloto, equip: equipDoRobo(vaga * 3 - 1), vaga, robo: true });
@@ -62087,7 +62149,7 @@ function montarGrade(jogadores) {
   return grade2;
 }
 async function abrirSala(meu, ev) {
-  let eu2 = perfil(meu), codigo, servico, contador = 0, numero = 0, aviso2 = 0, emCorrida2 = false, fechada = false, naGrade = /* @__PURE__ */ new Set(), pista = PISTAS[0];
+  let eu2 = perfil(meu), codigo, servico, contador = 0, numero = 0, aviso2 = 0, emCorrida2 = false, fechada = false, naGrade = /* @__PURE__ */ new Set(), pista = PISTAS[0], modo = "corrida";
   const ligados = /* @__PURE__ */ new Map();
   const lugares = /* @__PURE__ */ new Map();
   for (let tentativa2 = 0; !servico; tentativa2++) {
@@ -62101,7 +62163,7 @@ async function abrirSala(meu, ev) {
   const jogadores = () => [{ id: "dono", ...eu2 }, ...[...ligados].map(([id, l]) => ({ id, ...l.perfil, ...l.c ? {} : { fora: true } }))];
   function avisar() {
     const lista2 = jogadores();
-    for (const [id, l] of ligados) l.c?.enviar({ t: "sala", voce: id, jogadores: lista2, emCorrida: emCorrida2, n: numero, pista });
+    for (const [id, l] of ligados) l.c?.enviar({ t: "sala", voce: id, jogadores: lista2, emCorrida: emCorrida2, n: numero, pista, modo });
     ev.lista(lista2, "dono", emCorrida2);
   }
   function mandar(l, m) {
@@ -62185,14 +62247,18 @@ async function abrirSala(meu, ev) {
       pista = escolhaBoa(p);
       avisar();
     },
-    largar(nivel2 = "normal", onde = PISTAS[0]) {
-      const daCorrida = pistaBoa(onde);
+    modo(m) {
+      modo = modoBom(m);
+      avisar();
+    },
+    largar(nivel2 = "normal", onde = PISTAS[0], como = "corrida") {
+      const daCorrida = pistaBoa(onde), tipo = modoBom(como);
       numero++;
       emCorrida2 = true;
-      const grade2 = montarGrade(jogadores().filter((j) => !j.fora));
+      const grade2 = montarGrade(jogadores().filter((j) => !j.fora), tipo, daCorrida);
       naGrade = new Set(grade2.filter((g) => !g.robo).map((g) => g.id));
-      for (const [, l] of ligados) if (l.c) mandar(l, { t: "largar", n: numero, grade: grade2, nivel: nivel2, pista: daCorrida });
-      ev.largar(numero, grade2, "dono", nivel2, daCorrida);
+      for (const [, l] of ligados) if (l.c) mandar(l, { t: "largar", n: numero, grade: grade2, nivel: nivel2, pista: daCorrida, modo: tipo });
+      ev.largar(numero, grade2, "dono", nivel2, daCorrida, tipo);
     },
     // entradas: [id, origem, tm, estado]. Cada convidado no seu ritmo: um lento não atrasa os outros
     mundo(entradas) {
@@ -62295,6 +62361,7 @@ function entrarSala(codigo, meu, ev) {
           ev.reconectando(false);
         }
         api.pista = escolhaBoa(d.pista);
+        api.modo = modoBom(d.modo);
         ev.lista(d.jogadores.slice(0, 4).map((j) => ({ id: String(j.id), ...perfil(j), fora: !!j.fora })), meuId2, !!d.emCorrida);
         if (correndo && (!d.emCorrida || d.n !== numero)) {
           correndo = false;
@@ -62305,14 +62372,14 @@ function entrarSala(codigo, meu, ev) {
           ok(api);
         }
       } else if (!meuId2) return;
-      else if (d.t === "largar" && Array.isArray(d.grade) && d.grade.length === 8) {
+      else if (d.t === "largar" && Array.isArray(d.grade) && d.grade.length >= 1 && d.grade.length <= 8) {
         c.enviar({ t: "ok", k: d.k });
         if (!(d.k > feito)) return;
         feito = d.k;
         numero = d.n;
         correndo = true;
         const nivel2 = ["facil", "normal", "dificil"].includes(d.nivel) ? d.nivel : "normal";
-        ev.largar(numero, d.grade.map((g, vaga) => ({ id: String(g.id), ...perfil(g), vaga, robo: !!g.robo })), meuId2, nivel2, pistaBoa(d.pista));
+        ev.largar(numero, d.grade.map((g, vaga) => ({ id: String(g.id), ...perfil(g), vaga, robo: !!g.robo })), meuId2, nivel2, pistaBoa(d.pista), modoBom(d.modo));
       } else if (d.t === "voltar") {
         c.enviar({ t: "ok", k: d.k });
         if (!(d.k > feito)) return;
@@ -62663,6 +62730,8 @@ var pistaDrive = guardado("proto-pista", "ponte");
 if (!Object.hasOwn(TRACADOS, pistaDrive)) pistaDrive = "ponte";
 var escolhaDaSala = pistaDrive;
 var pistaDaLargada = "ponte";
+var modoDaSala = "corrida";
+var modoDaLargada = "corrida";
 var TIPOS_DO_DRIVE2 = ["corrida", "tempo", "eliminacao", "drift", "duelo"];
 var provaDrive = guardado("proto-prova", "corrida");
 if (!TIPOS_DO_DRIVE2.includes(provaDrive)) provaDrive = "corrida";
@@ -62708,14 +62777,14 @@ function prepararPista(id) {
   efeitos.montar();
   desenharMinimapa();
 }
-var quantosCorrem = () => corrida.tipo === "duelo" ? 2 : 8;
+var quantosCorrem = () => 1 + corrida.rivais.length;
 var bomLugar = () => corrida.tipo === "duelo" ? 1 : 3;
 var pistaDaVez = (grade2) => grade2 ? pistaDaLargada : faseCorrendo ? faseCorrendo.pista : pistaDrive;
 var nova = (grade2) => {
   const pista = pistaDaVez(grade2);
   prepararPista(pista);
   const abertos = grade2 ? TODOS : libera(), quem = { ...escolha, equip: equipBoa(escolha.equip, abertos), liberados: abertos };
-  const tipo = grade2 ? null : faseCorrendo?.tipo ?? (provaDrive === "corrida" ? null : provaDrive);
+  const prova = grade2 ? modoDaLargada : provaDrive, tipo = !grade2 && faseCorrendo ? faseCorrendo.tipo : prova === "corrida" ? null : prova;
   return novaCorrida(escolha.carro === escolha.piloto ? escolha.carro : -1, grade2, tipo ? { tipo, meta: marcaDe(tipo, pista) } : null, grade2 ? nivelDaSala : nivel, quem, pista);
 };
 var corrida = nova();
@@ -62782,8 +62851,8 @@ function montarCarros() {
   $2("b-especial").textContent = HABILIDADES[escolha.carro].nome.toUpperCase();
   if (contraRelogio()) fantasma = criarFantasma(criar);
 }
-var contraRelogio = () => !grade && corrida.tipo === "tempo";
-var soDrift = () => !grade && corrida.tipo === "drift";
+var contraRelogio = () => corrida.tipo === "tempo";
+var soDrift = () => corrida.tipo === "drift";
 var pontosDe = (v) => `${Math.round(v)} pontos`;
 function criarFantasma(criar) {
   const dono = FASES.find((f) => f.pista === corrida.pista).quem, m = criar(dono, dono);
@@ -62954,7 +63023,7 @@ function roteiro() {
   const doCarro = (frente, lado, y) => new Vector3(j.x + f[0] * frente - f[1] * lado, y, j.z + f[1] * frente + f[0] * lado);
   return [
     // sozinho contra a marca, a abertura não fala em "1 corredores"
-    ...cenario.roteiro(!grade && corrida.tipo === "eliminacao" ? SAEM.length : VOLTAS, 1 + corrida.rivais.length).map((c) => ({ ...c, sub: c.sub.replace(/\b1 corredores\b/, "sozinho") })),
+    ...cenario.roteiro(corrida.tipo === "eliminacao" ? SAEM.length : VOLTAS, 1 + corrida.rivais.length).map((c) => ({ ...c, sub: c.sub.replace(/\b1 corredores\b/, "sozinho") })),
     { dura: 2.6, de: doCarro(5.5, 3.6, 1.6), ate: doCarro(-6.2, 0, 2.9), olha: doCarro(0, 0, 1.2), olha2: doCarro(9, 0, 1), fov: 52, meio: doCarro(0, 7, 2.4), titulo: `${carro.nome} \xB7 ${CARROS[escolha.carro].nome}`, sub: "na linha de largada" }
   ];
 }
@@ -63348,6 +63417,7 @@ function largar() {
   entrada.especial = false;
   entrada.item = false;
   entrada.toques = 0;
+  corrida.seguidor = sala?.papel === "convidado";
   montarCarros();
   montarBotoes();
   pintarMedidor();
@@ -63411,6 +63481,7 @@ var telaCheia = () => {
 var avisarSala = (texto) => {
   $2("sala-aviso").textContent = texto;
 };
+var QUEM_CORRE = { corrida: "Os rob\xF4s completam 8 carros", eliminacao: "Os rob\xF4s completam 8 carros", tempo: "S\xF3 voc\xEAs, contra o rel\xF3gio", drift: "S\xF3 voc\xEAs, por pontos", duelo: "S\xF3 voc\xEAs; sozinho, contra o rival" };
 var CAMINHOS = { direta: "liga\xE7\xE3o direta", servidor: "pelo servidor", ponte: "pela ponte", fora: "reconectando\u2026" };
 var listaDesenhada = "";
 function mostrarSala() {
@@ -63438,6 +63509,12 @@ function mostrarSala() {
   mostrarNivel();
   $2("espera").hidden = sala.papel === "dono";
   const marcado = sala.papel === "dono" ? escolhaDaSala : sala.pista;
+  const modo = sala.papel === "dono" ? modoDaSala : sala.modo ?? "corrida";
+  for (const b of $2("sala-modos").querySelectorAll("[data-modo]")) {
+    b.setAttribute("aria-pressed", b.dataset.modo === modo);
+    b.disabled = sala.papel !== "dono";
+  }
+  $2("vaga-livre").textContent = QUEM_CORRE[modo];
   for (const b of $2("sala-mapas").querySelectorAll("[data-circuito]")) {
     const id = b.dataset.circuito;
     b.setAttribute("aria-pressed", id === marcado);
@@ -63460,13 +63537,14 @@ var eventos = {
     $2("espera").textContent = correndoLa ? "Tem corrida em andamento. Voc\xEA entra na pr\xF3xima." : "Esperando o dono da sala largar\u2026";
     if (sala) mostrarSala();
   },
-  largar(numero, nova_, eu2, nivelDele, pista) {
+  largar(numero, nova_, eu2, nivelDele, pista, modo) {
     sairDaGaragemDaSala();
     faseCorrendo = null;
     meuId = eu2;
     grade = nova_;
     nivelDaSala = nivelDele;
     pistaDaLargada = pista;
+    modoDaLargada = modo;
     emCorrida = true;
     trilhas = /* @__PURE__ */ new Map();
     ultimos = /* @__PURE__ */ new Map();
@@ -63478,6 +63556,7 @@ var eventos = {
     if (!trilhas.has(id)) trilhas.set(id, trilha());
     trilhas.get(id).por(origem, tm, e, performance.now() / 1e3);
     ultimos.set(id, [tm, e]);
+    if (id === "dono" && emCorrida && corrida.seguidor && corrida.tipo === "eliminacao" && e[16]) aplicarLugares(corrida, lugaresDoCodigo(e[16]));
     const r = corrida.rivais.find((x2) => x2.id === id);
     if (origem === "j" && r && !r.remoto && !r.fim && !r.fora) r.remoto = true;
   },
@@ -63548,6 +63627,7 @@ async function ligar2(fazer) {
     if (sala.papel === "dono") {
       sala.escolher(meuPerfil());
       sala.circuito(escolhaDaSala);
+      sala.modo(modoDaSala);
     }
     mostrarSala();
   } catch (erro) {
@@ -63574,7 +63654,14 @@ $2("sala-sair").onclick = () => {
   } else mostrar("menu");
 };
 var prontos = () => FASES.filter((f) => f.existe).map((f) => f.pista);
-$2("largar").onclick = () => sala?.largar(nivel, escolhaDaSala === "aleatorio" ? prontos()[Math.floor(Math.random() * prontos().length)] : escolhaDaSala);
+$2("largar").onclick = () => sala?.largar(nivel, escolhaDaSala === "aleatorio" ? prontos()[Math.floor(Math.random() * prontos().length)] : escolhaDaSala, modoDaSala);
+$2("sala-modos").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-modo]");
+  if (!b || b.disabled || !sala) return;
+  modoDaSala = b.dataset.modo;
+  sala.modo(modoDaSala);
+  mostrarSala();
+});
 $2("meu-carro").onclick = () => {
   voltaGaragem = "sala";
   tela = "garagem";
@@ -63626,7 +63713,7 @@ function desenharMinimapa() {
 function bolinhas() {
   const m = $2("mapa");
   for (const c of m.querySelectorAll("circle")) c.remove();
-  m.insertAdjacentHTML("beforeend", `${'<circle r="11"/>'.repeat(Math.max(1, rivais?.length ?? 0))}<circle r="14" class="eu"/>`);
+  m.insertAdjacentHTML("beforeend", `${'<circle r="11"/>'.repeat(Math.max(1, (rivais?.length ?? 0) + (corrida?.tipo === "tempo" ? 1 : 0)))}<circle r="14" class="eu"/>`);
 }
 function noMapa(x2, z) {
   return [caixa.l - (x2 - caixa.x), caixa.a - (z - caixa.z)];
@@ -63639,8 +63726,17 @@ var ordemAntes = "";
 function classificacao() {
   const nota = (s, fim) => fim ? 1e7 - fim : s;
   const fora = (volta2, s) => -2e6 + volta2 * 1e5 + s;
+  if (corrida.grupo && (corrida.tipo === "eliminacao" || corrida.tipo === "drift")) {
+    const nota2 = (vaga, s, pontos3) => {
+      if (corrida.tipo === "drift") return pontos3;
+      const l = corrida.lugares[vaga];
+      return !l ? s : l <= 3 ? 2e7 - l : -1e7 - l;
+    };
+    return [{ m: carro, n: nota2(corrida.j.vaga, total(corrida.j), corrida.pontos), eu: true }, ...corrida.rivais.map((r, k) => ({ m: rivais[k], n: nota2(r.vaga, r.s, r.pontos) }))].sort((a, b) => b.n - a.n);
+  }
   return [{ m: carro, n: corrida.eliminado ? fora(corrida.saiuNa, total(corrida.j)) : nota(total(corrida.j), corrida.fim), eu: true }, ...corrida.rivais.map((r, k) => ({ m: rivais[k], n: r.fora ? fora(r.saiuNa, r.s) : nota(r.s, r.fim) }))].sort((a, b) => b.n - a.n);
 }
+var placarDaCorrida = () => soDrift() ? classificacao().map((x2) => ({ ...x2, m: { nome: `${x2.m.nome} \xB7 ${pontosDe(x2.n)}`, cor: x2.m.cor } })) : classificacao();
 function placarDoDrift() {
   const eu2 = { m: { nome: `${carro.nome} \xB7 ${pontosDe(corrida.pontos)}`, cor: carro.cor }, n: corrida.pontos, eu: true };
   const dono = FASES.find((f) => f.pista === corrida.pista).quem;
@@ -63658,9 +63754,9 @@ var resumo = (lista2) => {
   return [0, 1, 2, Math.max(3, eu2)].map((i) => linha(lista2[i], i)).join("");
 };
 function hud() {
-  const j = corrida.j, sozinho = contraRelogio();
+  const j = corrida.j, sozinho = contraRelogio() && !grade;
   const frente = sozinho ? Math.round(total(j) - percursoDaMarca()) : 0;
-  const saindo = !grade && corrida.tipo === "eliminacao", naPista = 1 + corrida.rivais.filter((r) => !r.fora).length;
+  const saindo = corrida.tipo === "eliminacao", naPista = 1 + corrida.rivais.filter((r) => !r.fora).length;
   $2("pos").innerHTML = sozinho ? `${frente >= 0 ? "+" : "\u2212"}${Math.abs(frente)} m<small>${fantasma.nome}</small>` : `${posicao(corrida)}\xBA<small>de ${saindo ? naPista : quantosCorrem()}</small>`;
   $2("pos").className = sozinho ? frente >= 0 ? "marca na-frente" : "marca atras" : "";
   const pontua = soDrift();
@@ -63668,11 +63764,11 @@ function hud() {
     $2("pos").innerHTML = `${Math.floor(corrida.pontos)}<small>pontos de drift</small>`;
     $2("pos").className = corrida.pontos >= corrida.meta ? "marca na-frente" : "marca";
   }
-  $2("ranking").hidden = sozinho || pontua;
+  $2("ranking").hidden = sozinho || pontua && !grade;
   const proxima2 = corrida.eliminadas + 1, vaiSair = saindo && !corrida.eliminado && naPista > 1;
-  $2("marca").hidden = !sozinho && !vaiSair && !pontua;
+  $2("marca").hidden = !contraRelogio() && !vaiSair && !pontua;
   if (pontua) $2("marca").textContent = `Meta ${pontosDe(corrida.meta)}`;
-  else if (sozinho) $2("marca").textContent = `${fantasma.nome} ${tempo(corrida.meta)}`;
+  else if (contraRelogio()) $2("marca").textContent = `${fantasma.nome} ${tempo(corrida.meta)}`;
   else if (vaiSair) $2("marca").textContent = Math.max(1, j.voltaN) >= proxima2 ? "O \xFAltimo sai nesta volta" : `Sai um na volta ${proxima2}`;
   const lista2 = classificacao(), ordem = lista2.map((c) => c.m.nome).join();
   if (ordem !== ordemAntes) {
@@ -63724,21 +63820,27 @@ function hud() {
       pontosMapa[k].style.fill = rivais[k].cor;
     }
   }
-  if (sozinho) {
-    const p = lugarDaMarca(percursoDaMarca()), [x3, y2] = noMapa(p.x, p.z);
-    pontosMapa[0].style.display = "";
-    pontosMapa[0].setAttribute("cx", x3);
-    pontosMapa[0].setAttribute("cy", y2);
-    pontosMapa[0].style.fill = fantasma.cor;
+  if (contraRelogio()) {
+    const p = lugarDaMarca(percursoDaMarca()), [x3, y2] = noMapa(p.x, p.z), m = pontosMapa[corrida.rivais.length];
+    m.style.display = "";
+    m.setAttribute("cx", x3);
+    m.setAttribute("cy", y2);
+    m.style.fill = fantasma.cor;
   }
   const [x2, y] = noMapa(j.x, j.z), eu2 = pontosMapa[pontosMapa.length - 1];
   eu2.setAttribute("cx", x2);
   eu2.setAttribute("cy", y);
   eu2.style.fill = carro.cor;
 }
+function fraseDoFim(v) {
+  const lugar2 = posicao(corrida);
+  if (soDrift()) return `${grade ? `${lugar2}\xBA lugar: ` : ""}${pontosDe(corrida.pontos * v / corrida.fim)} de drift`;
+  if (contraRelogio() && corrida.estourou) return "O tempo acabou";
+  return contraRelogio() && !grade ? `Seu tempo: ${tempo(v)}` : `${lugar2}\xBA lugar em ${tempo(v)}`;
+}
 function terminar() {
   estado = "fim";
-  const chave = "proto-recorde3" + (corrida.pista === "ponte" ? "" : "-" + corrida.pista) + (corrida.nivel === "normal" ? "" : "-" + corrida.nivel) + (!sala && corrida.tipo === "eliminacao" ? "-ultimo" : "") + (soDrift() ? "-drift" : "");
+  const chave = "proto-recorde3" + (corrida.pista === "ponte" ? "" : "-" + corrida.pista) + (corrida.nivel === "normal" ? "" : "-" + corrida.nivel) + (corrida.tipo === "eliminacao" ? "-ultimo" : "") + (soDrift() ? "-drift" : "");
   const recorde = guardado(chave, null);
   const marca = soDrift() ? Math.round(corrida.pontos) : corrida.fim;
   const novo = !corrida.estourou && !corrida.eliminado && (soDrift() ? marca > (recorde ?? 0) : recorde === null || marca < recorde);
@@ -63752,9 +63854,9 @@ function terminar() {
   if (!sala && corrida.rivais.length && !corrida.eliminado && lugarFinal <= bomLugar()) guardar("proto-chegadas", ++chegadas);
   const onde = nivelDe(corrida.nivel).nome;
   $2("recorde").textContent = novo ? `Novo recorde no ${onde}` : recorde === null ? "" : `Recorde no ${onde}: ${soDrift() ? pontosDe(recorde) : tempo(recorde)}`;
-  $2("placar").innerHTML = linhas(contraRelogio() ? placarDoRelogio() : soDrift() ? placarDoDrift() : classificacao());
-  const sozinho = contraRelogio() || soDrift(), ganhou = sozinho ? venceu(corrida, corrida, 1) : lugarFinal === 1;
-  $2("titulo-fim").textContent = ganhou ? "Vit\xF3ria" : sozinho ? "Ainda n\xE3o" : corrida.eliminado ? "Eliminado" : "Chegada";
+  $2("placar").innerHTML = linhas(!grade && contraRelogio() ? placarDoRelogio() : !grade && soDrift() ? placarDoDrift() : placarDaCorrida());
+  const sozinho = !grade && (contraRelogio() || soDrift()), ganhou = sozinho ? venceu(corrida, corrida, 1) : lugarFinal === 1 && !corrida.estourou;
+  $2("titulo-fim").textContent = ganhou ? "Vit\xF3ria" : sozinho || corrida.estourou ? "Ainda n\xE3o" : corrida.eliminado ? "Eliminado" : "Chegada";
   if (faseCorrendo) {
     const passou = venceu(faseCorrendo, corrida, lugarFinal);
     vencidas = registrar(vencidas, faseCorrendo, corrida, lugarFinal);
@@ -63767,9 +63869,8 @@ function terminar() {
   $2("liberou").hidden = !novos.length;
   $2("liberou").textContent = novos.length ? `Liberado: ${novos.join(", ")}` : "";
   let k = semMovimento ? 1 : 0;
-  const frase = (v) => soDrift() ? `${pontosDe(corrida.pontos * v / fim)} de drift` : !contraRelogio() ? `${lugarFinal}\xBA lugar em ${tempo(v)}` : corrida.estourou ? "O tempo acabou" : `Seu tempo: ${tempo(v)}`;
   const contar = () => {
-    $2("resultado").textContent = frase(fim * k);
+    $2("resultado").textContent = fraseDoFim(fim * k);
     if (k < 1) {
       k = Math.min(1, k + 0.05);
       requestAnimationFrame(contar);
@@ -63780,7 +63881,7 @@ function terminar() {
     contar();
     mostrar("fim");
   };
-  if (!corrida.rivais.length || corrida.eliminado) return placarFinal();
+  if (!corrida.rivais.length || corrida.eliminado || contraRelogio() || soDrift()) return placarFinal();
   mostrar("podio");
   podio.abrir(classificacao().slice(0, 3).map((x2) => ({ piloto: x2.m.quem, nome: x2.m.nome, eu: !!x2.eu })), placarFinal, () => som.efeito("rolha"));
 }
@@ -63840,8 +63941,8 @@ function quadro(agora2) {
       if (emCorrida) enviar(performance.now() / 1e3);
       if (estado === "fim" && agora2 - ultimoPlacar > 500) {
         ultimoPlacar = agora2;
-        $2("placar").innerHTML = linhas(classificacao());
-        $2("resultado").textContent = `${posicao(corrida)}\xBA lugar em ${tempo(corrida.fim)}`;
+        $2("placar").innerHTML = linhas(placarDaCorrida());
+        $2("resultado").textContent = fraseDoFim(corrida.fim);
       }
     } else avancar(estado === "abertura" ? real : dt2, e);
     if (estado !== "pausa") {
