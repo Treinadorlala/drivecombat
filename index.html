@@ -40798,6 +40798,7 @@ var FASES = [
     nome: "Mata das On\xE7as",
     rival: "Yara",
     quem: 1,
+    premio: 1,
     desafio: "Contra o rel\xF3gio de Yara",
     armadilha: "troncos caindo",
     tipo: "tempo",
@@ -40811,6 +40812,7 @@ var FASES = [
     nome: "Vale das Cerejeiras",
     rival: "Mey",
     quem: 4,
+    premio: 4,
     desafio: "Corrida contra a Princesa Mey",
     armadilha: "redemoinhos de p\xE9talas",
     tipo: "corrida",
@@ -40824,6 +40826,7 @@ var FASES = [
     nome: "P\xE2ntano da N\xE9voa",
     rival: "Morvan",
     quem: 2,
+    premio: 2,
     desafio: "\xDAltimo sai, com Morvan",
     armadilha: "lama que segura",
     tipo: "eliminacao",
@@ -40851,6 +40854,7 @@ var FASES = [
     nome: "Mosteiro da Serra",
     rival: "Bruto",
     quem: 3,
+    premio: 3,
     desafio: "Prova de drift de Bruto",
     armadilha: "pedras rolando",
     tipo: "drift",
@@ -40883,7 +40887,12 @@ function venceu(fase2, c, lugar2) {
   if (fase2.tipo === "eliminacao") return !c.eliminado;
   return c.pontos >= c.meta;
 }
-var aberto = (i, vencidas2) => !FASES.some((f) => f.premio === i && !(f.n in vencidas2));
+var ABERTOS_ANTES = [1, 2, 3, 4];
+var mantidos = [];
+var manterAbertos = (lista2) => {
+  mantidos = lista2;
+};
+var aberto = (i, vencidas2) => mantidos.includes(i) || !FASES.some((f) => f.premio === i && !(f.n in vencidas2));
 function registrar(vencidas2, fase2, c, lugar2) {
   if (!venceu(fase2, c, lugar2)) return vencidas2;
   const marca = fase2.tipo === "drift" ? Math.round(c.pontos) : +c.fim.toFixed(1), antes = vencidas2[fase2.n];
@@ -62562,7 +62571,7 @@ function historia({ vencidas: vencidas2, faseSel: faseSel2 }) {
 var minutos = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
 function fase({ vencidas: vencidas2, faseSel: faseSel2, escolha: escolha2, nivel: nivel2 }) {
   const f = FASES.find((x2) => x2.n === faseSel2) ?? FASES[0];
-  const ganha = f.premio !== void 0 && !(f.n in vencidas2) ? `libera ${PILOTOS[f.premio].nome} e o ${CARROS[f.premio].nome} e ` : "";
+  const ganha = f.premio !== void 0 && !aberto(f.premio, vencidas2) ? `libera ${PILOTOS[f.premio].nome} e o ${CARROS[f.premio].nome} e ` : "";
   const premio = `Vencer ${ganha}${f.n < 8 ? `abre a fase ${f.n + 1}` : "fecha o cap\xEDtulo"}.`;
   const h = cabecalho(`Fase ${f.n} \xB7 ${f.nome}`, f.desafio, "historia") + `<div class="placa quadro" style="${pos(12, 62, 392, 318)}"><img src="${A2}mapa${f.n - 1}.jpg" alt="Circuito ${f.nome}"><div><b>Circuito de ${f.rival}</b><br><span>${f.tipo === "eliminacao" ? 3 : PISTA.voltas} voltas \xB7 Armadilha: ${f.armadilha}</span><br><small>O mesmo circuito vale no Modo Drive e com amigos.</small></div></div><div class="alfinete rosto-fase" style="${pos(326, 68, 70, 70)}">${retrato(f)}</div><div class="placa texto" style="${pos(414, 62, 418, 318)}"><h2>${f.n in vencidas2 ? "Fase vencida" : "Seu desafio"}</h2><p><i>"${f.fala ?? ""}"</i></p><p>Para passar: ${f.objetivo ?? ""}${f.tipo === "tempo" && f.existe ? ` <b class="ouro">${minutos(metaDe("tempo", nivel2, PROVAS.tempo))}</b>` : f.tipo === "drift" && f.existe ? ` <b class="ouro">${Math.round(metaDe("drift", nivel2, PROVAS.drift))}</b>` : ""}</p><p>${premio}</p></div><button id="trocar" class="placa linha" data-ir="garagem" style="${pos(428, 200, 390, 52)}"><img class="mini" src="${A2}rosto${escolha2.piloto}.jpg" alt=""><span><small class="ouro">VOC\xCA VAI COM</small><b>${PILOTOS[escolha2.piloto].nome} \xB7 ${CARROS[escolha2.carro].nome}</b></span><span class="fim-linha">trocar</span></button><span class="legenda" style="left:428px;top:258px">DIFICULDADE</span>` + niveis(428, 272, 390, 44, nivel2) + `<button id="correr-fase" class="vermelho" style="${pos(428, 324, 390, 46)};font-size:20px">Correr</button>`;
   return { fundo: "ilha.jpg", escuro: "linear-gradient(rgba(12,8,10,.76),rgba(12,8,10,.76))", html: h };
@@ -62714,6 +62723,12 @@ var nivel = guardado("proto-nivel", "normal");
 if (!NIVEIS_DE_JOGO[nivel]) nivel = "normal";
 var nivelDaSala = null;
 var vencidas = lerProgresso(guardado("proto-historia", {}));
+var antigo = guardado("proto-regra", null);
+if (antigo === null) {
+  antigo = Object.keys(vencidas).length > 0;
+  guardar("proto-regra", antigo);
+}
+if (antigo) manterAbertos(ABERTOS_ANTES);
 var tela = "principal";
 var voltaGaragem = "principal";
 var faseSel = 0;
@@ -63838,6 +63853,9 @@ function fraseDoFim(v) {
   if (contraRelogio() && corrida.estourou) return "O tempo acabou";
   return contraRelogio() && !grade ? `Seu tempo: ${tempo(v)}` : `${lugar2}\xBA lugar em ${tempo(v)}`;
 }
+var sozinhoNaProva = () => !grade && (contraRelogio() || soDrift());
+var ganhouAProva = () => sozinhoNaProva() ? venceu(corrida, corrida, 1) : posicao(corrida) === 1 && !corrida.estourou;
+var tituloDoFim = () => ganhouAProva() ? "Vit\xF3ria" : sozinhoNaProva() || corrida.estourou ? "Ainda n\xE3o" : corrida.eliminado ? "Eliminado" : "Chegada";
 function terminar() {
   estado = "fim";
   const chave = "proto-recorde3" + (corrida.pista === "ponte" ? "" : "-" + corrida.pista) + (corrida.nivel === "normal" ? "" : "-" + corrida.nivel) + (corrida.tipo === "eliminacao" ? "-ultimo" : "") + (soDrift() ? "-drift" : "");
@@ -63855,8 +63873,8 @@ function terminar() {
   const onde = nivelDe(corrida.nivel).nome;
   $2("recorde").textContent = novo ? `Novo recorde no ${onde}` : recorde === null ? "" : `Recorde no ${onde}: ${soDrift() ? pontosDe(recorde) : tempo(recorde)}`;
   $2("placar").innerHTML = linhas(!grade && contraRelogio() ? placarDoRelogio() : !grade && soDrift() ? placarDoDrift() : placarDaCorrida());
-  const sozinho = !grade && (contraRelogio() || soDrift()), ganhou = sozinho ? venceu(corrida, corrida, 1) : lugarFinal === 1 && !corrida.estourou;
-  $2("titulo-fim").textContent = ganhou ? "Vit\xF3ria" : sozinho || corrida.estourou ? "Ainda n\xE3o" : corrida.eliminado ? "Eliminado" : "Chegada";
+  const ganhou = ganhouAProva();
+  $2("titulo-fim").textContent = tituloDoFim();
   if (faseCorrendo) {
     const passou = venceu(faseCorrendo, corrida, lugarFinal);
     vencidas = registrar(vencidas, faseCorrendo, corrida, lugarFinal);
@@ -63943,6 +63961,7 @@ function quadro(agora2) {
         ultimoPlacar = agora2;
         $2("placar").innerHTML = linhas(placarDaCorrida());
         $2("resultado").textContent = fraseDoFim(corrida.fim);
+        $2("titulo-fim").textContent = tituloDoFim();
       }
     } else avancar(estado === "abertura" ? real : dt2, e);
     if (estado !== "pausa") {
